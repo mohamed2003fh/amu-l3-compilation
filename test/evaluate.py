@@ -100,6 +100,7 @@ def findClasspath() :
         break
 
   classpath += ("" if len(classpath) == 0 else ":")+"../xerces-2_12_1/*"
+  classpath += ":../vm/SaVM.jar"
   return classpath
 ################################################################################
 

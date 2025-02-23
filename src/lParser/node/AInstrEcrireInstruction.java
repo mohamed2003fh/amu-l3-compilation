@@ -5,46 +5,46 @@ package lParser.node;
 import lParser.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AEpsilonVarListPrime extends PVarListPrime
+public final class AInstrEcrireInstruction extends PInstruction
 {
-    private PEpsilon _epsilon_;
+    private PEcrireInstruction _ecrireInstruction_;
 
-    public AEpsilonVarListPrime()
+    public AInstrEcrireInstruction()
     {
         // Constructor
     }
 
-    public AEpsilonVarListPrime(
-        @SuppressWarnings("hiding") PEpsilon _epsilon_)
+    public AInstrEcrireInstruction(
+        @SuppressWarnings("hiding") PEcrireInstruction _ecrireInstruction_)
     {
         // Constructor
-        setEpsilon(_epsilon_);
+        setEcrireInstruction(_ecrireInstruction_);
 
     }
 
     @Override
     public Object clone()
     {
-        return new AEpsilonVarListPrime(
-            cloneNode(this._epsilon_));
+        return new AInstrEcrireInstruction(
+            cloneNode(this._ecrireInstruction_));
     }
 
     @Override
     public void apply(Switch sw)
     {
-        ((Analysis) sw).caseAEpsilonVarListPrime(this);
+        ((Analysis) sw).caseAInstrEcrireInstruction(this);
     }
 
-    public PEpsilon getEpsilon()
+    public PEcrireInstruction getEcrireInstruction()
     {
-        return this._epsilon_;
+        return this._ecrireInstruction_;
     }
 
-    public void setEpsilon(PEpsilon node)
+    public void setEcrireInstruction(PEcrireInstruction node)
     {
-        if(this._epsilon_ != null)
+        if(this._ecrireInstruction_ != null)
         {
-            this._epsilon_.parent(null);
+            this._ecrireInstruction_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +57,23 @@ public final class AEpsilonVarListPrime extends PVarListPrime
             node.parent(this);
         }
 
-        this._epsilon_ = node;
+        this._ecrireInstruction_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._epsilon_);
+            + toString(this._ecrireInstruction_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._epsilon_ == child)
+        if(this._ecrireInstruction_ == child)
         {
-            this._epsilon_ = null;
+            this._ecrireInstruction_ = null;
             return;
         }
 
@@ -84,9 +84,9 @@ public final class AEpsilonVarListPrime extends PVarListPrime
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._epsilon_ == oldChild)
+        if(this._ecrireInstruction_ == oldChild)
         {
-            setEpsilon((PEpsilon) newChild);
+            setEcrireInstruction((PEcrireInstruction) newChild);
             return;
         }
 

@@ -28,6 +28,12 @@ public class SaDecFonc implements SaDec{
     public <T> T accept(SaVisitor <T> visitor) throws Exception{
         return visitor.visit(this);
     }
+
+    // Dans SaDecFonc.java
+    public void setVariables(SaLDecVar variables) {
+        this.variables = variables;
+    }
+
     public String toString(){
         return "(" + this.getClass().getSimpleName() + " " + nom + " " + typeRetour + " " + parametres + " " + variables + " " + corps + ")";
     }

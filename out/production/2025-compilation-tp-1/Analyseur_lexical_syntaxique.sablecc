@@ -1,0 +1,40 @@
+Package lParser;
+
+Helpers
+{
+  lettre = [['a' .. 'z'] + ['A' .. 'Z']];
+  chiffre = ['0' .. '9'];
+  alpha = [ lettre + ['_' + '$'] ];
+  alphanum = [ lettre + chiffre ];
+}
+
+Tokens
+{
+  espaces = ( ' ' | 13 | 10 )+;
+  commentaire = '#' [[0 .. 0xffff] - [10 + 13]]* (10 | 13 | 10 13);
+  plus = '+';
+  nombre = chiffre+;
+  moins = '-';
+  mult = '*';
+  div = '/';
+  et = '&';
+  ou = '|';
+  inf = '<';
+  non = '!';
+}
+
+Ignored Tokens
+{
+  espaces,
+  commentaire
+}
+
+Productions
+{
+  // L’axiome
+  programme = exp;
+
+  exp =
+      {plus} exp plus nombre
+    | {nb} nombre;
+}

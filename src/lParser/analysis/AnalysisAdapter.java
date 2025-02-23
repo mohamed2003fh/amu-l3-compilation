@@ -255,7 +255,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAEcrireInstruction(AEcrireInstruction node)
+    public void caseAInstrEcrireInstruction(AInstrEcrireInstruction node)
     {
         defaultCase(node);
     }
@@ -327,7 +327,7 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAEcrire(AEcrire node)
+    public void caseAEcrireInstruction(AEcrireInstruction node)
     {
         defaultCase(node);
     }
@@ -646,6 +646,12 @@ public class AnalysisAdapter implements Analysis
 
     @Override
     public void caseTR(TR node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTEcrire(TEcrire node)
     {
         defaultCase(node);
     }

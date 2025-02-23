@@ -766,25 +766,25 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outARetourInstruction(node);
     }
 
-    public void inAEcrireInstruction(AEcrireInstruction node)
+    public void inAInstrEcrireInstruction(AInstrEcrireInstruction node)
     {
         defaultIn(node);
     }
 
-    public void outAEcrireInstruction(AEcrireInstruction node)
+    public void outAInstrEcrireInstruction(AInstrEcrireInstruction node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseAEcrireInstruction(AEcrireInstruction node)
+    public void caseAInstrEcrireInstruction(AInstrEcrireInstruction node)
     {
-        inAEcrireInstruction(node);
-        if(node.getEcrire() != null)
+        inAInstrEcrireInstruction(node);
+        if(node.getEcrireInstruction() != null)
         {
-            node.getEcrire().apply(this);
+            node.getEcrireInstruction().apply(this);
         }
-        outAEcrireInstruction(node);
+        outAInstrEcrireInstruction(node);
     }
 
     public void inAAffectation(AAffectation node)
@@ -1098,20 +1098,20 @@ public class DepthFirstAdapter extends AnalysisAdapter
         outAEpsilonListexpPrime(node);
     }
 
-    public void inAEcrire(AEcrire node)
+    public void inAEcrireInstruction(AEcrireInstruction node)
     {
         defaultIn(node);
     }
 
-    public void outAEcrire(AEcrire node)
+    public void outAEcrireInstruction(AEcrireInstruction node)
     {
         defaultOut(node);
     }
 
     @Override
-    public void caseAEcrire(AEcrire node)
+    public void caseAEcrireInstruction(AEcrireInstruction node)
     {
-        inAEcrire(node);
+        inAEcrireInstruction(node);
         if(node.getEcrire() != null)
         {
             node.getEcrire().apply(this);
@@ -1132,7 +1132,7 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getPointvirgule().apply(this);
         }
-        outAEcrire(node);
+        outAEcrireInstruction(node);
     }
 
     public void inAIdentificateurVar(AIdentificateurVar node)

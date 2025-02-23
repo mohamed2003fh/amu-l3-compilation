@@ -5,9 +5,13 @@ package lParser.node;
 import lParser.analysis.*;
 
 @SuppressWarnings("nls")
-public final class AEcrireInstruction extends PInstruction
+public final class AEcrireInstruction extends PEcrireInstruction
 {
-    private PEcrire _ecrire_;
+    private TEcrire _ecrire_;
+    private TOparenthese _oparenthese_;
+    private PExp _exp_;
+    private TFparenthese _fparenthese_;
+    private TPointvirgule _pointvirgule_;
 
     public AEcrireInstruction()
     {
@@ -15,10 +19,22 @@ public final class AEcrireInstruction extends PInstruction
     }
 
     public AEcrireInstruction(
-        @SuppressWarnings("hiding") PEcrire _ecrire_)
+        @SuppressWarnings("hiding") TEcrire _ecrire_,
+        @SuppressWarnings("hiding") TOparenthese _oparenthese_,
+        @SuppressWarnings("hiding") PExp _exp_,
+        @SuppressWarnings("hiding") TFparenthese _fparenthese_,
+        @SuppressWarnings("hiding") TPointvirgule _pointvirgule_)
     {
         // Constructor
         setEcrire(_ecrire_);
+
+        setOparenthese(_oparenthese_);
+
+        setExp(_exp_);
+
+        setFparenthese(_fparenthese_);
+
+        setPointvirgule(_pointvirgule_);
 
     }
 
@@ -26,7 +42,11 @@ public final class AEcrireInstruction extends PInstruction
     public Object clone()
     {
         return new AEcrireInstruction(
-            cloneNode(this._ecrire_));
+            cloneNode(this._ecrire_),
+            cloneNode(this._oparenthese_),
+            cloneNode(this._exp_),
+            cloneNode(this._fparenthese_),
+            cloneNode(this._pointvirgule_));
     }
 
     @Override
@@ -35,12 +55,12 @@ public final class AEcrireInstruction extends PInstruction
         ((Analysis) sw).caseAEcrireInstruction(this);
     }
 
-    public PEcrire getEcrire()
+    public TEcrire getEcrire()
     {
         return this._ecrire_;
     }
 
-    public void setEcrire(PEcrire node)
+    public void setEcrire(TEcrire node)
     {
         if(this._ecrire_ != null)
         {
@@ -60,11 +80,115 @@ public final class AEcrireInstruction extends PInstruction
         this._ecrire_ = node;
     }
 
+    public TOparenthese getOparenthese()
+    {
+        return this._oparenthese_;
+    }
+
+    public void setOparenthese(TOparenthese node)
+    {
+        if(this._oparenthese_ != null)
+        {
+            this._oparenthese_.parent(null);
+        }
+
+        if(node != null)
+        {
+            if(node.parent() != null)
+            {
+                node.parent().removeChild(node);
+            }
+
+            node.parent(this);
+        }
+
+        this._oparenthese_ = node;
+    }
+
+    public PExp getExp()
+    {
+        return this._exp_;
+    }
+
+    public void setExp(PExp node)
+    {
+        if(this._exp_ != null)
+        {
+            this._exp_.parent(null);
+        }
+
+        if(node != null)
+        {
+            if(node.parent() != null)
+            {
+                node.parent().removeChild(node);
+            }
+
+            node.parent(this);
+        }
+
+        this._exp_ = node;
+    }
+
+    public TFparenthese getFparenthese()
+    {
+        return this._fparenthese_;
+    }
+
+    public void setFparenthese(TFparenthese node)
+    {
+        if(this._fparenthese_ != null)
+        {
+            this._fparenthese_.parent(null);
+        }
+
+        if(node != null)
+        {
+            if(node.parent() != null)
+            {
+                node.parent().removeChild(node);
+            }
+
+            node.parent(this);
+        }
+
+        this._fparenthese_ = node;
+    }
+
+    public TPointvirgule getPointvirgule()
+    {
+        return this._pointvirgule_;
+    }
+
+    public void setPointvirgule(TPointvirgule node)
+    {
+        if(this._pointvirgule_ != null)
+        {
+            this._pointvirgule_.parent(null);
+        }
+
+        if(node != null)
+        {
+            if(node.parent() != null)
+            {
+                node.parent().removeChild(node);
+            }
+
+            node.parent(this);
+        }
+
+        this._pointvirgule_ = node;
+    }
+
     @Override
     public String toString()
     {
         return ""
-            + toString(this._ecrire_);
+            + toString(this._ecrire_)
+            + toString(this._oparenthese_)
+            + toString(this._exp_)
+            + toString(this._fparenthese_)
+            + toString(this._pointvirgule_);
     }
 
     @Override
@@ -77,6 +201,30 @@ public final class AEcrireInstruction extends PInstruction
             return;
         }
 
+        if(this._oparenthese_ == child)
+        {
+            this._oparenthese_ = null;
+            return;
+        }
+
+        if(this._exp_ == child)
+        {
+            this._exp_ = null;
+            return;
+        }
+
+        if(this._fparenthese_ == child)
+        {
+            this._fparenthese_ = null;
+            return;
+        }
+
+        if(this._pointvirgule_ == child)
+        {
+            this._pointvirgule_ = null;
+            return;
+        }
+
         throw new RuntimeException("Not a child.");
     }
 
@@ -86,7 +234,31 @@ public final class AEcrireInstruction extends PInstruction
         // Replace child
         if(this._ecrire_ == oldChild)
         {
-            setEcrire((PEcrire) newChild);
+            setEcrire((TEcrire) newChild);
+            return;
+        }
+
+        if(this._oparenthese_ == oldChild)
+        {
+            setOparenthese((TOparenthese) newChild);
+            return;
+        }
+
+        if(this._exp_ == oldChild)
+        {
+            setExp((PExp) newChild);
+            return;
+        }
+
+        if(this._fparenthese_ == oldChild)
+        {
+            setFparenthese((TFparenthese) newChild);
+            return;
+        }
+
+        if(this._pointvirgule_ == oldChild)
+        {
+            setPointvirgule((TPointvirgule) newChild);
             return;
         }
 

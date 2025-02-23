@@ -42,7 +42,7 @@ public interface Analysis extends Switch
     void caseATantqueInstruction(ATantqueInstruction node);
     void caseAAfInstruction(AAfInstruction node);
     void caseARetourInstruction(ARetourInstruction node);
-    void caseAEcrireInstruction(AEcrireInstruction node);
+    void caseAInstrEcrireInstruction(AInstrEcrireInstruction node);
     void caseAAffectation(AAffectation node);
     void caseABloc(ABloc node);
     void caseAInstructionListinst(AInstructionListinst node);
@@ -54,7 +54,7 @@ public interface Analysis extends Switch
     void caseAEpsilonListexp(AEpsilonListexp node);
     void caseAExpressionListexpPrime(AExpressionListexpPrime node);
     void caseAEpsilonListexpPrime(AEpsilonListexpPrime node);
-    void caseAEcrire(AEcrire node);
+    void caseAEcrireInstruction(AEcrireInstruction node);
     void caseAIdentificateurVar(AIdentificateurVar node);
     void caseAIdentificateurAvecTableauVar(AIdentificateurAvecTableauVar node);
     void caseATypeDeclaration(ATypeDeclaration node);
@@ -109,6 +109,7 @@ public interface Analysis extends Switch
     void caseTFaire(TFaire node);
     void caseTLire(TLire node);
     void caseTR(TR node);
+    void caseTEcrire(TEcrire node);
     void caseTIdent(TIdent node);
     void caseEOF(EOF node);
     void caseInvalidToken(InvalidToken node);

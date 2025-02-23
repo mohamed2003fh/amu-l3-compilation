@@ -2,7 +2,7 @@
 
 package lParser.node;
 
-public abstract class PVarList extends Node
+public abstract class PEcrireInstruction extends Node
 {
     // Empty body
 }

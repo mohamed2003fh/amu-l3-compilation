@@ -369,7 +369,7 @@ public class Parser
                 push(goTo(10), list);
             }
             break;
-            case 30: /* reduce AEcrireInstruction */
+            case 30: /* reduce AInstrEcrireInstruction */
             {
                 ArrayList<Object> list = new30();
                 push(goTo(10), list);
@@ -441,7 +441,7 @@ public class Parser
                 push(goTo(17), list);
             }
             break;
-            case 42: /* reduce AEcrire */
+            case 42: /* reduce AEcrireInstruction */
             {
                 ArrayList<Object> list = new42();
                 push(goTo(18), list);
@@ -1260,7 +1260,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new30() /* reduce AEcrireInstruction */
+    ArrayList<Object> new30() /* reduce AInstrEcrireInstruction */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1268,10 +1268,10 @@ public class Parser
         PInstruction pinstructionNode1;
         {
             // Block
-        PEcrire pecrireNode2;
-        pecrireNode2 = (PEcrire)nodeArrayList1.get(0);
+        PEcrireInstruction pecrireinstructionNode2;
+        pecrireinstructionNode2 = (PEcrireInstruction)nodeArrayList1.get(0);
 
-        pinstructionNode1 = new AEcrireInstruction(pecrireNode2);
+        pinstructionNode1 = new AInstrEcrireInstruction(pecrireinstructionNode2);
         }
 	nodeList.add(pinstructionNode1);
         return nodeList;
@@ -1560,7 +1560,7 @@ public class Parser
 
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    ArrayList<Object> new42() /* reduce AEcrire */
+    ArrayList<Object> new42() /* reduce AEcrireInstruction */
     {
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
@@ -1569,23 +1569,23 @@ public class Parser
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
-        PEcrire pecrireNode1;
+        PEcrireInstruction pecrireinstructionNode1;
         {
             // Block
-        PEcrire pecrireNode2;
+        TEcrire tecrireNode2;
         TOparenthese toparentheseNode3;
         PExp pexpNode4;
         TFparenthese tfparentheseNode5;
         TPointvirgule tpointvirguleNode6;
-        pecrireNode2 = (PEcrire)nodeArrayList1.get(0);
+        tecrireNode2 = (TEcrire)nodeArrayList1.get(0);
         toparentheseNode3 = (TOparenthese)nodeArrayList2.get(0);
         pexpNode4 = (PExp)nodeArrayList3.get(0);
         tfparentheseNode5 = (TFparenthese)nodeArrayList4.get(0);
         tpointvirguleNode6 = (TPointvirgule)nodeArrayList5.get(0);
 
-        pecrireNode1 = new AEcrire(pecrireNode2, toparentheseNode3, pexpNode4, tfparentheseNode5, tpointvirguleNode6);
+        pecrireinstructionNode1 = new AEcrireInstruction(tecrireNode2, toparentheseNode3, pexpNode4, tfparentheseNode5, tpointvirguleNode6);
         }
-	nodeList.add(pecrireNode1);
+	nodeList.add(pecrireinstructionNode1);
         return nodeList;
     }
 
@@ -2137,15 +2137,15 @@ public class Parser
 			{{-1, REDUCE, 47}, },
 			{{-1, REDUCE, 49}, },
 			{{-1, REDUCE, 50}, },
-			{{-1, ERROR, 5}, {29, ACCEPT, -1}, },
-			{{-1, REDUCE, 62}, {28, SHIFT, 15}, },
+			{{-1, ERROR, 5}, {30, ACCEPT, -1}, },
+			{{-1, REDUCE, 62}, {29, SHIFT, 15}, },
 			{{-1, REDUCE, 63}, },
-			{{-1, ERROR, 8}, {28, SHIFT, 16}, },
+			{{-1, ERROR, 8}, {29, SHIFT, 16}, },
 			{{-1, REDUCE, 48}, },
 			{{-1, REDUCE, 64}, },
 			{{-1, REDUCE, 0}, },
 			{{-1, REDUCE, 1}, {14, SHIFT, 1}, {18, SHIFT, 2}, {19, SHIFT, 3}, {20, SHIFT, 4}, },
-			{{-1, ERROR, 13}, {28, SHIFT, 15}, },
+			{{-1, ERROR, 13}, {29, SHIFT, 15}, },
 			{{-1, REDUCE, 1}, {14, SHIFT, 1}, {18, SHIFT, 2}, {19, SHIFT, 3}, {20, SHIFT, 4}, },
 			{{-1, ERROR, 15}, {10, SHIFT, 19}, },
 			{{-1, REDUCE, 45}, {8, SHIFT, 20}, {10, SHIFT, 21}, },
@@ -2156,7 +2156,7 @@ public class Parser
 			{{-1, REDUCE, 1}, {18, SHIFT, 2}, {19, SHIFT, 3}, {20, SHIFT, 4}, },
 			{{-1, REDUCE, 54}, },
 			{{-1, REDUCE, 1}, {14, SHIFT, 28}, },
-			{{-1, ERROR, 24}, {28, SHIFT, 31}, },
+			{{-1, ERROR, 24}, {29, SHIFT, 31}, },
 			{{-1, ERROR, 25}, {11, SHIFT, 32}, },
 			{{-1, ERROR, 26}, {9, SHIFT, 33}, },
 			{{-1, ERROR, 27}, {11, SHIFT, 34}, },
@@ -2171,122 +2171,123 @@ public class Parser
 			{{-1, ERROR, 36}, {12, SHIFT, 39}, },
 			{{-1, ERROR, 37}, {12, SHIFT, 39}, },
 			{{-1, REDUCE, 55}, },
-			{{-1, REDUCE, 1}, {21, SHIFT, 42}, {24, SHIFT, 43}, {27, SHIFT, 44}, {28, SHIFT, 45}, },
+			{{-1, REDUCE, 1}, {21, SHIFT, 42}, {24, SHIFT, 43}, {27, SHIFT, 44}, {28, SHIFT, 45}, {29, SHIFT, 46}, },
 			{{-1, REDUCE, 52}, },
 			{{-1, REDUCE, 51}, },
-			{{-1, ERROR, 42}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 43}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 44}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, REDUCE, 43}, {8, SHIFT, 73}, {10, SHIFT, 74}, },
+			{{-1, ERROR, 42}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 43}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 44}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 45}, {10, SHIFT, 74}, },
+			{{-1, REDUCE, 43}, {8, SHIFT, 75}, {10, SHIFT, 76}, },
 			{{-1, REDUCE, 34}, },
-			{{-1, REDUCE, 1}, {21, SHIFT, 42}, {24, SHIFT, 43}, {27, SHIFT, 44}, {28, SHIFT, 45}, },
+			{{-1, REDUCE, 1}, {21, SHIFT, 42}, {24, SHIFT, 43}, {27, SHIFT, 44}, {28, SHIFT, 45}, {29, SHIFT, 46}, },
 			{{-1, REDUCE, 25}, },
-			{{-1, ERROR, 49}, {13, SHIFT, 76}, },
+			{{-1, ERROR, 50}, {13, SHIFT, 78}, },
 			{{-1, REDUCE, 26}, },
-			{{-1, REDUCE, 30}, {10, SHIFT, 77}, },
-			{{-1, ERROR, 52}, {15, SHIFT, 78}, },
+			{{-1, REDUCE, 30}, },
+			{{-1, ERROR, 53}, {15, SHIFT, 79}, },
 			{{-1, REDUCE, 29}, },
-			{{-1, ERROR, 54}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 55}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
+			{{-1, ERROR, 55}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 56}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
 			{{-1, REDUCE, 19}, },
 			{{-1, REDUCE, 20}, },
 			{{-1, REDUCE, 21}, },
 			{{-1, REDUCE, 23}, },
-			{{-1, REDUCE, 43}, {8, SHIFT, 73}, {10, SHIFT, 81}, },
-			{{-1, ERROR, 61}, {5, SHIFT, 82}, {22, SHIFT, 83}, },
-			{{-1, REDUCE, 3}, {4, SHIFT, 84}, },
-			{{-1, REDUCE, 5}, {6, SHIFT, 85}, {15, SHIFT, 86}, },
-			{{-1, REDUCE, 8}, {0, SHIFT, 87}, {1, SHIFT, 88}, },
-			{{-1, REDUCE, 11}, {2, SHIFT, 89}, {3, SHIFT, 90}, },
+			{{-1, REDUCE, 43}, {8, SHIFT, 75}, {10, SHIFT, 82}, },
+			{{-1, ERROR, 62}, {5, SHIFT, 83}, {22, SHIFT, 84}, },
+			{{-1, REDUCE, 3}, {4, SHIFT, 85}, },
+			{{-1, REDUCE, 5}, {6, SHIFT, 86}, {15, SHIFT, 87}, },
+			{{-1, REDUCE, 8}, {0, SHIFT, 88}, {1, SHIFT, 89}, },
+			{{-1, REDUCE, 11}, {2, SHIFT, 90}, {3, SHIFT, 91}, },
 			{{-1, REDUCE, 14}, },
 			{{-1, REDUCE, 16}, },
 			{{-1, REDUCE, 18}, },
 			{{-1, REDUCE, 24}, },
 			{{-1, REDUCE, 22}, },
-			{{-1, ERROR, 71}, {5, SHIFT, 82}, {25, SHIFT, 91}, },
-			{{-1, ERROR, 72}, {5, SHIFT, 82}, {16, SHIFT, 92}, },
-			{{-1, ERROR, 73}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, REDUCE, 1}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
+			{{-1, ERROR, 72}, {5, SHIFT, 83}, {25, SHIFT, 92}, },
+			{{-1, ERROR, 73}, {5, SHIFT, 83}, {16, SHIFT, 93}, },
+			{{-1, ERROR, 74}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 75}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, REDUCE, 1}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
 			{{-1, REDUCE, 33}, },
 			{{-1, REDUCE, 32}, },
-			{{-1, ERROR, 77}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 78}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
+			{{-1, ERROR, 79}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
 			{{-1, REDUCE, 15}, },
-			{{-1, ERROR, 80}, {5, SHIFT, 82}, {11, SHIFT, 99}, },
-			{{-1, REDUCE, 1}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 82}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 83}, {12, SHIFT, 39}, },
-			{{-1, ERROR, 84}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 85}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 86}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 87}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 88}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 89}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 90}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
-			{{-1, ERROR, 91}, {12, SHIFT, 39}, },
+			{{-1, ERROR, 81}, {5, SHIFT, 83}, {11, SHIFT, 100}, },
+			{{-1, REDUCE, 1}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 83}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 84}, {12, SHIFT, 39}, },
+			{{-1, ERROR, 85}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 86}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 87}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 88}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 89}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 90}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 91}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
+			{{-1, ERROR, 92}, {12, SHIFT, 39}, },
 			{{-1, REDUCE, 57}, },
-			{{-1, ERROR, 93}, {5, SHIFT, 82}, {9, SHIFT, 111}, },
+			{{-1, ERROR, 94}, {5, SHIFT, 83}, {11, SHIFT, 112}, },
+			{{-1, ERROR, 95}, {5, SHIFT, 83}, {9, SHIFT, 113}, },
 			{{-1, REDUCE, 39}, },
-			{{-1, REDUCE, 1}, {5, SHIFT, 82}, {14, SHIFT, 112}, },
-			{{-1, ERROR, 96}, {11, SHIFT, 115}, },
-			{{-1, ERROR, 97}, {5, SHIFT, 82}, {11, SHIFT, 116}, },
-			{{-1, ERROR, 98}, {5, SHIFT, 82}, {16, SHIFT, 117}, },
+			{{-1, REDUCE, 1}, {5, SHIFT, 83}, {14, SHIFT, 114}, },
+			{{-1, ERROR, 98}, {11, SHIFT, 117}, },
+			{{-1, ERROR, 99}, {5, SHIFT, 83}, {16, SHIFT, 118}, },
 			{{-1, REDUCE, 17}, },
-			{{-1, ERROR, 100}, {11, SHIFT, 118}, },
-			{{-1, REDUCE, 2}, {4, SHIFT, 84}, },
-			{{-1, REDUCE, 35}, {23, SHIFT, 119}, },
-			{{-1, REDUCE, 4}, {6, SHIFT, 85}, {15, SHIFT, 86}, },
-			{{-1, REDUCE, 6}, {0, SHIFT, 87}, {1, SHIFT, 88}, },
-			{{-1, REDUCE, 7}, {0, SHIFT, 87}, {1, SHIFT, 88}, },
-			{{-1, REDUCE, 9}, {2, SHIFT, 89}, {3, SHIFT, 90}, },
-			{{-1, REDUCE, 10}, {2, SHIFT, 89}, {3, SHIFT, 90}, },
+			{{-1, ERROR, 101}, {11, SHIFT, 119}, },
+			{{-1, REDUCE, 2}, {4, SHIFT, 85}, },
+			{{-1, REDUCE, 35}, {23, SHIFT, 120}, },
+			{{-1, REDUCE, 4}, {6, SHIFT, 86}, {15, SHIFT, 87}, },
+			{{-1, REDUCE, 6}, {0, SHIFT, 88}, {1, SHIFT, 89}, },
+			{{-1, REDUCE, 7}, {0, SHIFT, 88}, {1, SHIFT, 89}, },
+			{{-1, REDUCE, 9}, {2, SHIFT, 90}, {3, SHIFT, 91}, },
+			{{-1, REDUCE, 10}, {2, SHIFT, 90}, {3, SHIFT, 91}, },
 			{{-1, REDUCE, 12}, },
 			{{-1, REDUCE, 13}, },
 			{{-1, REDUCE, 27}, },
+			{{-1, ERROR, 112}, {16, SHIFT, 121}, },
 			{{-1, REDUCE, 44}, },
-			{{-1, ERROR, 112}, {7, SHIFT, 54}, {10, SHIFT, 55}, {17, SHIFT, 56}, {19, SHIFT, 57}, {20, SHIFT, 58}, {26, SHIFT, 59}, {28, SHIFT, 60}, },
+			{{-1, ERROR, 114}, {7, SHIFT, 55}, {10, SHIFT, 56}, {17, SHIFT, 57}, {19, SHIFT, 58}, {20, SHIFT, 59}, {26, SHIFT, 60}, {29, SHIFT, 61}, },
 			{{-1, REDUCE, 41}, },
 			{{-1, REDUCE, 38}, },
-			{{-1, ERROR, 115}, {16, SHIFT, 121}, },
-			{{-1, ERROR, 116}, {16, SHIFT, 122}, },
+			{{-1, ERROR, 117}, {16, SHIFT, 123}, },
 			{{-1, REDUCE, 31}, },
 			{{-1, REDUCE, 37}, },
-			{{-1, ERROR, 119}, {12, SHIFT, 39}, },
-			{{-1, REDUCE, 1}, {5, SHIFT, 82}, {14, SHIFT, 112}, },
-			{{-1, REDUCE, 28}, },
+			{{-1, ERROR, 120}, {12, SHIFT, 39}, },
 			{{-1, REDUCE, 42}, },
+			{{-1, REDUCE, 1}, {5, SHIFT, 83}, {14, SHIFT, 114}, },
+			{{-1, REDUCE, 28}, },
 			{{-1, REDUCE, 36}, },
 			{{-1, REDUCE, 40}, },
         };*/
     private static int[][][] gotoTable;
 /*      {
 			{{-1, 5}, },
-			{{-1, 22}, {0, 6}, {1, 13}, {12, 6}, {14, 6}, {23, 29}, {35, 29}, {39, 46}, {47, 46}, {74, 94}, {81, 94}, {95, 113}, {120, 113}, },
-			{{-1, 95}, {42, 61}, {43, 71}, {44, 72}, {55, 80}, {73, 93}, {77, 97}, {78, 98}, {112, 120}, },
-			{{-1, 62}, {82, 101}, },
-			{{-1, 63}, {84, 103}, },
-			{{-1, 64}, {85, 104}, {86, 105}, },
-			{{-1, 65}, {87, 106}, {88, 107}, },
-			{{-1, 66}, {54, 79}, {89, 108}, {90, 109}, },
-			{{-1, 67}, },
+			{{-1, 22}, {0, 6}, {1, 13}, {12, 6}, {14, 6}, {23, 29}, {35, 29}, {39, 47}, {48, 47}, {76, 96}, {82, 96}, {97, 115}, {122, 115}, },
+			{{-1, 97}, {42, 62}, {43, 72}, {44, 73}, {56, 81}, {74, 94}, {75, 95}, {79, 99}, {114, 122}, },
+			{{-1, 63}, {83, 102}, },
+			{{-1, 64}, {85, 104}, },
+			{{-1, 65}, {86, 105}, {87, 106}, },
+			{{-1, 66}, {88, 107}, {89, 108}, },
+			{{-1, 67}, {55, 80}, {90, 109}, {91, 110}, },
 			{{-1, 68}, },
-			{{-1, 47}, },
-			{{-1, 48}, },
-			{{-1, 40}, {37, 41}, {83, 102}, {91, 110}, {119, 123}, },
-			{{-1, 49}, {47, 75}, },
-			{{-1, 50}, },
 			{{-1, 69}, },
-			{{-1, 96}, {81, 100}, },
-			{{-1, 114}, {120, 124}, },
+			{{-1, 48}, },
+			{{-1, 49}, },
+			{{-1, 40}, {37, 41}, {84, 103}, {92, 111}, {120, 124}, },
+			{{-1, 50}, {48, 77}, },
 			{{-1, 51}, },
-			{{-1, 70}, {39, 52}, {47, 52}, },
+			{{-1, 70}, },
+			{{-1, 98}, {82, 101}, },
+			{{-1, 116}, {122, 125}, },
+			{{-1, 52}, },
+			{{-1, 71}, {39, 53}, {48, 53}, },
 			{{-1, 7}, {19, 23}, {21, 23}, {28, 35}, {32, 23}, {34, 23}, },
 			{{-1, 24}, {0, 8}, {1, 8}, {12, 8}, {14, 8}, },
 			{{-1, 9}, },
 			{{-1, 10}, },
 			{{-1, 25}, {21, 27}, {32, 36}, {34, 37}, },
 			{{-1, 30}, {35, 38}, },
-			{{-1, 53}, },
+			{{-1, 54}, },
 			{{-1, -1}, },
 			{{-1, 11}, {12, 17}, {14, 18}, },
 			{{-1, 12}, {1, 14}, },
@@ -2311,11 +2312,10 @@ public class Parser
 			"expecting: '{', 'entier', 'vrai', 'faux'",
 			"expecting: ')', '{', ',', 'entier', 'vrai', 'faux', ident, EOF",
 			"expecting: '{'",
-			"expecting: '}', 'si', 'tantque', 'retour', ident",
+			"expecting: '}', 'si', 'tantque', 'retour', 'ecrire', ident",
 			"expecting: '!', '(', nombre, 'vrai', 'faux', 'lire', ident",
 			"expecting: '[', '(', '='",
 			"expecting: '}'",
-			"expecting: '(', '}', 'si', 'tantque', 'retour', ident",
 			"expecting: '='",
 			"expecting: '+', '-', '*', '/', '&', '|', '<', ']', ')', ',', '=', ';', 'alors', 'faire'",
 			"expecting: '+', '-', '*', '/', '&', '|', '<', '[', ']', '(', ')', ',', '=', ';', 'alors', 'faire'",
@@ -2326,16 +2326,16 @@ public class Parser
 			"expecting: '|', 'faire'",
 			"expecting: '|', ';'",
 			"expecting: '!', '(', ')', nombre, 'vrai', 'faux', 'lire', ident",
-			"expecting: '}', ',', 'entier', 'vrai', 'faux', 'si', 'sinon', 'tantque', 'retour', ident, EOF",
+			"expecting: '}', ',', 'entier', 'vrai', 'faux', 'si', 'sinon', 'tantque', 'retour', 'ecrire', ident, EOF",
 			"expecting: '|', ')'",
 			"expecting: '|', ']'",
 			"expecting: '|', ')', ','",
-			"expecting: '}', 'si', 'sinon', 'tantque', 'retour', ident",
+			"expecting: '}', 'si', 'sinon', 'tantque', 'retour', 'ecrire', ident",
 			"expecting: ';'",
         };*/
     private static int[] errors;
 /*      {
-			0, 1, 2, 2, 2, 3, 4, 0, 2, 2, 0, 3, 0, 2, 0, 5, 6, 3, 3, 7, 8, 7, 9, 10, 2, 11, 12, 11, 13, 9, 9, 14, 15, 16, 15, 10, 17, 17, 9, 18, 0, 0, 19, 19, 19, 20, 21, 18, 18, 21, 18, 22, 23, 18, 19, 19, 24, 24, 24, 24, 25, 26, 27, 28, 29, 24, 24, 24, 24, 24, 24, 30, 31, 19, 32, 21, 33, 19, 19, 24, 34, 32, 19, 17, 19, 19, 19, 19, 19, 19, 19, 17, 18, 35, 11, 36, 11, 34, 31, 24, 11, 27, 37, 28, 29, 29, 24, 24, 24, 24, 18, 24, 19, 11, 11, 38, 38, 18, 24, 17, 36, 18, 22, 18, 11, 
+			0, 1, 2, 2, 2, 3, 4, 0, 2, 2, 0, 3, 0, 2, 0, 5, 6, 3, 3, 7, 8, 7, 9, 10, 2, 11, 12, 11, 13, 9, 9, 14, 15, 16, 15, 10, 17, 17, 9, 18, 0, 0, 19, 19, 19, 5, 20, 21, 18, 18, 21, 18, 18, 22, 18, 19, 19, 23, 23, 23, 23, 24, 25, 26, 27, 28, 23, 23, 23, 23, 23, 23, 29, 30, 19, 19, 31, 21, 32, 19, 23, 33, 31, 19, 17, 19, 19, 19, 19, 19, 19, 19, 17, 18, 33, 34, 11, 35, 11, 30, 23, 11, 26, 36, 27, 28, 28, 23, 23, 23, 23, 18, 37, 23, 19, 11, 11, 37, 18, 23, 17, 18, 35, 18, 18, 11, 
         };*/
 
     static 

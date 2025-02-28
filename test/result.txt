@@ -80,90 +80,6 @@
 	varloc3.l         CORRECT
 	varloc4.l         CORRECT
 	varloc5.l         CORRECT
-Évaluation de Diff de sa :
-80/80 correct (100.00%)
-	add1.sa            CORRECT
-	add2.sa            CORRECT
-	affect1.sa         CORRECT
-	affect2.sa         CORRECT
-	affect3.sa         CORRECT
-	and1.sa            CORRECT
-	and2.sa            CORRECT
-	and3.sa            CORRECT
-	and4.sa            CORRECT
-	and5.sa            CORRECT
-	appel-param1.sa    CORRECT
-	appel-param2.sa    CORRECT
-	appel-param3.sa    CORRECT
-	appel-retour1.sa   CORRECT
-	appel1.sa          CORRECT
-	appel2.sa          CORRECT
-	appel3.sa          CORRECT
-	div1.sa            CORRECT
-	div2.sa            CORRECT
-	div3.sa            CORRECT
-	div4.sa            CORRECT
-	ecrire1.sa         CORRECT
-	ecrire2.sa         CORRECT
-	egal1.sa           CORRECT
-	egal2.sa           CORRECT
-	egal3.sa           CORRECT
-	fibo.sa            CORRECT
-	inf1.sa            CORRECT
-	inf2.sa            CORRECT
-	inf3.sa            CORRECT
-	mult1.sa           CORRECT
-	mult2.sa           CORRECT
-	mult3.sa           CORRECT
-	not1.sa            CORRECT
-	not2.sa            CORRECT
-	not3.sa            CORRECT
-	or1.sa             CORRECT
-	or2.sa             CORRECT
-	or3.sa             CORRECT
-	or4.sa             CORRECT
-	or5.sa             CORRECT
-	parenth1.sa        CORRECT
-	parenth2.sa        CORRECT
-	prio34-1.sa        CORRECT
-	prio34-2.sa        CORRECT
-	prio34-3.sa        CORRECT
-	prio34-4.sa        CORRECT
-	prio45-1.sa        CORRECT
-	prio45-2.sa        CORRECT
-	prio45-3.sa        CORRECT
-	prio45-4.sa        CORRECT
-	prio56-1.sa        CORRECT
-	prio56-2.sa        CORRECT
-	prio67-1.sa        CORRECT
-	prio67-2.sa        CORRECT
-	rec1.sa            CORRECT
-	si1.sa             CORRECT
-	si2.sa             CORRECT
-	si3.sa             CORRECT
-	si4.sa             CORRECT
-	si5.sa             CORRECT
-	sub1.sa            CORRECT
-	sub2.sa            CORRECT
-	sub3.sa            CORRECT
-	tab1.sa            CORRECT
-	tab2.sa            CORRECT
-	tab3.sa            CORRECT
-	tab4.sa            CORRECT
-	tantque1.sa        CORRECT
-	tantque2.sa        CORRECT
-	tri.sa             CORRECT
-	varglob1.sa        CORRECT
-	varglob2.sa        CORRECT
-	varglob3.sa        CORRECT
-	varglob4.sa        CORRECT
-	varloc1.sa         CORRECT
-	varloc2.sa         CORRECT
-	varloc3.sa         CORRECT
-	varloc4.sa         CORRECT
-	varloc5.sa         CORRECT
-Évaluation de Diff de ts :
-0/80 correct (  0.00%)
 Évaluation de Execution de sa :
 0/80 correct (  0.00%)
 	add1.saout            INCORRECT
@@ -246,15 +162,9 @@
 	varloc3.saout         INCORRECT
 	varloc4.saout         INCORRECT
 	varloc5.saout         INCORRECT
-Évaluation de Diff de c3a :
-0/80 correct (  0.00%)
 Évaluation de Execution du c3a :
 0/80 correct (  0.00%)
-Évaluation de Diff de pre-nasm :
-0/80 correct (  0.00%)
 Évaluation de Execution du pre-nasm :
-0/80 correct (  0.00%)
-Évaluation de Diff de nasm :
 0/80 correct (  0.00%)
 Évaluation de Execution du nasm :
 0/80 correct (  0.00%)

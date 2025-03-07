@@ -81,87 +81,87 @@
 	varloc4.l         CORRECT
 	varloc5.l         CORRECT
 Évaluation de Execution de sa :
-0/80 correct (  0.00%)
-	add1.saout            INCORRECT
-	add2.saout            INCORRECT
-	affect1.saout         INCORRECT
-	affect2.saout         INCORRECT
-	affect3.saout         INCORRECT
-	and1.saout            INCORRECT
-	and2.saout            INCORRECT
-	and3.saout            INCORRECT
-	and4.saout            INCORRECT
-	and5.saout            INCORRECT
-	appel-param1.saout    INCORRECT
-	appel-param2.saout    INCORRECT
-	appel-param3.saout    INCORRECT
-	appel-retour1.saout   INCORRECT
-	appel1.saout          INCORRECT
-	appel2.saout          INCORRECT
-	appel3.saout          INCORRECT
-	div1.saout            INCORRECT
-	div2.saout            INCORRECT
-	div3.saout            INCORRECT
-	div4.saout            INCORRECT
-	ecrire1.saout         INCORRECT
-	ecrire2.saout         INCORRECT
-	egal1.saout           INCORRECT
-	egal2.saout           INCORRECT
-	egal3.saout           INCORRECT
-	fibo.saout            INCORRECT
-	inf1.saout            INCORRECT
-	inf2.saout            INCORRECT
-	inf3.saout            INCORRECT
-	mult1.saout           INCORRECT
-	mult2.saout           INCORRECT
-	mult3.saout           INCORRECT
-	not1.saout            INCORRECT
-	not2.saout            INCORRECT
-	not3.saout            INCORRECT
-	or1.saout             INCORRECT
-	or2.saout             INCORRECT
-	or3.saout             INCORRECT
-	or4.saout             INCORRECT
-	or5.saout             INCORRECT
-	parenth1.saout        INCORRECT
-	parenth2.saout        INCORRECT
-	prio34-1.saout        INCORRECT
-	prio34-2.saout        INCORRECT
-	prio34-3.saout        INCORRECT
-	prio34-4.saout        INCORRECT
-	prio45-1.saout        INCORRECT
-	prio45-2.saout        INCORRECT
-	prio45-3.saout        INCORRECT
-	prio45-4.saout        INCORRECT
-	prio56-1.saout        INCORRECT
-	prio56-2.saout        INCORRECT
-	prio67-1.saout        INCORRECT
-	prio67-2.saout        INCORRECT
-	rec1.saout            INCORRECT
-	si1.saout             INCORRECT
-	si2.saout             INCORRECT
-	si3.saout             INCORRECT
-	si4.saout             INCORRECT
-	si5.saout             INCORRECT
-	sub1.saout            INCORRECT
-	sub2.saout            INCORRECT
-	sub3.saout            INCORRECT
-	tab1.saout            INCORRECT
-	tab2.saout            INCORRECT
-	tab3.saout            INCORRECT
-	tab4.saout            INCORRECT
-	tantque1.saout        INCORRECT
-	tantque2.saout        INCORRECT
-	tri.saout             INCORRECT
-	varglob1.saout        INCORRECT
-	varglob2.saout        INCORRECT
-	varglob3.saout        INCORRECT
-	varglob4.saout        INCORRECT
-	varloc1.saout         INCORRECT
-	varloc2.saout         INCORRECT
-	varloc3.saout         INCORRECT
-	varloc4.saout         INCORRECT
-	varloc5.saout         INCORRECT
+80/80 correct (100.00%)
+	add1.saout            CORRECT
+	add2.saout            CORRECT
+	affect1.saout         CORRECT
+	affect2.saout         CORRECT
+	affect3.saout         CORRECT
+	and1.saout            CORRECT
+	and2.saout            CORRECT
+	and3.saout            CORRECT
+	and4.saout            CORRECT
+	and5.saout            CORRECT
+	appel-param1.saout    CORRECT
+	appel-param2.saout    CORRECT
+	appel-param3.saout    CORRECT
+	appel-retour1.saout   CORRECT
+	appel1.saout          CORRECT
+	appel2.saout          CORRECT
+	appel3.saout          CORRECT
+	div1.saout            CORRECT
+	div2.saout            CORRECT
+	div3.saout            CORRECT
+	div4.saout            CORRECT
+	ecrire1.saout         CORRECT
+	ecrire2.saout         CORRECT
+	egal1.saout           CORRECT
+	egal2.saout           CORRECT
+	egal3.saout           CORRECT
+	fibo.saout            CORRECT
+	inf1.saout            CORRECT
+	inf2.saout            CORRECT
+	inf3.saout            CORRECT
+	mult1.saout           CORRECT
+	mult2.saout           CORRECT
+	mult3.saout           CORRECT
+	not1.saout            CORRECT
+	not2.saout            CORRECT
+	not3.saout            CORRECT
+	or1.saout             CORRECT
+	or2.saout             CORRECT
+	or3.saout             CORRECT
+	or4.saout             CORRECT
+	or5.saout             CORRECT
+	parenth1.saout        CORRECT
+	parenth2.saout        CORRECT
+	prio34-1.saout        CORRECT
+	prio34-2.saout        CORRECT
+	prio34-3.saout        CORRECT
+	prio34-4.saout        CORRECT
+	prio45-1.saout        CORRECT
+	prio45-2.saout        CORRECT
+	prio45-3.saout        CORRECT
+	prio45-4.saout        CORRECT
+	prio56-1.saout        CORRECT
+	prio56-2.saout        CORRECT
+	prio67-1.saout        CORRECT
+	prio67-2.saout        CORRECT
+	rec1.saout            CORRECT
+	si1.saout             CORRECT
+	si2.saout             CORRECT
+	si3.saout             CORRECT
+	si4.saout             CORRECT
+	si5.saout             CORRECT
+	sub1.saout            CORRECT
+	sub2.saout            CORRECT
+	sub3.saout            CORRECT
+	tab1.saout            CORRECT
+	tab2.saout            CORRECT
+	tab3.saout            CORRECT
+	tab4.saout            CORRECT
+	tantque1.saout        CORRECT
+	tantque2.saout        CORRECT
+	tri.saout             CORRECT
+	varglob1.saout        CORRECT
+	varglob2.saout        CORRECT
+	varglob3.saout        CORRECT
+	varglob4.saout        CORRECT
+	varloc1.saout         CORRECT
+	varloc2.saout         CORRECT
+	varloc3.saout         CORRECT
+	varloc4.saout         CORRECT
+	varloc5.saout         CORRECT
 Évaluation de Execution du c3a :
 0/80 correct (  0.00%)
 Évaluation de Execution du pre-nasm :
@@ -180,10 +180,15 @@
 	mauvais_nb_arg1.l   INCORRECT
 	var_inconnue1.l     INCORRECT
 Évaluation de ERR_TYPE      :
-0/45 correct (  0.00%)
-	add1.l       INCORRECT
-	add2.l       INCORRECT
-	add3.l       INCORRECT
+8/45 correct ( 17.78%)
+	add1.l    CORRECT
+	add2.l    CORRECT
+	add3.l    CORRECT
+	and4.l    CORRECT
+	egal3.l   CORRECT
+	inf4.l    CORRECT
+	or3.l     CORRECT
+	or4.l     CORRECT
 	add4.l       INCORRECT
 	affect1.l    INCORRECT
 	affect2.l    INCORRECT
@@ -192,7 +197,6 @@
 	and1.l       INCORRECT
 	and2.l       INCORRECT
 	and3.l       INCORRECT
-	and4.l       INCORRECT
 	appel1.l     INCORRECT
 	appel2.l     INCORRECT
 	appel3.l     INCORRECT
@@ -203,11 +207,9 @@
 	div4.l       INCORRECT
 	egal1.l      INCORRECT
 	egal2.l      INCORRECT
-	egal3.l      INCORRECT
 	inf1.l       INCORRECT
 	inf2.l       INCORRECT
 	inf3.l       INCORRECT
-	inf4.l       INCORRECT
 	mult1.l      INCORRECT
 	mult2.l      INCORRECT
 	mult3.l      INCORRECT
@@ -215,8 +217,6 @@
 	not1.l       INCORRECT
 	or1.l        INCORRECT
 	or2.l        INCORRECT
-	or3.l        INCORRECT
-	or4.l        INCORRECT
 	retour1.l    INCORRECT
 	retour2.l    INCORRECT
 	retour3.l    INCORRECT
@@ -227,562 +227,5 @@
 	sub4.l       INCORRECT
 	tantque1.l   INCORRECT
 ------------------------------EVALUATION ERRORS------------------------------
-ERROR evaluateSa for input add1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input add2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input affect1.l : 'syntax error
-saParser.parser.ParserException: [1,80] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input affect2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input affect3.l : 'syntax error
-saParser.parser.ParserException: [1,39] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input and1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input and2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input and3.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input and4.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input and5.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input appel-param1.l : 'syntax error
-saParser.parser.ParserException: [1,39] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input appel-param2.l : 'syntax error
-saParser.parser.ParserException: [1,39] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input appel-param3.l : 'syntax error
-saParser.parser.ParserException: [1,39] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input appel-retour1.l : 'syntax error
-saParser.parser.ParserException: [1,193] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input appel1.l : 'syntax error
-saParser.parser.ParserException: [1,39] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input appel2.l : 'syntax error
-saParser.parser.ParserException: [1,39] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input appel3.l : 'syntax error
-saParser.parser.ParserException: [1,39] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input div1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input div2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input div3.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input div4.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input ecrire1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input ecrire2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input egal1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input egal2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input egal3.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input fibo.l : 'syntax error
-saParser.parser.ParserException: [1,468] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input inf1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input inf2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input inf3.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input mult1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input mult2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input mult3.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input not1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input not2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input not3.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input or1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input or2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input or3.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input or4.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input or5.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input parenth1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input parenth2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input prio34-1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input prio34-2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input prio34-3.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input prio34-4.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input prio45-1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input prio45-2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input prio45-3.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input prio45-4.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input prio56-1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input prio56-2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input prio67-1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input prio67-2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input rec1.l : 'syntax error
-saParser.parser.ParserException: [1,384] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input si1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input si2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input si3.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input si4.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input si5.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input sub1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input sub2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input sub3.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input tab1.l : 'syntax error
-saParser.parser.ParserException: [1,78] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input tab2.l : 'syntax error
-saParser.parser.ParserException: [1,78] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input tab3.l : 'syntax error
-saParser.parser.ParserException: [1,78] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input tab4.l : 'syntax error
-saParser.parser.ParserException: [1,78] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input tantque1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input tantque2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input tri.l : 'syntax error
-saParser.parser.ParserException: [1,86] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input varglob1.l : 'syntax error
-saParser.parser.ParserException: [1,87] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input varglob2.l : 'syntax error
-saParser.parser.ParserException: [1,87] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input varglob3.l : 'syntax error
-saParser.parser.ParserException: [1,124] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input varglob4.l : 'syntax error
-saParser.parser.ParserException: [1,124] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input varloc1.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input varloc2.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input varloc3.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input varloc4.l : 'syntax error
-saParser.parser.ParserException: [1,42] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
-'
-
-ERROR evaluateSa for input varloc5.l : 'syntax error
-saParser.parser.ParserException: [1,80] expecting: 'entier', 'bool', 'nul'
-	at saParser.parser.Parser.parse(Parser.java:190)
-	at sa.LoadSa.<init>(LoadSa.java:32)
-	at SaVM.main(SaVM.java:27)
+ERROR evaluateSa for input varloc5.l : 'ATTENTION : la variable locale ou le paramètre var1 masque une variable globale
 '

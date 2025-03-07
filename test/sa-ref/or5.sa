@@ -1,1 +1,1 @@
-(SaProg null (SaLDecFonc (SaDecFonc main null null null (SaInstBloc (SaLInst (SaInstEcriture (SaExpOr (SaExpOr faux vrai) faux)) null))) null))
+(SaProg null (SaLDecFonc (SaDecFonc main nul null null (SaInstBloc (SaLInst (SaInstEcriture (SaExpOr (SaExpOr faux vrai) faux)) null))) null))

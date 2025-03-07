@@ -108,7 +108,7 @@ public class Sc2sa extends DepthFirstAdapter {
     /** Indique l'absence de type (null) pour une option de type epsilon. */
     @Override
     public void caseAEpsilonTypeOption(AEpsilonTypeOption node) {
-        this.returnType = null;
+        this.returnType = Type.NUL;
     }
 
     // =========================================================================
@@ -170,20 +170,21 @@ public class Sc2sa extends DepthFirstAdapter {
     /** Crée un nœud SaDecVarSimple pour une déclaration de variable simple. */
     @Override
     public void caseATypeDeclaration(ATypeDeclaration node) {
-        node.getType().apply(this);                  // Récupère le type (ENTIER ou BOOL)
-        Type varType = this.returnType;
-        String varName = node.getIdent().getText();  // Récupère le nom de la variable
-        this.returnValue = new SaDecVarSimple(varName, varType); // Crée le nœud
+        node.getType().apply(this);
+        Type varType = this.returnType; // Get the type
+        String varName = node.getIdent().getText();
+        this.returnValue = new SaDecVarSimple(varName, varType); // USE varType!
     }
 
     /** Crée un nœud SaDecTab pour une déclaration de tableau. */
+    // Corrected array declaration
     @Override
     public void caseAType2Declaration(AType2Declaration node) {
-        node.getType().apply(this);                  // Récupère le type
-        Type tabType = this.returnType;
-        String tabName = node.getIdent().getText();  // Nom du tableau
-        int taille = Integer.parseInt(node.getNombre().getText()); // Taille du tableau
-        this.returnValue = new SaDecTab(tabName, tabType, taille); // Crée le nœud
+        node.getType().apply(this);
+        Type tabType = this.returnType; // Get the type
+        String tabName = node.getIdent().getText();
+        int taille = Integer.parseInt(node.getNombre().getText());
+        this.returnValue = new SaDecTab(tabName, tabType, taille); // USE tabType!
     }
 
     // =========================================================================
@@ -193,19 +194,21 @@ public class Sc2sa extends DepthFirstAdapter {
     /** Construit un nœud SaDecFonc pour une déclaration de fonction. */
     @Override
     public void caseADeclarationfonction(ADeclarationfonction node) {
-        node.getTypeOption().apply(this);            // Type de retour (ou null)
-        Type retType = this.returnType;
-        String nomFonc = node.getIdent().getText();  // Nom de la fonction
+        node.getTypeOption().apply(this);
+        Type retType = this.returnType; // Get the return type (can be null)
 
-        node.getParametre().apply(this);             // Paramètres formels
+        String nomFonc = node.getIdent().getText();
+
+        node.getParametre().apply(this);
         SaLDecVar paramList = ensureList(this.returnValue);
 
-        node.getLocal().apply(this);                 // Variables locales
+        node.getLocal().apply(this);
         SaLDecVar localList = ensureList(this.returnValue);
 
-        node.getBloc().apply(this);                  // Corps de la fonction
+        node.getBloc().apply(this);
         SaInst bloc = (SaInst) this.returnValue;
 
+        // Create SaDecFonc and use retType
         this.returnValue = new SaDecFonc(nomFonc, retType, paramList, localList, bloc);
     }
 

@@ -188,7 +188,7 @@ public class Sc2sa extends DepthFirstAdapter {
     }
 
     // =========================================================================
-    // Gestion des fonctions
+    // Gestion des fonctionsmaire des instructio
     // =========================================================================
 
     /** Construit un nœud SaDecFonc pour une déclaration de fonction. */

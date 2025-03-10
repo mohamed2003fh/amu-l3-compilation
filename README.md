@@ -42,6 +42,7 @@ Exemple TP1 :
 	public static void main(String[] args) {
 		processCommandLine(args);
 		System.out.println("[BUILD SC] ");
+}
 //		buildSc(); // <-- décommenter cette ligne
 //		System.out.println("[BUILD SA] ");
 ```

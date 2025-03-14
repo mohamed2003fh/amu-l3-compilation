@@ -1,6 +1,7 @@
 package ts;
 import sa.*;
 import util.Type;
+import util.Error;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -29,11 +30,11 @@ public class Sa2ts extends SaDepthFirstVisitor<Void> {
     }
 
     public void defaultIn(SaNode node) {
-         System.out.println("<" + node.getClass().getSimpleName() + ">");
+        System.out.println("<" + node.getClass().getSimpleName() + ">");
     }
 
     public void defaultOut(SaNode node) {
-         System.out.println("</" + node.getClass().getSimpleName() + ">");
+        System.out.println("</" + node.getClass().getSimpleName() + ">");
     }
 
     /// 1. Déclaration d'une variable simple
@@ -188,74 +189,55 @@ public class Sa2ts extends SaDepthFirstVisitor<Void> {
         defaultOut(node); // Appel de la méthode de sortie par défaut
         return null;
     }
+
     // 5. Utilisation d'une variable indicée (tableau)
     @Override
     public Void visit(SaVarIndicee node) throws Exception {
-        defaultIn(node); // Gestion standard d’entrée dans le nœud
-
-        // Étape 1 : Récupérer le nom du tableau
-        String nom = node.getNom();
-
-        // Étape 2 : Rechercher la variable dans les tables des symboles
-        TsItemVar item = null;
-        if (tableLocaleCourante != null) {
-            item = tableLocaleCourante.getVar(nom); // Recherche locale
-        }
-        if (item == null) {
-            item = tableGlobale.getVar(nom); // Recherche globale
-        }
-
-        // Étape 3 : Vérifications sémantiques
-        if (item == null) {
-            throw new Exception("Erreur sémantique : Tableau '" + nom + "' non déclaré.");
-        }
-        if (!(item instanceof TsItemVarTab)) {
-            throw new Exception("Erreur sémantique : '" + nom + "' n’est pas un tableau et ne peut pas être indicé.");
+        String idVar = node.getNom();
+        String nom_indice = node.getNom();
+        SaExp indice = node.getIndice();
+        if (tableGlobale.getVar(idVar) == null && tableGlobale.getVar(idVar).getTaille() == 1)
+            throw new ErrorException(Error.TS, "indice " + idVar + " incorrect.");
+        int taille = tableGlobale.getVar(nom_indice).getTaille();
+        if (tableGlobale.getVar(nom_indice) != null || taille != 1) {
+            node.tsItem = tableGlobale.getVar(node.getNom());
+            indice.accept(this);
+        } else {
+            throw new ErrorException(Error.TS, "indice  incorrect.");
         }
 
-        // Étape 4 : Visiter l’expression de l’indice
-        node.getIndice().accept(this);
-
-        // Étape 5 : Associer l’entrée au nœud
-        varToTsItem.put(node, item); // Si une map est utilisée
-
-        defaultOut(node); // Gestion standard de sortie du nœud
-        return null; // Retour obligatoire pour Void
+        node.tsItem = tableGlobale.getVar(node.getNom());
+        indice.accept(this);
+        return null;
     }
+
 
     // 6. Appel de fonction
     @Override
     public Void visit(SaAppel node) throws Exception {
-        defaultIn(node); // Gestion standard d'entrée dans le nœud
-
-        // Étape 1 : Récupérer le nom de la fonction appelée
-        String nomFonction = node.getNom();
-
-        // Étape 2 : Vérifier que la fonction existe dans la table globale
-        TsItemFct itemFct = tableGlobale.getFct(nomFonction);
-        if (itemFct == null) {
-            throw new Exception("Erreur sémantique : Fonction '" + nomFonction + "' non déclarée.");
-        }
-
-        // Étape 3 : Récupérer la liste des arguments passés à la fonction
+        String nom_Fonction = node.getNom();
         SaLExp arguments = node.getArguments();
-        int nbArgsAppel = (arguments != null) ? arguments.length() : 0;
-
-        // Étape 4 : Vérifier que le nombre d'arguments correspond à la déclaration
-        if (nbArgsAppel != itemFct.getNbArgs()) {
-            throw new Exception("Erreur sémantique : Nombre incorrect d'arguments pour la fonction '" +
-                    nomFonction + "'. Attendu : " + itemFct.getNbArgs() + ", Fourni : " + nbArgsAppel);
+        int nbArgs;
+        if (tableGlobale.getFct(nom_Fonction) == null) {
+            throw new ErrorException(Error.TS, "La fonction n'existe pas");
         }
-
-        // Étape 5 : Visiter chaque argument pour vérification
         if (arguments != null) {
             arguments.accept(this);
+            nbArgs = arguments.length();
+        } else {
+            nbArgs = 0;
         }
 
-        // Étape 6 : Associer l'entrée de la table des symboles au nœud d'appel
-        node.tsItem = itemFct; // Si le nœud a un attribut tsItem accessible directement
+        if (this.tableGlobale.getFct(nom_Fonction).getNbArgs() == nbArgs) {
+            node.tsItem = tableGlobale.getFct(node.getNom());
 
-        defaultOut(node); // Gestion standard de sortie du nœud
-        return null; // Retour obligatoire pour Void
+        } else {
+            throw new ErrorException(Error.TS, "Le nombre d'arguments est incorrect.on be soin de "
+                    + this.tableGlobale.getFct(nom_Fonction).getNbArgs());
+        }
+
+        node.tsItem = tableGlobale.getFct(node.getNom());
+        return null;
     }
+
 }

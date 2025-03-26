@@ -50,9 +50,13 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
     public void caseAProgramme(AProgramme node)
     {
         inAProgramme(node);
-        if(node.getListDeclarationGlobal() != null)
+        if(node.getListDeclarationFonction() != null)
         {
-            node.getListDeclarationGlobal().apply(this);
+            node.getListDeclarationFonction().apply(this);
+        }
+        if(node.getListDeclarationVariable() != null)
+        {
+            node.getListDeclarationVariable().apply(this);
         }
         outAProgramme(node);
     }
@@ -1293,48 +1297,6 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         outABoolType(node);
     }
 
-    public void inAVraiBool(AVraiBool node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAVraiBool(AVraiBool node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAVraiBool(AVraiBool node)
-    {
-        inAVraiBool(node);
-        if(node.getVrai() != null)
-        {
-            node.getVrai().apply(this);
-        }
-        outAVraiBool(node);
-    }
-
-    public void inAFauxBool(AFauxBool node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAFauxBool(AFauxBool node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAFauxBool(AFauxBool node)
-    {
-        inAFauxBool(node);
-        if(node.getFaux() != null)
-        {
-            node.getFaux().apply(this);
-        }
-        outAFauxBool(node);
-    }
-
     public void inADeclarationfonction(ADeclarationfonction node)
     {
         defaultIn(node);
@@ -1591,122 +1553,5 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
             node.getDeclarationfonction().apply(this);
         }
         outADeclarationfonctionType2ListDeclarationFonction(node);
-    }
-
-    public void inADeclarationGlobalListListDeclarationGlobal(ADeclarationGlobalListListDeclarationGlobal node)
-    {
-        defaultIn(node);
-    }
-
-    public void outADeclarationGlobalListListDeclarationGlobal(ADeclarationGlobalListListDeclarationGlobal node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseADeclarationGlobalListListDeclarationGlobal(ADeclarationGlobalListListDeclarationGlobal node)
-    {
-        inADeclarationGlobalListListDeclarationGlobal(node);
-        if(node.getListDeclarationGlobal() != null)
-        {
-            node.getListDeclarationGlobal().apply(this);
-        }
-        if(node.getDeclarationGlobal() != null)
-        {
-            node.getDeclarationGlobal().apply(this);
-        }
-        outADeclarationGlobalListListDeclarationGlobal(node);
-    }
-
-    public void inADeclarationGlobalListVListDeclarationGlobal(ADeclarationGlobalListVListDeclarationGlobal node)
-    {
-        defaultIn(node);
-    }
-
-    public void outADeclarationGlobalListVListDeclarationGlobal(ADeclarationGlobalListVListDeclarationGlobal node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseADeclarationGlobalListVListDeclarationGlobal(ADeclarationGlobalListVListDeclarationGlobal node)
-    {
-        inADeclarationGlobalListVListDeclarationGlobal(node);
-        if(node.getListDeclarationGlobal() != null)
-        {
-            node.getListDeclarationGlobal().apply(this);
-        }
-        if(node.getDeclarationGlobal() != null)
-        {
-            node.getDeclarationGlobal().apply(this);
-        }
-        if(node.getVirgule() != null)
-        {
-            node.getVirgule().apply(this);
-        }
-        outADeclarationGlobalListVListDeclarationGlobal(node);
-    }
-
-    public void inAEpsilonListDeclarationGlobal(AEpsilonListDeclarationGlobal node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAEpsilonListDeclarationGlobal(AEpsilonListDeclarationGlobal node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAEpsilonListDeclarationGlobal(AEpsilonListDeclarationGlobal node)
-    {
-        inAEpsilonListDeclarationGlobal(node);
-        if(node.getEpsilon() != null)
-        {
-            node.getEpsilon().apply(this);
-        }
-        outAEpsilonListDeclarationGlobal(node);
-    }
-
-    public void inADeclarationDeclarationGlobal(ADeclarationDeclarationGlobal node)
-    {
-        defaultIn(node);
-    }
-
-    public void outADeclarationDeclarationGlobal(ADeclarationDeclarationGlobal node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseADeclarationDeclarationGlobal(ADeclarationDeclarationGlobal node)
-    {
-        inADeclarationDeclarationGlobal(node);
-        if(node.getDeclaration() != null)
-        {
-            node.getDeclaration().apply(this);
-        }
-        outADeclarationDeclarationGlobal(node);
-    }
-
-    public void inADeclarationfonctionDeclarationGlobal(ADeclarationfonctionDeclarationGlobal node)
-    {
-        defaultIn(node);
-    }
-
-    public void outADeclarationfonctionDeclarationGlobal(ADeclarationfonctionDeclarationGlobal node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseADeclarationfonctionDeclarationGlobal(ADeclarationfonctionDeclarationGlobal node)
-    {
-        inADeclarationfonctionDeclarationGlobal(node);
-        if(node.getDeclarationfonction() != null)
-        {
-            node.getDeclarationfonction().apply(this);
-        }
-        outADeclarationfonctionDeclarationGlobal(node);
     }
 }

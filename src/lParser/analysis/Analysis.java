@@ -61,8 +61,6 @@ public interface Analysis extends Switch
     void caseAType2Declaration(AType2Declaration node);
     void caseAEntierType(AEntierType node);
     void caseABoolType(ABoolType node);
-    void caseAVraiBool(AVraiBool node);
-    void caseAFauxBool(AFauxBool node);
     void caseADeclarationfonction(ADeclarationfonction node);
     void caseATypeTypeOption(ATypeTypeOption node);
     void caseAEpsilonTypeOption(AEpsilonTypeOption node);
@@ -73,11 +71,6 @@ public interface Analysis extends Switch
     void caseARetour(ARetour node);
     void caseADeclarationfonctionListDeclarationFonction(ADeclarationfonctionListDeclarationFonction node);
     void caseADeclarationfonctionType2ListDeclarationFonction(ADeclarationfonctionType2ListDeclarationFonction node);
-    void caseADeclarationGlobalListListDeclarationGlobal(ADeclarationGlobalListListDeclarationGlobal node);
-    void caseADeclarationGlobalListVListDeclarationGlobal(ADeclarationGlobalListVListDeclarationGlobal node);
-    void caseAEpsilonListDeclarationGlobal(AEpsilonListDeclarationGlobal node);
-    void caseADeclarationDeclarationGlobal(ADeclarationDeclarationGlobal node);
-    void caseADeclarationfonctionDeclarationGlobal(ADeclarationfonctionDeclarationGlobal node);
 
     void caseTEspaces(TEspaces node);
     void caseTCommentaire(TCommentaire node);
@@ -100,6 +93,7 @@ public interface Analysis extends Switch
     void caseTPointvirgule(TPointvirgule node);
     void caseTNombre(TNombre node);
     void caseTEntier(TEntier node);
+    void caseTBool(TBool node);
     void caseTVrai(TVrai node);
     void caseTFaux(TFaux node);
     void caseTSi(TSi node);

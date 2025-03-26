@@ -1,4 +1,4 @@
-	global iprintLF
+yèuy	global iprintLF
 ;------------------------------------------
 ; void readline
 ; Read a line from stdin, store string after [$eax]

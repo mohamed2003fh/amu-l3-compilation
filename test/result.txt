@@ -1,85 +1,85 @@
 Évaluation de 5 :
-68/80 correct ( 85.00%)
-	add1.l       CORRECT
-	add2.l       CORRECT
-	affect1.l    CORRECT
-	affect2.l    CORRECT
-	and1.l       CORRECT
-	and2.l       CORRECT
-	and3.l       CORRECT
-	and4.l       CORRECT
-	and5.l       CORRECT
-	div1.l       CORRECT
-	div2.l       CORRECT
-	div3.l       CORRECT
-	div4.l       CORRECT
-	ecrire1.l    CORRECT
-	ecrire2.l    CORRECT
-	egal1.l      CORRECT
-	egal2.l      CORRECT
-	egal3.l      CORRECT
-	inf1.l       CORRECT
-	inf2.l       CORRECT
-	inf3.l       CORRECT
-	mult1.l      CORRECT
-	mult2.l      CORRECT
-	mult3.l      CORRECT
-	not1.l       CORRECT
-	not2.l       CORRECT
-	not3.l       CORRECT
-	or1.l        CORRECT
-	or2.l        CORRECT
-	or3.l        CORRECT
-	or4.l        CORRECT
-	or5.l        CORRECT
-	parenth1.l   CORRECT
-	parenth2.l   CORRECT
-	prio34-1.l   CORRECT
-	prio34-2.l   CORRECT
-	prio34-3.l   CORRECT
-	prio34-4.l   CORRECT
-	prio45-1.l   CORRECT
-	prio45-2.l   CORRECT
-	prio45-3.l   CORRECT
-	prio45-4.l   CORRECT
-	prio56-1.l   CORRECT
-	prio56-2.l   CORRECT
-	prio67-1.l   CORRECT
-	prio67-2.l   CORRECT
-	si1.l        CORRECT
-	si2.l        CORRECT
-	si3.l        CORRECT
-	si4.l        CORRECT
-	si5.l        CORRECT
-	sub1.l       CORRECT
-	sub2.l       CORRECT
-	sub3.l       CORRECT
-	tab1.l       CORRECT
-	tab2.l       CORRECT
-	tab3.l       CORRECT
-	tab4.l       CORRECT
-	tantque1.l   CORRECT
-	tantque2.l   CORRECT
-	varglob1.l   CORRECT
-	varglob2.l   CORRECT
-	varglob3.l   CORRECT
-	varglob4.l   CORRECT
-	varloc1.l    CORRECT
-	varloc2.l    CORRECT
-	varloc3.l    CORRECT
-	varloc4.l    CORRECT
-	affect3.l         INCORRECT
-	appel-param1.l    INCORRECT
-	appel-param2.l    INCORRECT
-	appel-param3.l    INCORRECT
-	appel-retour1.l   INCORRECT
-	appel1.l          INCORRECT
-	appel2.l          INCORRECT
-	appel3.l          INCORRECT
-	fibo.l            INCORRECT
-	rec1.l            INCORRECT
-	tri.l             INCORRECT
-	varloc5.l         INCORRECT
+80/80 correct (100.00%)
+	add1.l            CORRECT
+	add2.l            CORRECT
+	affect1.l         CORRECT
+	affect2.l         CORRECT
+	affect3.l         CORRECT
+	and1.l            CORRECT
+	and2.l            CORRECT
+	and3.l            CORRECT
+	and4.l            CORRECT
+	and5.l            CORRECT
+	appel-param1.l    CORRECT
+	appel-param2.l    CORRECT
+	appel-param3.l    CORRECT
+	appel-retour1.l   CORRECT
+	appel1.l          CORRECT
+	appel2.l          CORRECT
+	appel3.l          CORRECT
+	div1.l            CORRECT
+	div2.l            CORRECT
+	div3.l            CORRECT
+	div4.l            CORRECT
+	ecrire1.l         CORRECT
+	ecrire2.l         CORRECT
+	egal1.l           CORRECT
+	egal2.l           CORRECT
+	egal3.l           CORRECT
+	fibo.l            CORRECT
+	inf1.l            CORRECT
+	inf2.l            CORRECT
+	inf3.l            CORRECT
+	mult1.l           CORRECT
+	mult2.l           CORRECT
+	mult3.l           CORRECT
+	not1.l            CORRECT
+	not2.l            CORRECT
+	not3.l            CORRECT
+	or1.l             CORRECT
+	or2.l             CORRECT
+	or3.l             CORRECT
+	or4.l             CORRECT
+	or5.l             CORRECT
+	parenth1.l        CORRECT
+	parenth2.l        CORRECT
+	prio34-1.l        CORRECT
+	prio34-2.l        CORRECT
+	prio34-3.l        CORRECT
+	prio34-4.l        CORRECT
+	prio45-1.l        CORRECT
+	prio45-2.l        CORRECT
+	prio45-3.l        CORRECT
+	prio45-4.l        CORRECT
+	prio56-1.l        CORRECT
+	prio56-2.l        CORRECT
+	prio67-1.l        CORRECT
+	prio67-2.l        CORRECT
+	rec1.l            CORRECT
+	si1.l             CORRECT
+	si2.l             CORRECT
+	si3.l             CORRECT
+	si4.l             CORRECT
+	si5.l             CORRECT
+	sub1.l            CORRECT
+	sub2.l            CORRECT
+	sub3.l            CORRECT
+	tab1.l            CORRECT
+	tab2.l            CORRECT
+	tab3.l            CORRECT
+	tab4.l            CORRECT
+	tantque1.l        CORRECT
+	tantque2.l        CORRECT
+	tri.l             CORRECT
+	varglob1.l        CORRECT
+	varglob2.l        CORRECT
+	varglob3.l        CORRECT
+	varglob4.l        CORRECT
+	varloc1.l         CORRECT
+	varloc2.l         CORRECT
+	varloc3.l         CORRECT
+	varloc4.l         CORRECT
+	varloc5.l         CORRECT
 Évaluation de Execution de sa :
 80/80 correct (100.00%)
 	add1.saout            CORRECT
@@ -163,69 +163,869 @@
 	varloc4.saout         CORRECT
 	varloc5.saout         CORRECT
 Évaluation de Execution du c3a :
-0/80 correct (  0.00%)
+80/80 correct (100.00%)
+	add1.c3aout            CORRECT
+	add2.c3aout            CORRECT
+	affect1.c3aout         CORRECT
+	affect2.c3aout         CORRECT
+	affect3.c3aout         CORRECT
+	and1.c3aout            CORRECT
+	and2.c3aout            CORRECT
+	and3.c3aout            CORRECT
+	and4.c3aout            CORRECT
+	and5.c3aout            CORRECT
+	appel-param1.c3aout    CORRECT
+	appel-param2.c3aout    CORRECT
+	appel-param3.c3aout    CORRECT
+	appel-retour1.c3aout   CORRECT
+	appel1.c3aout          CORRECT
+	appel2.c3aout          CORRECT
+	appel3.c3aout          CORRECT
+	div1.c3aout            CORRECT
+	div2.c3aout            CORRECT
+	div3.c3aout            CORRECT
+	div4.c3aout            CORRECT
+	ecrire1.c3aout         CORRECT
+	ecrire2.c3aout         CORRECT
+	egal1.c3aout           CORRECT
+	egal2.c3aout           CORRECT
+	egal3.c3aout           CORRECT
+	fibo.c3aout            CORRECT
+	inf1.c3aout            CORRECT
+	inf2.c3aout            CORRECT
+	inf3.c3aout            CORRECT
+	mult1.c3aout           CORRECT
+	mult2.c3aout           CORRECT
+	mult3.c3aout           CORRECT
+	not1.c3aout            CORRECT
+	not2.c3aout            CORRECT
+	not3.c3aout            CORRECT
+	or1.c3aout             CORRECT
+	or2.c3aout             CORRECT
+	or3.c3aout             CORRECT
+	or4.c3aout             CORRECT
+	or5.c3aout             CORRECT
+	parenth1.c3aout        CORRECT
+	parenth2.c3aout        CORRECT
+	prio34-1.c3aout        CORRECT
+	prio34-2.c3aout        CORRECT
+	prio34-3.c3aout        CORRECT
+	prio34-4.c3aout        CORRECT
+	prio45-1.c3aout        CORRECT
+	prio45-2.c3aout        CORRECT
+	prio45-3.c3aout        CORRECT
+	prio45-4.c3aout        CORRECT
+	prio56-1.c3aout        CORRECT
+	prio56-2.c3aout        CORRECT
+	prio67-1.c3aout        CORRECT
+	prio67-2.c3aout        CORRECT
+	rec1.c3aout            CORRECT
+	si1.c3aout             CORRECT
+	si2.c3aout             CORRECT
+	si3.c3aout             CORRECT
+	si4.c3aout             CORRECT
+	si5.c3aout             CORRECT
+	sub1.c3aout            CORRECT
+	sub2.c3aout            CORRECT
+	sub3.c3aout            CORRECT
+	tab1.c3aout            CORRECT
+	tab2.c3aout            CORRECT
+	tab3.c3aout            CORRECT
+	tab4.c3aout            CORRECT
+	tantque1.c3aout        CORRECT
+	tantque2.c3aout        CORRECT
+	tri.c3aout             CORRECT
+	varglob1.c3aout        CORRECT
+	varglob2.c3aout        CORRECT
+	varglob3.c3aout        CORRECT
+	varglob4.c3aout        CORRECT
+	varloc1.c3aout         CORRECT
+	varloc2.c3aout         CORRECT
+	varloc3.c3aout         CORRECT
+	varloc4.c3aout         CORRECT
+	varloc5.c3aout         CORRECT
 Évaluation de Execution du pre-nasm :
 0/80 correct (  0.00%)
+	add1.pre-nasmout            INCORRECT
+	add2.pre-nasmout            INCORRECT
+	affect1.pre-nasmout         INCORRECT
+	affect2.pre-nasmout         INCORRECT
+	affect3.pre-nasmout         INCORRECT
+	and1.pre-nasmout            INCORRECT
+	and2.pre-nasmout            INCORRECT
+	and3.pre-nasmout            INCORRECT
+	and4.pre-nasmout            INCORRECT
+	and5.pre-nasmout            INCORRECT
+	appel-param1.pre-nasmout    INCORRECT
+	appel-param2.pre-nasmout    INCORRECT
+	appel-param3.pre-nasmout    INCORRECT
+	appel-retour1.pre-nasmout   INCORRECT
+	appel1.pre-nasmout          INCORRECT
+	appel2.pre-nasmout          INCORRECT
+	appel3.pre-nasmout          INCORRECT
+	div1.pre-nasmout            INCORRECT
+	div2.pre-nasmout            INCORRECT
+	div3.pre-nasmout            INCORRECT
+	div4.pre-nasmout            INCORRECT
+	ecrire1.pre-nasmout         INCORRECT
+	ecrire2.pre-nasmout         INCORRECT
+	egal1.pre-nasmout           INCORRECT
+	egal2.pre-nasmout           INCORRECT
+	egal3.pre-nasmout           INCORRECT
+	fibo.pre-nasmout            INCORRECT
+	inf1.pre-nasmout            INCORRECT
+	inf2.pre-nasmout            INCORRECT
+	inf3.pre-nasmout            INCORRECT
+	mult1.pre-nasmout           INCORRECT
+	mult2.pre-nasmout           INCORRECT
+	mult3.pre-nasmout           INCORRECT
+	not1.pre-nasmout            INCORRECT
+	not2.pre-nasmout            INCORRECT
+	not3.pre-nasmout            INCORRECT
+	or1.pre-nasmout             INCORRECT
+	or2.pre-nasmout             INCORRECT
+	or3.pre-nasmout             INCORRECT
+	or4.pre-nasmout             INCORRECT
+	or5.pre-nasmout             INCORRECT
+	parenth1.pre-nasmout        INCORRECT
+	parenth2.pre-nasmout        INCORRECT
+	prio34-1.pre-nasmout        INCORRECT
+	prio34-2.pre-nasmout        INCORRECT
+	prio34-3.pre-nasmout        INCORRECT
+	prio34-4.pre-nasmout        INCORRECT
+	prio45-1.pre-nasmout        INCORRECT
+	prio45-2.pre-nasmout        INCORRECT
+	prio45-3.pre-nasmout        INCORRECT
+	prio45-4.pre-nasmout        INCORRECT
+	prio56-1.pre-nasmout        INCORRECT
+	prio56-2.pre-nasmout        INCORRECT
+	prio67-1.pre-nasmout        INCORRECT
+	prio67-2.pre-nasmout        INCORRECT
+	rec1.pre-nasmout            INCORRECT
+	si1.pre-nasmout             INCORRECT
+	si2.pre-nasmout             INCORRECT
+	si3.pre-nasmout             INCORRECT
+	si4.pre-nasmout             INCORRECT
+	si5.pre-nasmout             INCORRECT
+	sub1.pre-nasmout            INCORRECT
+	sub2.pre-nasmout            INCORRECT
+	sub3.pre-nasmout            INCORRECT
+	tab1.pre-nasmout            INCORRECT
+	tab2.pre-nasmout            INCORRECT
+	tab3.pre-nasmout            INCORRECT
+	tab4.pre-nasmout            INCORRECT
+	tantque1.pre-nasmout        INCORRECT
+	tantque2.pre-nasmout        INCORRECT
+	tri.pre-nasmout             INCORRECT
+	varglob1.pre-nasmout        INCORRECT
+	varglob2.pre-nasmout        INCORRECT
+	varglob3.pre-nasmout        INCORRECT
+	varglob4.pre-nasmout        INCORRECT
+	varloc1.pre-nasmout         INCORRECT
+	varloc2.pre-nasmout         INCORRECT
+	varloc3.pre-nasmout         INCORRECT
+	varloc4.pre-nasmout         INCORRECT
+	varloc5.pre-nasmout         INCORRECT
 Évaluation de Execution du nasm :
 0/80 correct (  0.00%)
 Évaluation de Execution du binaire :
 0/80 correct (  0.00%)
 Évaluation de ERR_TS        :
-5/7 correct ( 71.43%)
+7/7 correct (100.00%)
+	double_dec1.l       CORRECT
+	double_dec2.l       CORRECT
 	double_dec3.l       CORRECT
 	double_dec4.l       CORRECT
 	fct_inconnue1.l     CORRECT
 	mauvais_nb_arg1.l   CORRECT
 	var_inconnue1.l     CORRECT
-	double_dec1.l   INCORRECT
-	double_dec2.l   INCORRECT
 Évaluation de ERR_TYPE      :
-0/45 correct (  0.00%)
-	add1.l       INCORRECT
-	add2.l       INCORRECT
-	add3.l       INCORRECT
-	add4.l       INCORRECT
-	affect1.l    INCORRECT
-	affect2.l    INCORRECT
-	affect3.l    INCORRECT
-	affect4.l    INCORRECT
-	and1.l       INCORRECT
-	and2.l       INCORRECT
-	and3.l       INCORRECT
-	and4.l       INCORRECT
-	appel1.l     INCORRECT
-	appel2.l     INCORRECT
-	appel3.l     INCORRECT
-	appel4.l     INCORRECT
-	div1.l       INCORRECT
-	div2.l       INCORRECT
-	div3.l       INCORRECT
-	div4.l       INCORRECT
-	egal1.l      INCORRECT
-	egal2.l      INCORRECT
-	egal3.l      INCORRECT
-	inf1.l       INCORRECT
-	inf2.l       INCORRECT
-	inf3.l       INCORRECT
-	inf4.l       INCORRECT
-	mult1.l      INCORRECT
-	mult2.l      INCORRECT
-	mult3.l      INCORRECT
-	mult4.l      INCORRECT
-	not1.l       INCORRECT
-	or1.l        INCORRECT
-	or2.l        INCORRECT
-	or3.l        INCORRECT
-	or4.l        INCORRECT
-	retour1.l    INCORRECT
-	retour2.l    INCORRECT
-	retour3.l    INCORRECT
-	si1.l        INCORRECT
-	sub1.l       INCORRECT
-	sub2.l       INCORRECT
-	sub3.l       INCORRECT
-	sub4.l       INCORRECT
-	tantque1.l   INCORRECT
+45/45 correct (100.00%)
+	add1.l       CORRECT
+	add2.l       CORRECT
+	add3.l       CORRECT
+	add4.l       CORRECT
+	affect1.l    CORRECT
+	affect2.l    CORRECT
+	affect3.l    CORRECT
+	affect4.l    CORRECT
+	and1.l       CORRECT
+	and2.l       CORRECT
+	and3.l       CORRECT
+	and4.l       CORRECT
+	appel1.l     CORRECT
+	appel2.l     CORRECT
+	appel3.l     CORRECT
+	appel4.l     CORRECT
+	div1.l       CORRECT
+	div2.l       CORRECT
+	div3.l       CORRECT
+	div4.l       CORRECT
+	egal1.l      CORRECT
+	egal2.l      CORRECT
+	egal3.l      CORRECT
+	inf1.l       CORRECT
+	inf2.l       CORRECT
+	inf3.l       CORRECT
+	inf4.l       CORRECT
+	mult1.l      CORRECT
+	mult2.l      CORRECT
+	mult3.l      CORRECT
+	mult4.l      CORRECT
+	not1.l       CORRECT
+	or1.l        CORRECT
+	or2.l        CORRECT
+	or3.l        CORRECT
+	or4.l        CORRECT
+	retour1.l    CORRECT
+	retour2.l    CORRECT
+	retour3.l    CORRECT
+	si1.l        CORRECT
+	sub1.l       CORRECT
+	sub2.l       CORRECT
+	sub3.l       CORRECT
+	sub4.l       CORRECT
+	tantque1.l   CORRECT
 ------------------------------EVALUATION ERRORS------------------------------
 ERROR evaluateSa for input varloc5.l : 'ATTENTION : la variable locale ou le paramètre var1 masque une variable globale
+'
+
+ERROR evaluatePreNasm for input add1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input add2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input affect1.l : 'syntax error
+nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input affect2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input affect3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input and1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input and2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input and3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input and4.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input and5.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input appel-param1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input appel-param2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input appel-param3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input appel-retour1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input appel1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input appel2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input appel3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input div1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input div2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input div3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input div4.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input ecrire1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input ecrire2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input egal1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input egal2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input egal3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input fibo.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input inf1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input inf2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input inf3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input mult1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input mult2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input mult3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input not1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input not2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input not3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input or1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input or2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input or3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input or4.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input or5.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input parenth1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input parenth2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input prio34-1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input prio34-2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input prio34-3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input prio34-4.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input prio45-1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input prio45-2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input prio45-3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input prio45-4.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input prio56-1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input prio56-2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input prio67-1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input prio67-2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input rec1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input si1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input si2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input si3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input si4.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input si5.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input sub1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input sub2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input sub3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input tab1.l : 'syntax error
+nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input tab2.l : 'syntax error
+nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input tab3.l : 'syntax error
+nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input tab4.l : 'syntax error
+nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input tantque1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input tantque2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input tri.l : 'syntax error
+nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input varglob1.l : 'syntax error
+nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input varglob2.l : 'syntax error
+nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input varglob3.l : 'syntax error
+nasmParser.parser.ParserException: [11,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input varglob4.l : 'syntax error
+nasmParser.parser.ParserException: [11,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input varloc1.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input varloc2.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input varloc3.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input varloc4.l : 'syntax error
+nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluatePreNasm for input varloc5.l : 'syntax error
+nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+	at nasmParser.parser.Parser.parse(Parser.java:181)
+	at nasm.LoadNasm.<init>(LoadNasm.java:36)
+	at NasmVM.run(NasmVM.java:22)
+	at NasmVM.main(NasmVM.java:51)
 '

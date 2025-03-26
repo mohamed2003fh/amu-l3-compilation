@@ -7,7 +7,7 @@ import lParser.analysis.*;
 @SuppressWarnings("nls")
 public final class ABoolType extends PType
 {
-    private PBool _bool_;
+    private TBool _bool_;
 
     public ABoolType()
     {
@@ -15,7 +15,7 @@ public final class ABoolType extends PType
     }
 
     public ABoolType(
-        @SuppressWarnings("hiding") PBool _bool_)
+        @SuppressWarnings("hiding") TBool _bool_)
     {
         // Constructor
         setBool(_bool_);
@@ -35,12 +35,12 @@ public final class ABoolType extends PType
         ((Analysis) sw).caseABoolType(this);
     }
 
-    public PBool getBool()
+    public TBool getBool()
     {
         return this._bool_;
     }
 
-    public void setBool(PBool node)
+    public void setBool(TBool node)
     {
         if(this._bool_ != null)
         {
@@ -86,7 +86,7 @@ public final class ABoolType extends PType
         // Replace child
         if(this._bool_ == oldChild)
         {
-            setBool((PBool) newChild);
+            setBool((TBool) newChild);
             return;
         }
 

@@ -1,605 +1,758 @@
 package sa;
-
 import lParser.analysis.*;
 import lParser.node.*;
 import util.Type;
-import lParser.analysis.DepthFirstAdapter;
-import java.util.ArrayList;
 
-/**
- * Classe Sc2sa : Transforme un AST généré par un parser en un AST basé sur SaNode.
- * Implémente le pattern Visitor via DepthFirstAdapter pour une traversée en profondeur.
- */
-public class Sc2sa extends DepthFirstAdapter {
-    // Champs pour stocker les résultats temporaires et l'AST final
-    private SaNode returnValue;              // Résultat temporaire d'une visite
-    private Type returnType;                 // Type temporaire (ex. ENTIER, BOOL)
-    private SaProg saRoot = null;            // Racine de l'AST SaNode final
+public class Sc2sa extends DepthFirstAdapter
+{
+    private SaNode returnValue;
+    private Type returnType;
+    private SaProg saRoot = null;
 
-    // Listes temporaires pour accumuler les déclarations globales
-    private ArrayList<SaDecVar> globalVarList = new ArrayList<>(); // Variables globales
-    private ArrayList<SaDecFonc> globalFoncList = new ArrayList<>(); // Fonctions globales
+    public void defaultIn(@SuppressWarnings("unused") Node node)
+    {
+        //System.out.println("<" + node.getClass().getSimpleName() + ">");
+    }
 
-    // =========================================================================
-    // Méthodes utilitaires
-    // =========================================================================
+    public void defaultOut(@SuppressWarnings("unused") Node node)
+    {
+        //System.out.println("</" + node.getClass().getSimpleName() + ">");
+    }
 
-    /**
-     * Retourne la racine de l'AST SaNode après transformation.
-     * @return SaProg - La racine de l'AST transformé
-     */
-    public SaProg getRoot() {
+    public SaProg getRoot()
+    {
         return this.saRoot;
     }
 
-    /**
-     * Construit une liste chaînée de déclarations de variables à partir d'une ArrayList.
-     * @param vars Liste des déclarations de variables
-     * @param i Index courant
-     * @return SaLDecVar - Liste chaînée ou null si fin atteinte
-     */
-    private SaLDecVar buildSaLDecVar(ArrayList<SaDecVar> vars, int i) {
-        if (i >= vars.size()) return null;
-        return new SaLDecVar(vars.get(i), buildSaLDecVar(vars, i + 1));
-    }
-
-    /**
-     * Construit une liste chaînée de déclarations de fonctions à partir d'une ArrayList.
-     * @param foncs Liste des déclarations de fonctions
-     * @param i Index courant
-     * @return SaLDecFonc - Liste chaînée ou null si fin atteinte
-     */
-    private SaLDecFonc buildSaLDecFonc(ArrayList<SaDecFonc> foncs, int i) {
-        if (i >= foncs.size()) return null;
-        return new SaLDecFonc(foncs.get(i), buildSaLDecFonc(foncs, i + 1));
-    }
-
-    /**
-     * Assure que l'objet est une liste SaLDecVar ou le convertit en une liste.
-     * @param obj Objet à vérifier (null, SaLDecVar ou SaDecVar)
-     * @return SaLDecVar - Liste chaînée ou null
-     * @throws RuntimeException si type inattendu
-     */
-    private SaLDecVar ensureList(Object obj) {
-        if (obj == null) return null;
-        if (obj instanceof SaLDecVar) return (SaLDecVar) obj;
-        if (obj instanceof SaDecVar) return new SaLDecVar((SaDecVar) obj, null);
-        throw new RuntimeException("Type inattendu pour une liste de déclarations : " + obj.getClass());
-    }
-
-    // =========================================================================
-    // Méthodes de débogage
-    // =========================================================================
-
-    /**
-     * Appelé au début de la visite d'un nœud (débogage désactivé).
-     * @param node Nœud en cours de visite
-     */
-    @Override
-    public void defaultIn(@SuppressWarnings("unused") Node node) {
-        // System.out.println("<" + node.getClass().getSimpleName() + ">");
-    }
-
-    /**
-     * Appelé à la fin de la visite d'un nœud (débogage désactivé).
-     * @param node Nœud en cours de visite
-     */
-    @Override
-    public void defaultOut(@SuppressWarnings("unused") Node node) {
-        // System.out.println("</" + node.getClass().getSimpleName() + ">");
-    }
-
-    // =========================================================================
-    // Gestion des types
-    // =========================================================================
-
-    /** Définit le type retour comme ENTIER pour un nœud de type entier. */
-    @Override
-    public void caseAEntierType(AEntierType node) {
-        this.returnType = Type.ENTIER;
-    }
-
-    /** Définit le type retour comme BOOL pour un nœud de type booléen. */
-    @Override
-    public void caseABoolType(ABoolType node) {
-        this.returnType = Type.BOOL;
-    }
-
-    /** Indique l'absence de type (null) pour une option de type epsilon. */
-    @Override
-    public void caseAEpsilonTypeOption(AEpsilonTypeOption node) {
-        this.returnType = Type.NUL;
-    }
-
-    // =========================================================================
-    // Gestion du programme principal
-    // =========================================================================
-
-    /**
-     * Transforme le nœud racine du programme en SaProg.
-     * Visite les déclarations globales et construit l'AST final.
-     */
+    // Programme
     @Override
     public void caseAProgramme(AProgramme node) {
-        // 1) Visiter les déclarations globales pour remplir globalVarList et globalFoncList
-        node.getListDeclarationGlobal().apply(this);
+        // Visit list of variable declarations
+        if (node.getListDeclarationVariable() != null) {
+            node.getListDeclarationVariable().apply(this);
+        }
+        SaLDecVar variables = (SaLDecVar) this.returnValue;
 
-        // 2) Construire les listes chaînées
-        SaLDecVar varList = buildSaLDecVar(this.globalVarList, 0);
-        SaLDecFonc foncList = buildSaLDecFonc(this.globalFoncList, 0);
+        // Visit list of function declarations
+        if (node.getListDeclarationFonction() != null) {
+            node.getListDeclarationFonction().apply(this);
+        }
+        SaLDecFonc fonctions = (SaLDecFonc) this.returnValue;
 
-        // 3) Créer la racine de l'AST SaNode
-        this.saRoot = new SaProg(varList, foncList);
-        this.returnValue = this.saRoot; // Cohérence avec le Visitor
+        // Create the program node
+        this.saRoot = new SaProg(variables, fonctions);
+        this.returnValue = this.saRoot;
     }
 
-    // =========================================================================
-    // Gestion des déclarations globales
-    // =========================================================================
-
-    /** Visite une liste récursive de déclarations globales séparées par des virgules. */
+    // List of variable declarations
     @Override
-    public void caseADeclarationGlobalListVListDeclarationGlobal(ADeclarationGlobalListVListDeclarationGlobal node) {
-        node.getDeclarationGlobal().apply(this);
-        node.getListDeclarationGlobal().apply(this);
-        this.returnValue = null; // Pas de résultat direct
+    public void caseADeclarationListDeclarationVariable(ADeclarationListDeclarationVariable node) {
+        // Visit the declaration
+        if (node.getDeclaration() != null) {
+            node.getDeclaration().apply(this);
+        }
+        SaDecVar head = (SaDecVar) this.returnValue;
+
+        // Visit the rest of the list
+        if (node.getListDeclarationVariableP() != null) {
+            node.getListDeclarationVariableP().apply(this);
+        }
+        SaLDecVar tail = (SaLDecVar) this.returnValue;
+
+        // Create the list node
+        this.returnValue = new SaLDecVar(head, tail);
     }
 
-    /** Ajoute une déclaration de variable globale à globalVarList. */
-    @Override
-    public void caseADeclarationDeclarationGlobal(ADeclarationDeclarationGlobal node) {
-        node.getDeclaration().apply(this);           // Visite la déclaration (SaDecVar ou SaDecTab)
-        SaDecVar decVar = (SaDecVar) this.returnValue; // Récupère le résultat
-        this.globalVarList.add(decVar);              // Ajoute à la liste globale
-        this.returnValue = null;                     // Réinitialise
-    }
-
-    /** Ajoute une déclaration de fonction globale à globalFoncList. */
-    @Override
-    public void caseADeclarationfonctionDeclarationGlobal(ADeclarationfonctionDeclarationGlobal node) {
-        node.getDeclarationfonction().apply(this);   // Visite la déclaration de fonction
-        SaDecFonc decFonc = (SaDecFonc) this.returnValue; // Récupère le résultat
-        this.globalFoncList.add(decFonc);            // Ajoute à la liste globale
-        this.returnValue = decFonc;                  // Conserve pour cohérence
-    }
-
-    // =========================================================================
-    // Gestion des déclarations de variables et tableaux
-    // =========================================================================
-
-    /** Crée un nœud SaDecVarSimple pour une déclaration de variable simple. */
-    @Override
-    public void caseATypeDeclaration(ATypeDeclaration node) {
-        node.getType().apply(this);
-        Type varType = this.returnType; // Get the type
-        String varName = node.getIdent().getText();
-        this.returnValue = new SaDecVarSimple(varName, varType); // USE varType!
-    }
-
-    /** Crée un nœud SaDecTab pour une déclaration de tableau. */
-    // Corrected array declaration
-    @Override
-    public void caseAType2Declaration(AType2Declaration node) {
-        node.getType().apply(this);
-        Type tabType = this.returnType; // Get the type
-        String tabName = node.getIdent().getText();
-        int taille = Integer.parseInt(node.getNombre().getText());
-        this.returnValue = new SaDecTab(tabName, tabType, taille); // USE tabType!
-    }
-
-    // =========================================================================
-    // Gestion des fonctionsmaire des instructio
-    // =========================================================================
-
-    /** Construit un nœud SaDecFonc pour une déclaration de fonction. */
-    @Override
-    public void caseADeclarationfonction(ADeclarationfonction node) {
-        node.getTypeOption().apply(this);
-        Type retType = this.returnType; // Get the return type (can be null)
-
-        String nomFonc = node.getIdent().getText();
-
-        node.getParametre().apply(this);
-        SaLDecVar paramList = ensureList(this.returnValue);
-
-        node.getLocal().apply(this);
-        SaLDecVar localList = ensureList(this.returnValue);
-
-        node.getBloc().apply(this);
-        SaInst bloc = (SaInst) this.returnValue;
-
-        // Create SaDecFonc and use retType
-        this.returnValue = new SaDecFonc(nomFonc, retType, paramList, localList, bloc);
-    }
-
-    // =========================================================================
-    // Gestion des instructions
-    // =========================================================================
-
-    /** Visite une instruction d'affectation. */
-    @Override
-    public void caseAAffectationInstruction(AAffectationInstruction node) {
-        node.getAffectation().apply(this);           // Résultat dans returnValue
-    }
-
-    /** Crée un nœud SaInstAffect pour une affectation. */
-    @Override
-    public void caseAAffectation(AAffectation node) {
-        node.getVar().apply(this);                   // Variable à gauche
-        SaVar lhs = (SaVar) this.returnValue;
-        node.getExp().apply(this);                   // Expression à droite
-        SaExp rhs = (SaExp) this.returnValue;
-        this.returnValue = new SaInstAffect(lhs, rhs); // Crée l'instruction
-    }
-
-    /** Visite une instruction conditionnelle. */
-    @Override
-    public void caseAConditionInstruction(AConditionInstruction node) {
-        node.getCondition().apply(this);             // Résultat dans returnValue
-    }
-
-    /** Crée un nœud SaInstSi pour une condition sans else. */
-    @Override
-    public void caseASiCondition(ASiCondition node) {
-        node.getExp().apply(this);                   // Condition
-        SaExp test = (SaExp) this.returnValue;
-        node.getBloc().apply(this);                  // Bloc alors
-        SaInst alors = (SaInst) this.returnValue;
-        this.returnValue = new SaInstSi(test, alors, null); // Pas de else
-    }
-
-    /** Crée un nœud SaInstSi pour une condition avec else. */
-    @Override
-    public void caseASinonCondition(ASinonCondition node) {
-        node.getExp().apply(this);                   // Condition
-        SaExp test = (SaExp) this.returnValue;
-        node.getSi2().apply(this);                   // Bloc alors
-        SaInst blocAlors = (SaInst) this.returnValue;
-        node.getSinon2().apply(this);                // Bloc sinon
-        SaInst blocSinon = (SaInst) this.returnValue;
-        this.returnValue = new SaInstSi(test, blocAlors, blocSinon);
-    }
-
-    /** Crée un nœud SaInstTantQue pour une boucle while. */
-    @Override
-    public void caseATantqueInstruction(ATantqueInstruction node) {
-        node.getExp().apply(this);                   // Condition
-        SaExp test = (SaExp) this.returnValue;
-        node.getBloc().apply(this);                  // Corps
-        SaInst bloc = (SaInst) this.returnValue;
-        this.returnValue = new SaInstTantQue(test, bloc);
-    }
-
-    /** Crée un nœud SaInstEcriture pour une instruction d'écriture. */
-    @Override
-    public void caseAEcrireInstruction(AEcrireInstruction node) {
-        node.getExp().apply(this);                   // Expression à écrire
-        SaExp arg = (SaExp) this.returnValue;
-        this.returnValue = new SaInstEcriture(arg);
-    }
-
-    /** Visite une instruction de retour. */
-    @Override
-    public void caseARetourInstruction(ARetourInstruction node) {
-        node.getRetour().apply(this);                // Résultat dans returnValue
-    }
-
-    /** Crée un nœud SaInstRetour pour un retour. */
-    @Override
-    public void caseARetour(ARetour node) {
-        node.getExp().apply(this);                   // Valeur retournée
-        SaExp val = (SaExp) this.returnValue;
-        this.returnValue = new SaInstRetour(val);
-    }
-
-    /** Crée un nœud SaAppel pour un appel de fonction comme instruction. */
-    @Override
-    public void caseAAfInstruction(AAfInstruction node) {
-        String nom = node.getIdent().getText();      // Nom de la fonction
-        node.getListexp().apply(this);               // Arguments
-        SaLExp arguments = (SaLExp) this.returnValue;
-        this.returnValue = new SaAppel(nom, arguments); // SaAppel implémente SaInst
-    }
-
-    // =========================================================================
-    // Gestion des blocs et listes d'instructions
-    // =========================================================================
-
-    /** Crée un nœud SaInstBloc pour un bloc d'instructions. */
-    @Override
-    public void caseABloc(ABloc node) {
-        node.getListinst().apply(this);              // Liste d'instructions
-        SaLInst liste = (SaLInst) this.returnValue;
-        this.returnValue = new SaInstBloc(liste);
-    }
-
-    /** Construit une liste chaînée SaLInst d'instructions. */
-    @Override
-    public void caseAInstructionListinst(AInstructionListinst node) {
-        node.getInstruction().apply(this);           // Tête
-        SaInst head = (SaInst) this.returnValue;
-        node.getListinst().apply(this);              // Queue
-        SaLInst tail = (SaLInst) this.returnValue;
-        this.returnValue = new SaLInst(head, tail);
-    }
-
-    // =========================================================================
-    // Gestion des expressions
-    // =========================================================================
-
-    /** Crée un nœud SaExpAppel pour un appel de fonction dans une expression. */
-    @Override
-    public void caseAAppelfonctionExprExp7(AAppelfonctionExprExp7 node) {
-        node.getAppelfonctionExpr().apply(this);
-        SaAppel appel = (SaAppel) this.returnValue;
-        this.returnValue = new SaExpAppel(appel);
-    }
-
-    /** Crée un nœud SaAppel pour un appel de fonction. */
-    @Override
-    public void caseAAppelfonctionExpr(AAppelfonctionExpr node) {
-        String nom = node.getIdent().getText();
-        node.getListexp().apply(this);
-        SaLExp arguments = (SaLExp) this.returnValue;
-        this.returnValue = new SaAppel(nom, arguments);
-    }
-
-    /** Crée un nœud SaVarSimple pour une variable simple. */
-    @Override
-    public void caseAIdentificateurVar(AIdentificateurVar node) {
-        String nom = node.getIdent().getText();
-        this.returnValue = new SaVarSimple(nom);
-    }
-
-    /** Crée un nœud SaVarIndicee pour une variable indexée (tableau). */
-    @Override
-    public void caseAIdentificateurAvecTableauVar(AIdentificateurAvecTableauVar node) {
-        String nom = node.getIdent().getText();
-        node.getExp().apply(this);                   // Indice
-        SaExp indice = (SaExp) this.returnValue;
-        this.returnValue = new SaVarIndicee(nom, indice);
-    }
-
-    /** Crée un nœud SaExpVar pour une variable dans une expression. */
-    @Override
-    public void caseAVarExp7(AVarExp7 node) {
-        node.getVar().apply(this);
-        SaVar var = (SaVar) this.returnValue;
-        this.returnValue = new SaExpVar(var);
-    }
-
-    /** Crée un nœud SaExpLire pour une lecture (input). */
-    @Override
-    public void caseALireExp7(ALireExp7 node) {
-        this.returnValue = new SaExpLire();
-    }
-
-    /** Crée un nœud SaExpInt pour une constante entière. */
-    @Override
-    public void caseANombreExp7(ANombreExp7 node) {
-        int val = Integer.parseInt(node.getNombre().getText());
-        this.returnValue = new SaExpInt(val);
-    }
-
-    /** Crée un nœud SaExpVrai pour une constante booléenne true. */
-    @Override
-    public void caseAVraiExp7(AVraiExp7 node) {
-        this.returnValue = new SaExpVrai();
-    }
-
-    /** Crée un nœud SaExpFaux pour une constante booléenne false. */
-    @Override
-    public void caseAFauxExp7(AFauxExp7 node) {
-        this.returnValue = new SaExpFaux();
-    }
-
-    /** Crée un nœud SaExpAdd pour une addition. */
-    @Override
-    public void caseAPlusExp3(APlusExp3 node) {
-        node.getExp3().apply(this);
-        SaExp left = (SaExp) this.returnValue;
-        node.getExp4().apply(this);
-        SaExp right = (SaExp) this.returnValue;
-        this.returnValue = new SaExpAdd(left, right);
-    }
-
-    /** Crée un nœud SaExpSub pour une soustraction. */
-    @Override
-    public void caseAMoinsExp3(AMoinsExp3 node) {
-        node.getExp3().apply(this);
-        SaExp left = (SaExp) this.returnValue;
-        node.getExp4().apply(this);
-        SaExp right = (SaExp) this.returnValue;
-        this.returnValue = new SaExpSub(left, right);
-    }
-
-    /** Crée un nœud SaExpMult pour une multiplication. */
-    @Override
-    public void caseAMultExp4(AMultExp4 node) {
-        node.getExp4().apply(this);
-        SaExp left = (SaExp) this.returnValue;
-        node.getExp5().apply(this);
-        SaExp right = (SaExp) this.returnValue;
-        this.returnValue = new SaExpMult(left, right);
-    }
-
-    /** Crée un nœud SaExpDiv pour une division. */
-    @Override
-    public void caseADivExp4(ADivExp4 node) {
-        node.getExp4().apply(this);
-        SaExp left = (SaExp) this.returnValue;
-        node.getExp5().apply(this);
-        SaExp right = (SaExp) this.returnValue;
-        this.returnValue = new SaExpDiv(left, right);
-    }
-
-    /** Crée un nœud SaExpEqual pour une égalité. */
-    @Override
-    public void caseAEgalExp2(AEgalExp2 node) {
-        node.getExp2().apply(this);
-        SaExp left = (SaExp) this.returnValue;
-        node.getExp3().apply(this);
-        SaExp right = (SaExp) this.returnValue;
-        this.returnValue = new SaExpEqual(left, right);
-    }
-
-    /** Crée un nœud SaExpInf pour une comparaison inférieure. */
-    @Override
-    public void caseAInfExp2(AInfExp2 node) {
-        node.getExp2().apply(this);
-        SaExp left = (SaExp) this.returnValue;
-        node.getExp3().apply(this);
-        SaExp right = (SaExp) this.returnValue;
-        this.returnValue = new SaExpInf(left, right);
-    }
-
-    /** Crée un nœud SaExpAnd pour un ET logique. */
-    @Override
-    public void caseAEtExp1(AEtExp1 node) {
-        node.getExp1().apply(this);
-        SaExp left = (SaExp) this.returnValue;
-        node.getExp2().apply(this);
-        SaExp right = (SaExp) this.returnValue;
-        this.returnValue = new SaExpAnd(left, right);
-    }
-
-    /** Crée un nœud SaExpOr pour un OU logique. */
-    @Override
-    public void caseAOuExp(AOuExp node) {
-        node.getExp().apply(this);
-        SaExp left = (SaExp) this.returnValue;
-        node.getExp1().apply(this);
-        SaExp right = (SaExp) this.returnValue;
-        this.returnValue = new SaExpOr(left, right);
-    }
-
-    /** Crée un nœud SaExpNot pour une négation logique. */
-    @Override
-    public void caseANonExp5(ANonExp5 node) {
-        node.getExp5().apply(this);
-        SaExp operand = (SaExp) this.returnValue;
-        this.returnValue = new SaExpNot(operand);
-    }
-
-    // =========================================================================
-    // Transitions dans les expressions
-    // =========================================================================
-
-    /** Propager la visite à exp4. */
-    @Override
-    public void caseANextExp3(ANextExp3 node) {
-        node.getExp4().apply(this);
-    }
-
-    /** Propager la visite à exp5. */
-    @Override
-    public void caseANextExp4(ANextExp4 node) {
-        node.getExp5().apply(this);
-    }
-
-    /** Propager la visite à exp3. */
-    @Override
-    public void caseANextExp2(ANextExp2 node) {
-        node.getExp3().apply(this);
-    }
-
-    /** Propager la visite à exp2. */
-    @Override
-    public void caseANextExp1(ANextExp1 node) {
-        node.getExp2().apply(this);
-    }
-
-    /** Propager la visite à exp1. */
-    @Override
-    public void caseANextExp(ANextExp node) {
-        node.getExp1().apply(this);
-    }
-
-    // =========================================================================
-    // Gestion des listes (cas epsilon)
-    // =========================================================================
-
-    /** Liste vide de déclarations globales. */
-    @Override
-    public void caseAEpsilonListDeclarationGlobal(AEpsilonListDeclarationGlobal node) {
-        this.returnValue = null;
-    }
-
-    /** Liste vide de déclarations de variables. */
     @Override
     public void caseAEpsilonListDeclarationVariable(AEpsilonListDeclarationVariable node) {
         this.returnValue = null;
     }
 
-    /** Liste vide d'instructions. */
     @Override
-    public void caseAEpsilonListinst(AEpsilonListinst node) {
-        this.returnValue = null;
+    public void caseAVirguleListDeclarationVariableP(AVirguleListDeclarationVariableP node) {
+        // Visit the declaration
+        if (node.getDeclaration() != null) {
+            node.getDeclaration().apply(this);
+        }
+        SaDecVar head = (SaDecVar) this.returnValue;
+
+        // Visit the rest of the list
+        if (node.getListDeclarationVariableP() != null) {
+            node.getListDeclarationVariableP().apply(this);
+        }
+        SaLDecVar tail = (SaLDecVar) this.returnValue;
+
+        // Create the list node
+        this.returnValue = new SaLDecVar(head, tail);
     }
 
-    /** Liste vide d'expressions. */
-    @Override
-    public void caseAEpsilonListexp(AEpsilonListexp node) {
-        this.returnValue = null;
-    }
-
-    /** Liste vide d'expressions supplémentaires (prime). */
-    @Override
-    public void caseAEpsilonListexpPrime(AEpsilonListexpPrime node) {
-        this.returnValue = null;
-    }
-
-    /** Liste vide de déclarations de variables (option). */
     @Override
     public void caseAEpsilonListDeclarationVariableP(AEpsilonListDeclarationVariableP node) {
         this.returnValue = null;
     }
 
-    // =========================================================================
-    // Gestion des listes d'expressions
-    // =========================================================================
+    // Variable declarations
+    @Override
+    public void caseATypeDeclaration(ATypeDeclaration node) {
+        // Get the type
+        if (node.getType() != null) {
+            node.getType().apply(this);
+        }
+        Type type = this.returnType;
 
-    /** Construit une liste chaînée SaLExp pour une liste d'expressions. */
+        // Get the identifier
+        String name = node.getIdent().getText();
+
+        // Create the variable declaration
+        this.returnValue = new SaDecVarSimple(name, type);
+    }
+
+    @Override
+    public void caseAType2Declaration(AType2Declaration node) {
+        // Get the type
+        if (node.getType() != null) {
+            node.getType().apply(this);
+        }
+        Type type = this.returnType;
+
+        // Get the identifier and size
+        String name = node.getIdent().getText();
+        int size = Integer.parseInt(node.getNombre().getText());
+
+        // Create the array declaration
+        this.returnValue = new SaDecTab(name, type, size);
+    }
+
+    // Types
+    @Override
+    public void caseAEntierType(AEntierType node) {
+        this.returnType = Type.ENTIER;
+    }
+
+    @Override
+    public void caseABoolType(ABoolType node) {
+        this.returnType = Type.BOOL;
+    }
+
+    // List of function declarations
+    @Override
+    public void caseADeclarationfonctionListDeclarationFonction(ADeclarationfonctionListDeclarationFonction node) {
+        // Visit the function declaration
+        if (node.getDeclarationfonction() != null) {
+            node.getDeclarationfonction().apply(this);
+        }
+        SaDecFonc head = (SaDecFonc) this.returnValue;
+
+        this.returnValue = new SaLDecFonc(head, null);
+    }
+
+    @Override
+    public void caseADeclarationfonctionType2ListDeclarationFonction(ADeclarationfonctionType2ListDeclarationFonction node) {
+        // Visit the function declaration
+        if (node.getDeclarationfonction() != null) {
+            node.getDeclarationfonction().apply(this);
+        }
+        SaDecFonc head = (SaDecFonc) this.returnValue;
+
+        // Visit the rest of the list
+        if (node.getListDeclarationFonction() != null) {
+            node.getListDeclarationFonction().apply(this);
+        }
+        SaLDecFonc tail = (SaLDecFonc) this.returnValue;
+
+        // Create the list node
+        this.returnValue = new SaLDecFonc(head, tail);
+    }
+
+    // Function declaration
+    @Override
+    public void caseADeclarationfonction(ADeclarationfonction node) {
+        // Get the return type
+        Type returnType = Type.NUL; // Changed from Type.VOID to Type.NUL
+        if (node.getTypeOption() != null) {
+            node.getTypeOption().apply(this);
+            returnType = this.returnType;
+        }
+
+        // Get the function name
+        String name = node.getIdent().getText();
+
+        // Get the parameters
+        SaLDecVar params = null;
+        if (node.getParametre() != null) {
+            node.getParametre().apply(this);
+            params = (SaLDecVar) this.returnValue;
+        }
+
+        // Get the local variables
+        SaLDecVar locals = null;
+        if (node.getLocal() != null) {
+            node.getLocal().apply(this);
+            locals = (SaLDecVar) this.returnValue;
+        }
+
+        // Get the function body
+        SaInst body = null;
+        if (node.getBloc() != null) {
+            node.getBloc().apply(this);
+            body = (SaInst) this.returnValue;
+        }
+
+        // Create the function declaration
+        this.returnValue = new SaDecFonc(name, returnType, params, locals, body);
+    }
+
+    // Type option (for function return type)
+    @Override
+    public void caseATypeTypeOption(ATypeTypeOption node) {
+        if (node.getType() != null) {
+            node.getType().apply(this);
+        }
+        // returnType is already set by the type visitor
+    }
+
+    @Override
+    public void caseAEpsilonTypeOption(AEpsilonTypeOption node) {
+        this.returnType = Type.NUL; // Changed from Type.VOID to Type.NUL
+    }
+
+    // Block of instructions
+    @Override
+    public void caseABloc(ABloc node) {
+        if (node.getListinst() != null) {
+            node.getListinst().apply(this);
+        }
+        this.returnValue = new SaInstBloc((SaLInst) this.returnValue);
+    }
+
+    // List of instructions
+    @Override
+    public void caseAInstructionListinst(AInstructionListinst node) {
+        // Visit the instruction
+        if (node.getInstruction() != null) {
+            node.getInstruction().apply(this);
+        }
+        SaInst head = (SaInst) this.returnValue;
+
+        // Visit the rest of the list
+        if (node.getListinst() != null) {
+            node.getListinst().apply(this);
+        }
+        SaLInst tail = (SaLInst) this.returnValue;
+
+        // Create the list node
+        this.returnValue = new SaLInst(head, tail);
+    }
+
+    @Override
+    public void caseAEpsilonListinst(AEpsilonListinst node) {
+        this.returnValue = null;
+    }
+
+    // Instructions
+    @Override
+    public void caseAAffectationInstruction(AAffectationInstruction node) {
+        if (node.getAffectation() != null) {
+            node.getAffectation().apply(this);
+        }
+        // returnValue is already set by the affectation visitor
+    }
+
+    @Override
+    public void caseAConditionInstruction(AConditionInstruction node) {
+        if (node.getCondition() != null) {
+            node.getCondition().apply(this);
+        }
+        // returnValue is already set by the condition visitor
+    }
+
+    @Override
+    public void caseATantqueInstruction(ATantqueInstruction node) {
+        // Get the condition
+        if (node.getExp() != null) {
+            node.getExp().apply(this);
+        }
+        SaExp condition = (SaExp) this.returnValue;
+
+        // Get the body
+        if (node.getBloc() != null) {
+            node.getBloc().apply(this);
+        }
+        SaInst body = (SaInst) this.returnValue;
+
+        // Create the while instruction
+        this.returnValue = new SaInstTantQue(condition, body);
+    }
+
+    @Override
+    public void caseAAfInstruction(AAfInstruction node) {
+        // Get the function name
+        String name = node.getIdent().getText();
+
+        // Get the arguments
+        if (node.getListexp() != null) {
+            node.getListexp().apply(this);
+        }
+        SaLExp args = (SaLExp) this.returnValue;
+
+        // Create the function call (SaAppel implements SaInst directly)
+        this.returnValue = new SaAppel(name, args);
+    }
+
+    @Override
+    public void caseARetourInstruction(ARetourInstruction node) {
+        if (node.getRetour() != null) {
+            node.getRetour().apply(this);
+        }
+        // returnValue is already set by the retour visitor
+    }
+
+    @Override
+    public void caseAInstrEcrireInstruction(AInstrEcrireInstruction node) {
+        if (node.getEcrireInstruction() != null) {
+            node.getEcrireInstruction().apply(this);
+        }
+        // returnValue is already set by the ecrire_instruction visitor
+    }
+
+    // Affectation
+    @Override
+    public void caseAAffectation(AAffectation node) {
+        // Get the variable
+        if (node.getVar() != null) {
+            node.getVar().apply(this);
+        }
+        SaVar var = (SaVar) this.returnValue;
+
+        // Get the expression
+        if (node.getExp() != null) {
+            node.getExp().apply(this);
+        }
+        SaExp exp = (SaExp) this.returnValue;
+
+        // Create the assignment instruction
+        this.returnValue = new SaInstAffect(var, exp);
+    }
+
+    // Condition (if/else)
+    @Override
+    public void caseASiCondition(ASiCondition node) {
+        // Get the condition
+        if (node.getExp() != null) {
+            node.getExp().apply(this);
+        }
+        SaExp condition = (SaExp) this.returnValue;
+
+        // Get the then block
+        if (node.getBloc() != null) {
+            node.getBloc().apply(this);
+        }
+        SaInst thenBlock = (SaInst) this.returnValue;
+
+        // Create the if instruction (without else)
+        this.returnValue = new SaInstSi(condition, thenBlock, null);
+    }
+
+    @Override
+    public void caseASinonCondition(ASinonCondition node) {
+        // Get the condition
+        if (node.getExp() != null) {
+            node.getExp().apply(this);
+        }
+        SaExp condition = (SaExp) this.returnValue;
+
+        // Get the then block
+        if (node.getSi2() != null) {
+            node.getSi2().apply(this);
+        }
+        SaInst thenBlock = (SaInst) this.returnValue;
+
+        // Get the else block
+        if (node.getSinon2() != null) {
+            node.getSinon2().apply(this);
+        }
+        SaInst elseBlock = (SaInst) this.returnValue;
+
+        // Create the if-else instruction
+        this.returnValue = new SaInstSi(condition, thenBlock, elseBlock);
+    }
+
+    // Return statement
+    @Override
+    public void caseARetour(ARetour node) {
+        // Get the return expression
+        if (node.getExp() != null) {
+            node.getExp().apply(this);
+        }
+        SaExp exp = (SaExp) this.returnValue;
+
+        // Create the return instruction
+        this.returnValue = new SaInstRetour(exp);
+    }
+
+    // Write instruction
+    @Override
+    public void caseAEcrireInstruction(AEcrireInstruction node) {
+        // Get the expression to write
+        if (node.getExp() != null) {
+            node.getExp().apply(this);
+        }
+        SaExp exp = (SaExp) this.returnValue;
+
+        // Create the write instruction
+        this.returnValue = new SaInstEcriture(exp);
+    }
+
+    // Variables
+    @Override
+    public void caseAIdentificateurVar(AIdentificateurVar node) {
+        // Get the variable name
+        String name = node.getIdent().getText();
+
+        // Create the simple variable
+        this.returnValue = new SaVarSimple(name);
+    }
+
+    @Override
+    public void caseAIdentificateurAvecTableauVar(AIdentificateurAvecTableauVar node) {
+        // Get the variable name
+        String name = node.getIdent().getText();
+
+        // Get the index expression
+        if (node.getExp() != null) {
+            node.getExp().apply(this);
+        }
+        SaExp index = (SaExp) this.returnValue;
+
+        // Create the indexed variable
+        this.returnValue = new SaVarIndicee(name, index);
+    }
+
+    // Function call expression
+    @Override
+    public void caseAAppelfonctionExpr(AAppelfonctionExpr node) {
+        // Get the function name
+        String name = node.getIdent().getText();
+
+        // Get the arguments
+        if (node.getListexp() != null) {
+            node.getListexp().apply(this);
+        }
+        SaLExp args = (SaLExp) this.returnValue;
+
+        // Create the function call
+        SaAppel appel = new SaAppel(name, args);
+
+        // Create the function call expression
+        this.returnValue = new SaExpAppel(appel);
+    }
+
+    // List of expressions
     @Override
     public void caseAExpressionListexp(AExpressionListexp node) {
-        node.getExp().apply(this);
+        // Get the expression
+        if (node.getExp() != null) {
+            node.getExp().apply(this);
+        }
         SaExp head = (SaExp) this.returnValue;
-        node.getListexpPrime().apply(this);
+
+        // Get the rest of the list
+        if (node.getListexpPrime() != null) {
+            node.getListexpPrime().apply(this);
+        }
         SaLExp tail = (SaLExp) this.returnValue;
+
+        // Create the list node
         this.returnValue = new SaLExp(head, tail);
     }
 
-    /** Construit une liste chaînée SaLExp pour une liste d'expressions récursive. */
+    @Override
+    public void caseAEpsilonListexp(AEpsilonListexp node) {
+        this.returnValue = null;
+    }
+
     @Override
     public void caseAExpressionListexpPrime(AExpressionListexpPrime node) {
-        node.getExp().apply(this);
+        // Get the expression
+        if (node.getExp() != null) {
+            node.getExp().apply(this);
+        }
         SaExp head = (SaExp) this.returnValue;
-        node.getListexpPrime().apply(this);
+
+        // Get the rest of the list
+        if (node.getListexpPrime() != null) {
+            node.getListexpPrime().apply(this);
+        }
         SaLExp tail = (SaLExp) this.returnValue;
+
+        // Create the list node
         this.returnValue = new SaLExp(head, tail);
     }
 
-    // =========================================================================
-    // Gestion des listes de déclarations de variables
-    // =========================================================================
-
-    /** Construit une liste chaînée SaLDecVar pour une liste de variables avec virgule. */
     @Override
-    public void caseAVirguleListDeclarationVariableP(AVirguleListDeclarationVariableP node) {
-        node.getDeclaration().apply(this);
-        SaDecVar head = (SaDecVar) this.returnValue;
-        node.getListDeclarationVariableP().apply(this);
-        SaLDecVar tail = (SaLDecVar) this.returnValue;
-        this.returnValue = new SaLDecVar(head, tail);
+    public void caseAEpsilonListexpPrime(AEpsilonListexpPrime node) {
+        this.returnValue = null;
     }
 
-    /** Construit une liste chaînée SaLDecVar pour une liste de déclarations. */
+    // Expressions
     @Override
-    public void caseADeclarationListDeclarationVariable(ADeclarationListDeclarationVariable node) {
-        node.getDeclaration().apply(this);
-        SaDecVar head = (SaDecVar) this.returnValue;
-        node.getListDeclarationVariableP().apply(this);
-        SaLDecVar tail = (SaLDecVar) this.returnValue;
-        this.returnValue = new SaLDecVar(head, tail);
+    public void caseAOuExp(AOuExp node) {
+        // Get the left operand
+        if (node.getExp() != null) {
+            node.getExp().apply(this);
+        }
+        SaExp left = (SaExp) this.returnValue;
+
+        // Get the right operand
+        if (node.getExp1() != null) {
+            node.getExp1().apply(this);
+        }
+        SaExp right = (SaExp) this.returnValue;
+
+        // Create the OR expression
+        this.returnValue = new SaExpOr(left, right);
+    }
+
+    @Override
+    public void caseAEtExp1(AEtExp1 node) {
+        // Get the left operand
+        if (node.getExp1() != null) {
+            node.getExp1().apply(this);
+        }
+        SaExp left = (SaExp) this.returnValue;
+
+        // Get the right operand
+        if (node.getExp2() != null) {
+            node.getExp2().apply(this);
+        }
+        SaExp right = (SaExp) this.returnValue;
+
+        // Create the AND expression
+        this.returnValue = new SaExpAnd(left, right);
+    }
+
+    @Override
+    public void caseAInfExp2(AInfExp2 node) {
+        // Get the left operand
+        if (node.getExp2() != null) {
+            node.getExp2().apply(this);
+        }
+        SaExp left = (SaExp) this.returnValue;
+
+        // Get the right operand
+        if (node.getExp3() != null) {
+            node.getExp3().apply(this);
+        }
+        SaExp right = (SaExp) this.returnValue;
+
+        // Create the LESS THAN expression
+        this.returnValue = new SaExpInf(left, right);
+    }
+
+    @Override
+    public void caseAEgalExp2(AEgalExp2 node) {
+        // Get the left operand
+        if (node.getExp2() != null) {
+            node.getExp2().apply(this);
+        }
+        SaExp left = (SaExp) this.returnValue;
+
+        // Get the right operand
+        if (node.getExp3() != null) {
+            node.getExp3().apply(this);
+        }
+        SaExp right = (SaExp) this.returnValue;
+
+        // Create the EQUAL expression
+        this.returnValue = new SaExpEqual(left, right);
+    }
+
+    @Override
+    public void caseAPlusExp3(APlusExp3 node) {
+        // Get the left operand
+        if (node.getExp3() != null) {
+            node.getExp3().apply(this);
+        }
+        SaExp left = (SaExp) this.returnValue;
+
+        // Get the right operand
+        if (node.getExp4() != null) {
+            node.getExp4().apply(this);
+        }
+        SaExp right = (SaExp) this.returnValue;
+
+        // Create the ADDITION expression
+        this.returnValue = new SaExpAdd(left, right);
+    }
+
+    @Override
+    public void caseAMoinsExp3(AMoinsExp3 node) {
+        // Get the left operand
+        if (node.getExp3() != null) {
+            node.getExp3().apply(this);
+        }
+        SaExp left = (SaExp) this.returnValue;
+
+        // Get the right operand
+        if (node.getExp4() != null) {
+            node.getExp4().apply(this);
+        }
+        SaExp right = (SaExp) this.returnValue;
+
+        // Create the SUBTRACTION expression
+        this.returnValue = new SaExpSub(left, right);
+    }
+
+    @Override
+    public void caseAMultExp4(AMultExp4 node) {
+        // Get the left operand
+        if (node.getExp4() != null) {
+            node.getExp4().apply(this);
+        }
+        SaExp left = (SaExp) this.returnValue;
+
+        // Get the right operand
+        if (node.getExp5() != null) {
+            node.getExp5().apply(this);
+        }
+        SaExp right = (SaExp) this.returnValue;
+
+        // Create the MULTIPLICATION expression
+        this.returnValue = new SaExpMult(left, right);
+    }
+
+    @Override
+    public void caseADivExp4(ADivExp4 node) {
+        // Get the left operand
+        if (node.getExp4() != null) {
+            node.getExp4().apply(this);
+        }
+        SaExp left = (SaExp) this.returnValue;
+
+        // Get the right operand
+        if (node.getExp5() != null) {
+            node.getExp5().apply(this);
+        }
+        SaExp right = (SaExp) this.returnValue;
+
+        // Create the DIVISION expression
+        this.returnValue = new SaExpDiv(left, right);
+    }
+
+    @Override
+    public void caseANonExp5(ANonExp5 node) {
+        // Get the operand
+        if (node.getExp5() != null) {
+            node.getExp5().apply(this);
+        }
+        SaExp operand = (SaExp) this.returnValue;
+
+        // Create the NOT expression
+        this.returnValue = new SaExpNot(operand);
+    }
+
+    @Override
+    public void caseAOparentheseExp6(AOparentheseExp6 node) {
+        // Just propagate the inner expression
+        if (node.getExp() != null) {
+            node.getExp().apply(this);
+        }
+        // returnValue is already set by the exp visitor
+    }
+
+    @Override
+    public void caseANombreExp7(ANombreExp7 node) {
+        // Get the integer value
+        int value = Integer.parseInt(node.getNombre().getText());
+
+        // Create the integer expression
+        this.returnValue = new SaExpInt(value);
+    }
+
+    @Override
+    public void caseAVraiExp7(AVraiExp7 node) {
+        // Create the TRUE expression
+        this.returnValue = new SaExpVrai();
+    }
+
+    @Override
+    public void caseAFauxExp7(AFauxExp7 node) {
+        // Create the FALSE expression
+        this.returnValue = new SaExpFaux();
+    }
+
+    @Override
+    public void caseAVarExp7(AVarExp7 node) {
+        // Get the variable
+        if (node.getVar() != null) {
+            node.getVar().apply(this);
+        }
+        SaVar var = (SaVar) this.returnValue;
+
+        // Create the variable expression
+        this.returnValue = new SaExpVar(var);
+    }
+
+    @Override
+    public void caseALireExp7(ALireExp7 node) {
+        // Create the READ expression
+        this.returnValue = new SaExpLire();
+    }
+
+    // Propagation methods for the expression hierarchy
+    @Override
+    public void caseANextExp(ANextExp node) {
+        if (node.getExp1() != null) {
+            node.getExp1().apply(this);
+        }
+        // returnValue is already set by the exp1 visitor
+    }
+
+    @Override
+    public void caseANextExp1(ANextExp1 node) {
+        if (node.getExp2() != null) {
+            node.getExp2().apply(this);
+        }
+        // returnValue is already set by the exp2 visitor
+    }
+
+    @Override
+    public void caseANextExp2(ANextExp2 node) {
+        if (node.getExp3() != null) {
+            node.getExp3().apply(this);
+        }
+        // returnValue is already set by the exp3 visitor
+    }
+
+    @Override
+    public void caseANextExp3(ANextExp3 node) {
+        if (node.getExp4() != null) {
+            node.getExp4().apply(this);
+        }
+        // returnValue is already set by the exp4 visitor
+    }
+
+    @Override
+    public void caseANextExp4(ANextExp4 node) {
+        if (node.getExp5() != null) {
+            node.getExp5().apply(this);
+        }
+        // returnValue is already set by the exp5 visitor
+    }
+
+    @Override
+    public void caseANextExp5(ANextExp5 node) {
+        if (node.getExp6() != null) {
+            node.getExp6().apply(this);
+        }
+        // returnValue is already set by the exp6 visitor
+    }
+
+    @Override
+    public void caseANextExp6(ANextExp6 node) {
+        if (node.getExp7() != null) {
+            node.getExp7().apply(this);
+        }
+        // returnValue is already set by the exp7 visitor
     }
 }

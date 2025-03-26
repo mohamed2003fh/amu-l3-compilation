@@ -7,7 +7,8 @@ import lParser.analysis.*;
 @SuppressWarnings("nls")
 public final class AProgramme extends PProgramme
 {
-    private PListDeclarationGlobal _listDeclarationGlobal_;
+    private PListDeclarationVariable _listDeclarationVariable_;
+    private PListDeclarationFonction _listDeclarationFonction_;
 
     public AProgramme()
     {
@@ -15,10 +16,13 @@ public final class AProgramme extends PProgramme
     }
 
     public AProgramme(
-        @SuppressWarnings("hiding") PListDeclarationGlobal _listDeclarationGlobal_)
+        @SuppressWarnings("hiding") PListDeclarationVariable _listDeclarationVariable_,
+        @SuppressWarnings("hiding") PListDeclarationFonction _listDeclarationFonction_)
     {
         // Constructor
-        setListDeclarationGlobal(_listDeclarationGlobal_);
+        setListDeclarationVariable(_listDeclarationVariable_);
+
+        setListDeclarationFonction(_listDeclarationFonction_);
 
     }
 
@@ -26,7 +30,8 @@ public final class AProgramme extends PProgramme
     public Object clone()
     {
         return new AProgramme(
-            cloneNode(this._listDeclarationGlobal_));
+            cloneNode(this._listDeclarationVariable_),
+            cloneNode(this._listDeclarationFonction_));
     }
 
     @Override
@@ -35,16 +40,16 @@ public final class AProgramme extends PProgramme
         ((Analysis) sw).caseAProgramme(this);
     }
 
-    public PListDeclarationGlobal getListDeclarationGlobal()
+    public PListDeclarationVariable getListDeclarationVariable()
     {
-        return this._listDeclarationGlobal_;
+        return this._listDeclarationVariable_;
     }
 
-    public void setListDeclarationGlobal(PListDeclarationGlobal node)
+    public void setListDeclarationVariable(PListDeclarationVariable node)
     {
-        if(this._listDeclarationGlobal_ != null)
+        if(this._listDeclarationVariable_ != null)
         {
-            this._listDeclarationGlobal_.parent(null);
+            this._listDeclarationVariable_.parent(null);
         }
 
         if(node != null)
@@ -57,23 +62,55 @@ public final class AProgramme extends PProgramme
             node.parent(this);
         }
 
-        this._listDeclarationGlobal_ = node;
+        this._listDeclarationVariable_ = node;
+    }
+
+    public PListDeclarationFonction getListDeclarationFonction()
+    {
+        return this._listDeclarationFonction_;
+    }
+
+    public void setListDeclarationFonction(PListDeclarationFonction node)
+    {
+        if(this._listDeclarationFonction_ != null)
+        {
+            this._listDeclarationFonction_.parent(null);
+        }
+
+        if(node != null)
+        {
+            if(node.parent() != null)
+            {
+                node.parent().removeChild(node);
+            }
+
+            node.parent(this);
+        }
+
+        this._listDeclarationFonction_ = node;
     }
 
     @Override
     public String toString()
     {
         return ""
-            + toString(this._listDeclarationGlobal_);
+            + toString(this._listDeclarationVariable_)
+            + toString(this._listDeclarationFonction_);
     }
 
     @Override
     void removeChild(@SuppressWarnings("unused") Node child)
     {
         // Remove child
-        if(this._listDeclarationGlobal_ == child)
+        if(this._listDeclarationVariable_ == child)
         {
-            this._listDeclarationGlobal_ = null;
+            this._listDeclarationVariable_ = null;
+            return;
+        }
+
+        if(this._listDeclarationFonction_ == child)
+        {
+            this._listDeclarationFonction_ = null;
             return;
         }
 
@@ -84,9 +121,15 @@ public final class AProgramme extends PProgramme
     void replaceChild(@SuppressWarnings("unused") Node oldChild, @SuppressWarnings("unused") Node newChild)
     {
         // Replace child
-        if(this._listDeclarationGlobal_ == oldChild)
+        if(this._listDeclarationVariable_ == oldChild)
         {
-            setListDeclarationGlobal((PListDeclarationGlobal) newChild);
+            setListDeclarationVariable((PListDeclarationVariable) newChild);
+            return;
+        }
+
+        if(this._listDeclarationFonction_ == oldChild)
+        {
+            setListDeclarationFonction((PListDeclarationFonction) newChild);
             return;
         }
 

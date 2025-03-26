@@ -1,10 +1,8 @@
 package ts;
-import sa.*;
-import util.Type;
-import util.Error;
 
-import java.util.HashMap;
-import java.util.Map;
+import sa.*;
+import util.Error;
+import util.Type;
 
 public class Sa2ts extends SaDepthFirstVisitor<Void> {
     enum Context {
@@ -17,8 +15,6 @@ public class Sa2ts extends SaDepthFirstVisitor<Void> {
     private Ts tableLocaleCourante;
     private Context context;
 
-    private Map<SaVar, TsItemVar> varToTsItem = new HashMap<>();
-
     public Ts getTableGlobale() {
         return this.tableGlobale;
     }
@@ -29,215 +25,247 @@ public class Sa2ts extends SaDepthFirstVisitor<Void> {
         context = Context.GLOBAL;
     }
 
-    public void defaultIn(SaNode node) {
-        System.out.println("<" + node.getClass().getSimpleName() + ">");
-    }
-
-    public void defaultOut(SaNode node) {
-        System.out.println("</" + node.getClass().getSimpleName() + ">");
-    }
-
-    /// 1. Déclaration d'une variable simple
-    @Override
-    public Void visit(SaDecVar node) throws Exception {
-        defaultIn(node); // Appel de la méthode d'entrée par défaut
-        String nom = node.getNom(); // Récupérer le nom de la variable
-        Type type = node.getType(); // Récupérer le type de la variable
-        Ts tableCourante = (context == Context.GLOBAL) ? tableGlobale : tableLocaleCourante; // Choisir la table courante
-
-        // Vérifier si la variable est déjà déclarée dans la portée courante
-        if (tableCourante.getVar(nom) != null) {
-            throw new Exception("Erreur sémantique : Variable '" + nom + "' déjà déclarée dans cette portée.");
-        }
-
-        TsItemVar item; // Entrée de la table des symboles pour la variable
-        if (context == Context.PARAM) {
-            // Ajouter la variable comme paramètre
-            item = tableCourante.addParam(nom, type);
-        } else {
-            // Ajouter la variable comme variable simple
-            item = tableCourante.addVar(nom, type);
-        }
-
-        // Associer l’entrée de la table des symboles à la variable
-        node.setTsItem(item);
-
-        defaultOut(node); // Appel de la méthode de sortie par défaut
-        return null; // Retourner null car le type de retour est Void
-    }
-
-    // 2. Déclaration d'un tableau
     @Override
     public Void visit(SaDecTab node) throws Exception {
-        defaultIn(node); // Appel de la méthode d'entrée par défaut
+        String idTab = node.getNom();
+        Type typeTab = node.getType();
+        int tailleTab = node.getTaille();
 
-        // Récupérer les informations du tableau
-        String nom = node.getNom();    // Nom du tableau
-        Type type = node.getType();    // Type des éléments du tableau
-        int taille = node.getTaille(); // Taille du tableau
-
-        // Vérifier que la déclaration est dans un contexte global
+        // Arrays can only be declared in global scope
         if (context != Context.GLOBAL) {
-            throw new Exception("Erreur sémantique : Les tableaux doivent être déclarés globalement.");
+            throw new ErrorException(Error.TS, "Array " + idTab + " must be declared in global scope");
         }
 
-        // Vérifier l'absence de doublon dans la table globale
-        if (tableGlobale.getVar(nom) != null) {
-            throw new Exception("Erreur sémantique : Tableau '" + nom + "' déjà déclaré.");
+        // Check BOTH variables and functions for conflicts
+        if (tableGlobale.getVar(idTab) != null || tableGlobale.getFct(idTab) != null) {
+            throw new ErrorException(Error.TS, "Array " + idTab + " already declared or name conflicts with variable/function");
         }
 
-        // Ajouter le tableau à la table globale des symboles
-        TsItemVar item = tableGlobale.addTab(nom, type, taille);
-        node.setTsItem(item); // Associer l'entrée au nœud
+        // Add array to global table and link to node
+        TsItemVar item = tableGlobale.addTab(idTab, typeTab, tailleTab);
+        node.setTsItem(item);
 
-        defaultOut(node); // Appel de la méthode de sortie par défaut
-        return null;      // Retourner null (type Void)
+        return null;
     }
 
-    // 3. Déclaration d'une fonction
     @Override
     public Void visit(SaDecFonc node) throws Exception {
-        defaultIn(node); // Appel de la méthode d'entrée par défaut
+        String nom_fonction = node.getNom();
+        Type type = node.getTypeRetour();
 
-        // Récupérer les informations de la fonction
-        String nom = node.getNom();              // Nom de la fonction
-        Type typeRetour = node.getTypeRetour();  // Type de retour
-        SaLDecVar parametres = node.getParametres(); // Liste des paramètres
-        SaLDecVar variables = node.getVariable();    // Liste des variables locales
-        SaInst corps = node.getCorps();          // Corps de la fonction
-
-        // Vérifier l'absence de doublons dans la table globale
-        if (tableGlobale.getFct(nom) != null) {
-            throw new Exception("Erreur sémantique : Fonction '" + nom + "' déjà déclarée.");
+        // Check if function already exists or name conflicts with variable
+        if (tableGlobale.getFct(nom_fonction) != null || tableGlobale.getVar(nom_fonction) != null) {
+            throw new ErrorException(Error.TS, "Function " + nom_fonction + " already declared or name conflicts with variable/array");
         }
 
-        // Créer une table des symboles locale pour la fonction
-        Ts tableLocale = new Ts();
+        // Create local symbol table for the function
+        tableLocaleCourante = new Ts();
 
-        // Ajouter la fonction à la table globale
-        TsItemFct item = tableGlobale.addFct(nom, typeRetour,
-                parametres != null ? parametres.length() : 0,
-                tableLocale, node);
-        node.tsItem = item; // Associer l'entrée au nœud
-
-        // Sauvegarder le contexte actuel et passer au contexte local
-        Context ancienContext = context;
-        context = Context.LOCAL;
-        tableLocaleCourante = tableLocale;
-
-        // Visiter les paramètres (dans le contexte paramètre)
-        if (parametres != null) {
+        // Process parameters
+        int paramCount = 0;
+        if (node.getParametres() != null) {
             context = Context.PARAM;
-            parametres.accept(this);
-            context = Context.LOCAL; // Revenir au contexte local après les paramètres
+            node.getParametres().accept(this);
+            paramCount = node.getParametres().length();
         }
 
-        // Visiter les variables locales
-        if (variables != null) {
-            variables.accept(this);
-        }
+        // Add function to global table
+        node.tsItem = tableGlobale.addFct(nom_fonction, type, paramCount, tableLocaleCourante, node);
 
-        // Visiter le corps de la fonction
-        if (corps != null) {
-            corps.accept(this);
-        }
+        // Process local variables
+        if (node.getVariable() != null) {
+            context = Context.LOCAL;
 
-        // Restaurer le contexte précédent
-        context = ancienContext;
-        tableLocaleCourante = null; // Sortir de la table locale
-
-        // Vérification spéciale pour la fonction 'main'
-        if (nom.equals("main")) {
-            if (typeRetour != Type.NUL || (parametres != null && parametres.length() > 0)) {
-                throw new Exception("Erreur sémantique : 'main' doit être de type NUL et sans paramètres.");
+            // Check for duplicate names between parameters and local variables
+            if (node.getParametres() != null) {
+                SaLDecVar paramList = node.getParametres();
+                while (paramList != null) {
+                    SaDecVar param = paramList.getTete();
+                    if (param != null) {
+                        String paramName = param.getNom();
+                        SaLDecVar localList = node.getVariable();
+                        while (localList != null) {
+                            SaDecVar local = localList.getTete();
+                            if (local != null && local.getNom().equals(paramName)) {
+                                throw new ErrorException(Error.TS, "Local variable " + paramName + " has same name as parameter");
+                            }
+                            localList = localList.getQueue();
+                        }
+                    }
+                    paramList = paramList.getQueue();
+                }
             }
+
+            node.getVariable().accept(this);
         }
 
-        defaultOut(node); // Appel de la méthode de sortie par défaut
-        return null;      // Retourner null (type Void)
+        // Process function body
+        if (node.getCorps() != null) {
+            context = Context.LOCAL;
+            node.getCorps().accept(this);
+        }
+
+        // Reset context to global
+        context = Context.GLOBAL;
+        tableLocaleCourante = null;
+
+        return null;
     }
 
+    @Override
+    public Void visit(SaDecVar node) throws Exception {
+        String nom_var = node.getNom();
+        Type type_Var = node.getType();
 
-    // 4. Utilisation d'une variable simple
+        if (context == Context.LOCAL) {
+            // Check if variable already exists in local scope
+            if (tableLocaleCourante.getVar(nom_var) != null) {
+                throw new ErrorException(Error.TS, "Variable " + nom_var + " already declared in this function");
+            }
+
+            // Add variable to local table
+            TsItemVar item = tableLocaleCourante.addVar(nom_var, type_Var);
+            node.setTsItem(item);
+
+        } else if (context == Context.PARAM) {
+            // Check if parameter already exists
+            if (tableLocaleCourante.getVar(nom_var) != null) {
+                throw new ErrorException(Error.TS, "Parameter " + nom_var + " already declared");
+            }
+
+            // Add parameter to local table
+            TsItemVar item = tableLocaleCourante.addParam(nom_var, type_Var);
+            node.setTsItem(item);
+
+        } else if (context == Context.GLOBAL) {
+            // Check if variable already exists in global scope or conflicts with function
+            if (tableGlobale.getVar(nom_var) != null || tableGlobale.getFct(nom_var) != null) {
+                throw new ErrorException(Error.TS, "Variable " + nom_var + " already declared or conflicts with function name");
+            }
+
+            // Add variable to global table
+            TsItemVar item = tableGlobale.addVar(nom_var, type_Var);
+            node.setTsItem(item);
+        }
+
+        return null;
+    }
+
     @Override
     public Void visit(SaVarSimple node) throws Exception {
-        defaultIn(node); // Appel de la méthode d'entrée par défaut
+        String nom_var = node.getNom();
+        TsItemVar var = null;
 
-        String nom = node.getNom();
-        TsItemVar item = null;
-
-        // Recherche de la variable dans la table locale, si elle existe
+        // Search for variable in current scope first, then global
         if (tableLocaleCourante != null) {
-            item = tableLocaleCourante.getVar(nom);
-        }
-        // Sinon, recherche dans la table globale
-        if (item == null) {
-            item = tableGlobale.getVar(nom);
+            var = tableLocaleCourante.getVar(nom_var);
         }
 
-        // Gestion des erreurs
-        if (item == null) {
-            throw new Exception("Erreur sémantique : Variable '" + nom + "' non déclarée.");
-        }
-        if (item instanceof TsItemVarTab) {
-            throw new Exception("Erreur sémantique : '" + nom + "' est un tableau et doit être utilisé avec un indice.");
+        // If not found in local scope, look in global scope
+        if (var == null) {
+            var = tableGlobale.getVar(nom_var);
         }
 
-        // Stocke l'association dans la map au lieu de modifier le nœud
-        varToTsItem.put(node, item);
+        // If variable not found anywhere, report error
+        if (var == null) {
+            throw new ErrorException(Error.TS, "Variable " + nom_var + " not declared");
+        }
 
-        defaultOut(node); // Appel de la méthode de sortie par défaut
+        // Check that it's not an array being used without index
+        if (var instanceof TsItemVarTab) {
+            throw new ErrorException(Error.TS, "Array " + nom_var + " cannot be used without index");
+        }
+
+        // Link the variable usage to its symbol table entry
+        node.tsItem = (TsItemVarSimple) var;
+
         return null;
     }
 
-    // 5. Utilisation d'une variable indicée (tableau)
     @Override
     public Void visit(SaVarIndicee node) throws Exception {
-        String idVar = node.getNom();
-        String nom_indice = node.getNom();
-        SaExp indice = node.getIndice();
-        if (tableGlobale.getVar(idVar) == null && tableGlobale.getVar(idVar).getTaille() == 1)
-            throw new ErrorException(Error.TS, "indice " + idVar + " incorrect.");
-        int taille = tableGlobale.getVar(nom_indice).getTaille();
-        if (tableGlobale.getVar(nom_indice) != null || taille != 1) {
-            node.tsItem = tableGlobale.getVar(node.getNom());
-            indice.accept(this);
-        } else {
-            throw new ErrorException(Error.TS, "indice  incorrect.");
+        String nom_var = node.getNom();
+
+        // Process the index expression
+        if (node.getIndice() != null) {
+            node.getIndice().accept(this);
         }
 
-        node.tsItem = tableGlobale.getVar(node.getNom());
-        indice.accept(this);
+        // Look for the array in the global scope (arrays are always global)
+        TsItemVar var = tableGlobale.getVar(nom_var);
+
+        // If array not found, report error
+        if (var == null) {
+            throw new ErrorException(Error.TS, "Array " + nom_var + " not declared");
+        }
+
+        // Check if it's actually an array
+        if (!(var instanceof TsItemVarTab)) {
+            throw new ErrorException(Error.TS, nom_var + " is not an array");
+        }
+
+        // Link the array usage to its symbol table entry
+        node.tsItem = var;
+
         return null;
     }
 
- //erreur
-    // 6. Appel de fonction
     @Override
     public Void visit(SaAppel node) throws Exception {
-        String nom_Fonction = node.getNom();
+        String nom_fonction = node.getNom();
         SaLExp arguments = node.getArguments();
-        int nbArgs;
-        if (tableGlobale.getFct(nom_Fonction) == null) {
-            throw new ErrorException(Error.TS, "La fonction n'existe pas");
+
+        // Look for the function in the global scope
+        TsItemFct fct = tableGlobale.getFct(nom_fonction);
+
+        // If function not found, report error
+        if (fct == null) {
+            throw new ErrorException(Error.TS, "Function " + nom_fonction + " not declared");
         }
+
+        // Process arguments
+        int argCount = 0;
         if (arguments != null) {
             arguments.accept(this);
-            nbArgs = arguments.length();
-        } else {
-            nbArgs = 0;
+            argCount = arguments.length();
         }
 
-        if (this.tableGlobale.getFct(nom_Fonction).getNbArgs() == nbArgs) {
-            node.tsItem = tableGlobale.getFct(node.getNom());
-
-        } else {
-            throw new ErrorException(Error.TS, "Le nombre d'arguments est incorrect.on be soin de "
-                    + this.tableGlobale.getFct(nom_Fonction).getNbArgs());
+        // Check if argument count matches parameter count
+        if (argCount != fct.getNbArgs()) {
+            throw new ErrorException(Error.TS, "Function " + nom_fonction + " called with " + argCount +
+                    " arguments but declared with " + fct.getNbArgs() + " parameters");
         }
 
-        node.tsItem = tableGlobale.getFct(node.getNom());
+        // Link the function call to its symbol table entry
+        node.tsItem = fct;
+
         return null;
     }
 
+    // This method is added to ensure the program has a main function
+    @Override
+    public Void visit(SaProg node) throws Exception {
+        // Process global variables
+        if (node.getVariables() != null) {
+            node.getVariables().accept(this);
+        }
+
+        // Process function declarations
+        if (node.getFonctions() != null) {
+            node.getFonctions().accept(this);
+        }
+
+        // Check if main function exists
+        TsItemFct mainFct = tableGlobale.getFct("main");
+        if (mainFct == null) {
+            throw new ErrorException(Error.TS, "No main function declared");
+        }
+
+        // Check if main has no parameters
+        if (mainFct.getNbArgs() != 0) {
+            throw new ErrorException(Error.TS, "Main function should have no parameters");
+        }
+
+        return null;
+    }
 }

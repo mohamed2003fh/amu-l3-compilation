@@ -369,18 +369,6 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAVraiBool(AVraiBool node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAFauxBool(AFauxBool node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
     public void caseADeclarationfonction(ADeclarationfonction node)
     {
         defaultCase(node);
@@ -436,36 +424,6 @@ public class AnalysisAdapter implements Analysis
 
     @Override
     public void caseADeclarationfonctionType2ListDeclarationFonction(ADeclarationfonctionType2ListDeclarationFonction node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseADeclarationGlobalListListDeclarationGlobal(ADeclarationGlobalListListDeclarationGlobal node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseADeclarationGlobalListVListDeclarationGlobal(ADeclarationGlobalListVListDeclarationGlobal node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAEpsilonListDeclarationGlobal(AEpsilonListDeclarationGlobal node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseADeclarationDeclarationGlobal(ADeclarationDeclarationGlobal node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseADeclarationfonctionDeclarationGlobal(ADeclarationfonctionDeclarationGlobal node)
     {
         defaultCase(node);
     }
@@ -592,6 +550,12 @@ public class AnalysisAdapter implements Analysis
 
     @Override
     public void caseTEntier(TEntier node)
+    {
+        defaultCase(node);
+    }
+
+    @Override
+    public void caseTBool(TBool node)
     {
         defaultCase(node);
     }

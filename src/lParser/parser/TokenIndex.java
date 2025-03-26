@@ -124,74 +124,80 @@ class TokenIndex extends AnalysisAdapter
     }
 
     @Override
-    public void caseTVrai(@SuppressWarnings("unused") TVrai node)
+    public void caseTBool(@SuppressWarnings("unused") TBool node)
     {
         this.index = 19;
     }
 
     @Override
-    public void caseTFaux(@SuppressWarnings("unused") TFaux node)
+    public void caseTVrai(@SuppressWarnings("unused") TVrai node)
     {
         this.index = 20;
     }
 
     @Override
-    public void caseTSi(@SuppressWarnings("unused") TSi node)
+    public void caseTFaux(@SuppressWarnings("unused") TFaux node)
     {
         this.index = 21;
     }
 
     @Override
-    public void caseTAlors(@SuppressWarnings("unused") TAlors node)
+    public void caseTSi(@SuppressWarnings("unused") TSi node)
     {
         this.index = 22;
     }
 
     @Override
-    public void caseTSinon(@SuppressWarnings("unused") TSinon node)
+    public void caseTAlors(@SuppressWarnings("unused") TAlors node)
     {
         this.index = 23;
     }
 
     @Override
-    public void caseTTantque(@SuppressWarnings("unused") TTantque node)
+    public void caseTSinon(@SuppressWarnings("unused") TSinon node)
     {
         this.index = 24;
     }
 
     @Override
-    public void caseTFaire(@SuppressWarnings("unused") TFaire node)
+    public void caseTTantque(@SuppressWarnings("unused") TTantque node)
     {
         this.index = 25;
     }
 
     @Override
-    public void caseTLire(@SuppressWarnings("unused") TLire node)
+    public void caseTFaire(@SuppressWarnings("unused") TFaire node)
     {
         this.index = 26;
     }
 
     @Override
-    public void caseTR(@SuppressWarnings("unused") TR node)
+    public void caseTLire(@SuppressWarnings("unused") TLire node)
     {
         this.index = 27;
     }
 
     @Override
-    public void caseTEcrire(@SuppressWarnings("unused") TEcrire node)
+    public void caseTR(@SuppressWarnings("unused") TR node)
     {
         this.index = 28;
     }
 
     @Override
-    public void caseTIdent(@SuppressWarnings("unused") TIdent node)
+    public void caseTEcrire(@SuppressWarnings("unused") TEcrire node)
     {
         this.index = 29;
     }
 
     @Override
-    public void caseEOF(@SuppressWarnings("unused") EOF node)
+    public void caseTIdent(@SuppressWarnings("unused") TIdent node)
     {
         this.index = 30;
+    }
+
+    @Override
+    public void caseEOF(@SuppressWarnings("unused") EOF node)
+    {
+        this.index = 31;
     }
 }

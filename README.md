@@ -9,10 +9,13 @@ Votre fork doit être PRIVE et vous devez ajouter comme membre en qualité de Ma
 
 Ensuite vous pourrez faire un clone du “nouveau” dépôt créé, où **monId** est votre identifiant etulab :
 
-```console
+
 # Vous demandera votre login/mdp à chaque pull/push
+```console
 git clone https://etulab.univ-amu.fr/monId/2025_compilation_X_Y.git
+```
 # Ou alors, si votre clé SSH est bien configurée sur etulab
+```console
 git clone git@etulab.univ-amu.fr:monID/2025_compilation_X_Y.git
 ```
 
@@ -85,4 +88,27 @@ Objectif : programmer un analyseur lexical et un analyseur syntaxique pour le la
 2025-compilation/src$ make clean
 ```
 
-Il existe un programme qui permet de lancer tous les tests (lancer le compilateur sur tous les programmes de test en L) et évaluer leur resultat, appelé **evaluate.py** (répertoire **test**).
+* Lancer tous les tests (lancer le compilateur sur tous les programmes de test en L) et évaluer leur resultat
+
+```console
+2025-compilation/test$ python3 evaluate.py
+```
+
+### TP2
+
+Objectif: construire un arbre abstrait correspondant à un programme en langage L.
+
+* Compiler SaVM
+```console
+2025-compilation/src$ make
+```
+
+* Générer l'arbre abstrait pour un programme de test
+```console
+2025-compilation/src$ java Compiler -v 2 ../test/input/add1.l
+```
+
+* Tester l'arbre avec SaVM
+```console
+2025-compilation/src$ java -jar ../vm/SaVM.jar -sa ../test/input/add1.sa -v 1
+```

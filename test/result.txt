@@ -390,48 +390,68 @@
 ERROR evaluateSa for input varloc5.l : 'ATTENTION : la variable locale ou le paramètre var1 masque une variable globale
 '
 
-ERROR evaluatePreNasm for input add1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input add1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input add2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input add2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input affect1.l : 'syntax error
-nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input affect1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input affect2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input affect2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input affect3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input affect3.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
 ERROR evaluatePreNasm for input and1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -439,7 +459,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input and2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -447,7 +467,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input and3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -455,7 +475,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input and4.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -463,71 +483,99 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input and5.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input appel-param1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input appel-param1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input appel-param2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input appel-param2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input appel-param3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input appel-param3.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input appel-retour1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input appel-retour1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input appel1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input appel1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input appel2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input appel2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input appel3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input appel3.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
 ERROR evaluatePreNasm for input div1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,7] expecting: '['
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -535,7 +583,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input div2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,7] expecting: '['
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -543,7 +591,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input div3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,7] expecting: '['
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -551,31 +599,39 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input div4.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,7] expecting: '['
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input ecrire1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input ecrire1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input ecrire2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input ecrire2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
 ERROR evaluatePreNasm for input egal1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -583,7 +639,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input egal2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -591,7 +647,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input egal3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -599,7 +655,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input fibo.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [15,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -607,7 +663,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input inf1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -615,7 +671,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input inf2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -623,63 +679,87 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input inf3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input mult1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input mult1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input mult2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input mult2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input mult3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input mult3.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input not1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input not1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input not2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input not2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input not3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input not3.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
 ERROR evaluatePreNasm for input or1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -687,7 +767,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input or2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -695,7 +775,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input or3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -703,7 +783,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input or4.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -711,47 +791,63 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input or5.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input parenth1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input parenth1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input parenth2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input parenth2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input prio34-1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input prio34-1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input prio34-2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input prio34-2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
 ERROR evaluatePreNasm for input prio34-3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,7] expecting: '['
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -759,7 +855,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input prio34-4.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,7] expecting: '['
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -767,7 +863,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input prio45-1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [18,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -775,7 +871,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input prio45-2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [17,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -783,7 +879,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input prio45-3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [18,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -791,7 +887,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input prio45-4.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [17,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -799,7 +895,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input prio56-1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -807,7 +903,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input prio56-2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -815,7 +911,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input prio67-1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -823,7 +919,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input prio67-2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -831,7 +927,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input rec1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [15,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -839,7 +935,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input si1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -847,7 +943,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input si2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -855,7 +951,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input si3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -863,7 +959,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input si4.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -871,71 +967,99 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input si5.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,5] expecting: id
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input sub1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input sub1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input sub2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input sub2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input sub3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input sub3.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input tab1.l : 'syntax error
-nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input tab1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input tab2.l : 'syntax error
-nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input tab2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input tab3.l : 'syntax error
-nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input tab3.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input tab4.l : 'syntax error
-nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input tab4.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
 ERROR evaluatePreNasm for input tantque1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -943,7 +1067,7 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input tantque2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [16,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
@@ -951,81 +1075,117 @@ nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add',
 '
 
 ERROR evaluatePreNasm for input tri.l : 'syntax error
-nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
+nasmParser.parser.ParserException: [32,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
 	at nasmParser.parser.Parser.parse(Parser.java:181)
 	at nasm.LoadNasm.<init>(LoadNasm.java:36)
 	at NasmVM.run(NasmVM.java:22)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input varglob1.l : 'syntax error
-nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input varglob1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input varglob2.l : 'syntax error
-nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input varglob2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input varglob3.l : 'syntax error
-nasmParser.parser.ParserException: [11,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input varglob3.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input varglob4.l : 'syntax error
-nasmParser.parser.ParserException: [11,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input varglob4.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input varloc1.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input varloc1.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input varloc2.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input varloc2.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input varloc3.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input varloc3.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input varloc4.l : 'syntax error
-nasmParser.parser.ParserException: [9,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input varloc4.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluatePreNasm for input varloc5.l : 'syntax error
-nasmParser.parser.ParserException: [10,1] expecting: 'mov', 'push', 'pop', 'add', 'sub', 'imul', 'idiv', 'and', 'or', 'xor', 'not', 'cmp', 'jmp', 'je', 'jne', 'jg', 'jge', 'jl', 'call', 'ret', 'int 0x80'
-	at nasmParser.parser.Parser.parse(Parser.java:181)
-	at nasm.LoadNasm.<init>(LoadNasm.java:36)
-	at NasmVM.run(NasmVM.java:22)
+ERROR evaluatePreNasm for input varloc5.l : 'Exception in thread "main" java.lang.RuntimeException: label maindoes not correspond to address
+	at nasm.NasmEval.visit(NasmEval.java:220)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmLabel.accept(NasmLabel.java:14)
+	at nasm.NasmEval.visit(NasmEval.java:287)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmCall.accept(NasmCall.java:12)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
 	at NasmVM.main(NasmVM.java:51)
 '

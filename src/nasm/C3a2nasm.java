@@ -3,6 +3,8 @@ import java.util.*;
 import ts.*;
 import c3a.*;
 
+import javax.print.attribute.standard.MediaSize;
+
 public class C3a2nasm implements C3aVisitor <NasmOperand> {
     private C3a c3a;
     private Nasm nasm;
@@ -28,12 +30,14 @@ public class C3a2nasm implements C3aVisitor <NasmOperand> {
 
     public Nasm getNasm(){return nasm;}
 
-    public NasmOperand getLabelFromC3aInst(C3aInst inst){
-        return (inst.label != null) ? inst.label.accept(this) : null;
-    }
 
-    public NasmOperand visit(C3aInstAdd inst)
-    {
+    public NasmOperand visit(C3a c3a){
+        for (C3aInst inst : c3a.listeInst){
+            inst.accept(this);
+        }
+        return null;
+    }
+    public NasmOperand visit(C3aInstAdd inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
         NasmOperand oper1 = inst.op1.accept(this);
         NasmOperand oper2 = inst.op2.accept(this);
@@ -42,213 +46,217 @@ public class C3a2nasm implements C3aVisitor <NasmOperand> {
         nasm.ajouteInst(new NasmAdd(null, dest, oper2, ""));
         return null;
     }
-
-    public NasmOperand visit(C3a c3a) {
-        for (C3aInst inst : c3a.listeInst) {
-            inst.accept(this);
-        }
-        return null;
-    }
-    public NasmOperand visit(C3aInstCall inst) {
+    public NasmOperand visit(C3aInstCall inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        C3aFunction c3aFunction = (C3aFunction) inst.op1;
-        int paramSize = c3aFunction.val.getNbArgs() * 4;
-        NasmOperand function = c3aFunction.accept(this);
-        nasm.ajouteInst(new NasmCall(label, function, "call function"));
-        if (paramSize > 0) {
-            nasm.ajouteInst(new NasmAdd(null, esp, new NasmConstant(paramSize), "deallocate params"));
+        TsItemFct currentFct_sauv = currentFct;
+        currentFct = inst.op1.val;
+        inst.op1.accept(this);
+        nasm.ajouteInst(new NasmSub(null, esp, new NasmLabel("4"), ""));
+        nasm.ajouteInst(new NasmCall(null, new NasmLabel(inst.op1.val.identif), ""));
+        nasm.ajouteInst(new NasmPop(null, inst.result.accept(this), ""));
+        if(currentFct.nbArgs>0){
+            String arg = ""+currentFct.table.getAdrArgCourante();
+            nasm.ajouteInst(new NasmAdd(null, esp, new NasmLabel(arg), "désallocation des arguments"));
         }
-        if (inst.result != null) {
-            NasmOperand dest = inst.result.accept(this);
-            NasmRegister eax = nasm.newEaxRegister();
-            nasm.ajouteInst(new NasmMov(null, dest, eax, "store return value"));
-        }
+        currentFct = currentFct_sauv;
         return null;
     }
-    public NasmOperand visit(C3aInstFBegin inst) {
-        this.currentFct = inst.val;
-        // Prologue de la fonction
-        nasm.ajouteInst(new NasmPush(null, this.ebp, "save ebp"));
-        nasm.ajouteInst(new NasmMov(null, this.ebp, this.esp, "set ebp to esp"));
-        // Calculer la taille des variables locales
-        int localSize = 0;
-        for (TsItemVar var : this.currentFct.table.variables.values()) {
-            if (!var.isParam) { // Accès direct au champ isParam
-                localSize += var.getTaille();
-            }
-        }
-        if (localSize > 0) {
-            nasm.ajouteInst(new NasmSub(null, this.esp, new NasmConstant(localSize), "allocate locals"));
-        }
+    public NasmOperand visit(C3aInstFBegin inst){
+        NasmRegister reg_eax = nasm.newRegister(); reg_eax.colorRegister(Nasm.REG_EAX);
+        NasmRegister reg_ebx = nasm.newRegister(); reg_ebx.colorRegister(Nasm.REG_EBX);
+        NasmRegister reg_ecx = nasm.newRegister(); reg_ecx.colorRegister(Nasm.REG_ECX);
+        NasmRegister reg_edx = nasm.newRegister(); reg_edx.colorRegister(Nasm.REG_EDX);
+        NasmLabel fnct = new NasmLabel(inst.val.identif);
+        String arg = ""+inst.val.table.getAdrVarCourante();
+        nasm.ajouteInst(new NasmPush(fnct, ebp, ""));
+        nasm.ajouteInst(new NasmMov(null, ebp, esp, ""));
+        nasm.ajouteInst(new NasmPush(null, reg_eax, ""));
+        nasm.ajouteInst(new NasmPush(null, reg_ebx, ""));
+        nasm.ajouteInst(new NasmPush(null, reg_ecx, ""));
+        nasm.ajouteInst(new NasmPush(null, reg_edx, ""));
+        nasm.ajouteInst(new NasmSub(null, esp, new NasmLabel(arg), ""));
+        currentFct = inst.val;
         return null;
     }
-    public NasmOperand visit(C3aInstMult inst) {
+    public NasmOperand visit(C3aInst inst){
+        NasmOperand nas = inst.accept(this);
+        nasm.ajouteInst(new NasmCall(inst.label.accept(this), nas, ""));
+        return null;
+    }
+    public NasmOperand visit(C3aInstJumpIfLess inst){
+        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
+        NasmOperand oper1 = inst.op1.accept(this);
+        NasmOperand oper2 = inst.op2.accept(this);
+        NasmOperand result = inst.result.accept(this);
+        nasm.ajouteInst(new NasmCmp(label, oper1, oper2, ""));
+        nasm.ajouteInst(new NasmJl(null, result, ""));
+        return null;
+    }
+    public NasmOperand visit(C3aInstMult inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
         NasmOperand oper1 = inst.op1.accept(this);
         NasmOperand oper2 = inst.op2.accept(this);
         NasmOperand dest = inst.result.accept(this);
-        nasm.ajouteInst(new NasmMov(label, dest, oper1, "copy oper1 to dest"));
-        nasm.ajouteInst(new NasmMul(null, dest, oper2, "multiply by oper2"));
+        nasm.ajouteInst(new NasmMov(label, dest, oper1, ""));
+        nasm.ajouteInst(new NasmMul(null, dest, oper2, ""));
         return null;
     }
-    public NasmOperand visit(C3aInstDiv inst) {
+    public NasmOperand visit(C3aInstRead inst){
+        NasmRegister reg_eax = nasm.newRegister(); reg_eax.colorRegister(Nasm.REG_EAX);
+        NasmOperand label = inst.label.accept(this);
+        NasmOperand result = inst.result.accept(this);
+        nasm.ajouteInst(new NasmMov(label, reg_eax, new NasmLabel("sinput"), ""));
+        nasm.ajouteInst(new NasmCall(null, new NasmLabel("readline"), ""));
+        nasm.ajouteInst(new NasmCall(null, new NasmLabel("atoi"), ""));
+        nasm.ajouteInst(new NasmMov(null, result, reg_eax, ""));
+        return null;
+    }
+    public NasmOperand visit(C3aInstSub inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
         NasmOperand oper1 = inst.op1.accept(this);
         NasmOperand oper2 = inst.op2.accept(this);
         NasmOperand dest = inst.result.accept(this);
-
-        // Préparer les registres
-        NasmRegister eax = nasm.newEaxRegister();
-        NasmRegister edx = nasm.newEdxRegister();
-
-        // Charger le dividende dans eax
-        nasm.ajouteInst(new NasmMov(label, eax, oper1, "load dividend into eax"));
-
-        // Mettre edx à 0 (simplification pour entiers non signés)
-        nasm.ajouteInst(new NasmMov(null, edx, new NasmConstant(0), "clear edx"));
-
-        // Division (vérifiez si NasmDiv existe, sinon utilisez une classe personnalisée)
-        nasm.ajouteInst(new NasmDiv(null, oper2, "divide eax by oper2"));
-
-        // Stocker le quotient
-        nasm.ajouteInst(new NasmMov(null, dest, eax, "store quotient in dest"));
-
+        nasm.ajouteInst(new NasmMov(label, dest, oper1, ""));
+        nasm.ajouteInst(new NasmSub(null, dest, oper2, ""));
         return null;
     }
-    public NasmOperand visit(C3aInstFEnd inst) {
-        // Récupérer le label (s'il existe)
-        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        nasm.ajouteInst(new NasmMov(label, this.esp, this.ebp, "restore esp"));
-        nasm.ajouteInst(new NasmPop(null, this.ebp, "restore ebp"));
-        nasm.ajouteInst(new NasmRet(null, "return"));
-        this.currentFct = null;
-        return null;
-    }
-    public NasmOperand visit(C3aInst inst) {
-        System.err.println("Instruction non supportée : " + inst);
-        return null;
-    }
-
-    public NasmOperand visit(C3aInstJumpIfLess inst) {
+    public NasmOperand visit(C3aInstAffect inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
         NasmOperand oper1 = inst.op1.accept(this);
-        NasmOperand oper2 = inst.op2.accept(this);
-        NasmOperand target = inst.result.accept(this);
-        nasm.ajouteInst(new NasmCmp(label, oper1, oper2, "compare oper1 and oper2"));
-        nasm.ajouteInst(new NasmJl(null, target, "jump if less"));
+        NasmOperand oper2 = inst.result.accept(this);
+        nasm.ajouteInst(new NasmMov(label, oper2, oper1, ""));
         return null;
     }
-
-    public NasmOperand visit(C3aInstRead inst) {
-        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        NasmOperand dest = inst.result.accept(this);
-        nasm.ajouteInst(new NasmCall(label, new NasmLabel("readi"), "read input"));
-        nasm.ajouteInst(new NasmMov(null, dest, nasm.newEaxRegister(), "store input in dest"));
-        return null;
-    }
-    public NasmOperand visit(C3aInstSub inst) {
+    public NasmOperand visit(C3aInstDiv inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
         NasmOperand oper1 = inst.op1.accept(this);
         NasmOperand oper2 = inst.op2.accept(this);
         NasmOperand dest = inst.result.accept(this);
-        nasm.ajouteInst(new NasmMov(label, dest, oper1, "copy oper1 to dest"));
-        nasm.ajouteInst(new NasmSub(null, dest, oper2, "subtract oper2"));
+        NasmRegister result = nasm.newRegister();
+        NasmRegister reg_eax = nasm.newRegister(); reg_eax.colorRegister(Nasm.REG_EAX);
+        NasmRegister reg_edx = nasm.newRegister(); reg_edx.colorRegister(Nasm.REG_EDX);
+        nasm.ajouteInst(new NasmMov(label, reg_edx, new NasmConstant(0), ""));
+        nasm.ajouteInst(new NasmMov(null, reg_eax, oper1, ""));
+        nasm.ajouteInst(new NasmMov(null, result, oper2, ""));
+        nasm.ajouteInst(new NasmDiv(null, result, ""));
+        nasm.ajouteInst(new NasmMov(null, reg_edx, reg_edx, ""));
+        nasm.ajouteInst(new NasmMov(null, dest, reg_eax, ""));
         return null;
     }
 
-    public NasmOperand visit(C3aInstAffect inst) {
+    public NasmOperand visit(C3aInstFEnd inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        NasmOperand oper1 = inst.op1.accept(this);
-        NasmOperand dest = inst.result.accept(this);
-        nasm.ajouteInst(new NasmMov(label, dest, oper1, "assign oper1 to dest"));
+        NasmRegister reg_eax = nasm.newRegister(); reg_eax.colorRegister(Nasm.REG_EAX);
+        NasmRegister reg_ebx = nasm.newRegister(); reg_ebx.colorRegister(Nasm.REG_EBX);
+        NasmRegister reg_ecx = nasm.newRegister(); reg_ecx.colorRegister(Nasm.REG_ECX);
+        NasmRegister reg_edx = nasm.newRegister(); reg_edx.colorRegister(Nasm.REG_EDX);
+        nasm.ajouteInst(new NasmAdd(label, esp, new NasmLabel(currentFct.table.getAdrVarCourante()+""), ""));
+        nasm.ajouteInst(new NasmPop(null, reg_edx, ""));
+        nasm.ajouteInst(new NasmPop(null, reg_ecx, ""));
+        nasm.ajouteInst(new NasmPop(null, reg_ebx, ""));
+        nasm.ajouteInst(new NasmPop(null, reg_eax, ""));
+        nasm.ajouteInst(new NasmPop(null, ebp, ""));
+        nasm.ajouteInst(new NasmRet(null, ""));
         return null;
     }
-
-    public NasmOperand visit(C3aInstJumpIfEqual inst) {
+    public NasmOperand visit(C3aInstJumpIfEqual inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
         NasmOperand oper1 = inst.op1.accept(this);
         NasmOperand oper2 = inst.op2.accept(this);
-        NasmOperand target = inst.result.accept(this);
-        nasm.ajouteInst(new NasmCmp(label, oper1, oper2, "compare oper1 and oper2"));
-        nasm.ajouteInst(new NasmJe(null, target, "jump if equal"));
+        NasmOperand result = inst.result.accept(this);
+        nasm.ajouteInst(new NasmCmp(label, oper1, oper2, ""));
+        nasm.ajouteInst(new NasmJe(null, result, ""));
         return null;
     }
-    public NasmOperand visit(C3aInstJumpIfNotEqual inst) {
+    public NasmOperand visit(C3aInstJumpIfNotEqual inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
         NasmOperand oper1 = inst.op1.accept(this);
         NasmOperand oper2 = inst.op2.accept(this);
-        NasmOperand target = inst.result.accept(this);
-        nasm.ajouteInst(new NasmCmp(label, oper1, oper2, "compare oper1 and oper2"));
-        nasm.ajouteInst(new NasmJne(null, target, "jump if not equal"));
+        NasmOperand result = inst.result.accept(this);
+        nasm.ajouteInst(new NasmCmp(label, oper2, oper1, ""));
+        nasm.ajouteInst(new NasmJne(null, result, ""));
         return null;
     }
-    public NasmOperand visit(C3aInstJump inst) {
+    public NasmOperand visit(C3aInstJump inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        NasmOperand target = inst.result.accept(this);
-        nasm.ajouteInst(new NasmJmp(label, target, "jump to target"));
+        NasmOperand addr = inst.result.accept(this);
+        nasm.ajouteInst(new NasmJmp(label, addr, ""));
         return null;
     }
-    public NasmOperand visit(C3aInstParam inst) {
+    public NasmOperand visit(C3aInstParam inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
         NasmOperand oper1 = inst.op1.accept(this);
-        nasm.ajouteInst(new NasmPush(label, oper1, "push parameter"));
+        nasm.ajouteInst(new NasmPush(label, oper1, ""));
+        return null;
+    }
+    public NasmOperand visit(C3aInstReturn inst){
+        NasmExp retour = new NasmExpPlus(ebp, new NasmConstant(8));
+        NasmAddress addrRetour = new NasmAddress(retour, NasmSize.DWORD);
+        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
+        NasmOperand oper1 = inst.op1.accept(this);
+        nasm.ajouteInst(new NasmMov(label, addrRetour, oper1, ""));
+        return null;
+    }
+    public NasmOperand visit(C3aInstWrite inst){
+        NasmRegister reg_eax = nasm.newRegister(); reg_eax.colorRegister(Nasm.REG_EAX);
+        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
+        NasmOperand oper1 = inst.op1.accept(this);
+        nasm.ajouteInst(new NasmMov(label, reg_eax, oper1, ""));
+        nasm.ajouteInst(new NasmCall(null, new NasmLabel("iprintLF"), ""));
+        return null;
+    }
+    public NasmOperand visit(C3aInstStop inst){
+        NasmRegister reg_ebx = nasm.newRegister(); reg_ebx.colorRegister(Nasm.REG_EBX);
+        NasmRegister reg_eax = nasm.newRegister(); reg_eax.colorRegister(Nasm.REG_EAX);
+        nasm.ajouteInst(new NasmMov(null, reg_ebx, new NasmLabel("0"), ""));
+        nasm.ajouteInst(new NasmMov(null, reg_eax, new NasmLabel("1"), ""));
+        nasm.ajouteInst(new NasmInt(null, ""));
         return null;
     }
 
-    public NasmOperand visit(C3aInstReturn inst) {
-        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        NasmOperand oper1 = inst.op1.accept(this);
-        NasmRegister eax = nasm.newEaxRegister();
-        nasm.ajouteInst(new NasmMov(label, eax, oper1, "set return value"));
-        return null;
+    public NasmOperand visit(C3aConstant oper){
+        NasmOperand val = new NasmConstant(oper.val);
+        return val;
     }
-    public NasmOperand visit(C3aInstWrite inst) {
-        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        NasmOperand oper1 = inst.op1.accept(this);
-        nasm.ajouteInst(new NasmMov(label, nasm.newEaxRegister(), oper1, "prepare value to print"));
-        nasm.ajouteInst(new NasmCall(null, new NasmLabel("printi"), "print value"));
-        return null;
+    public NasmOperand visit(C3aBooleanConstant oper){
+        NasmOperand val = (oper.val) ? new NasmConstant(0) : new NasmConstant(1);
+        return val;
     }
-    public NasmOperand visit(C3aInstStop inst) {
-        NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        nasm.ajouteInst(new NasmCall(label, new NasmLabel("exit"), "stop program"));
-        return null;
+    public NasmOperand visit(C3aLabel oper){
+        return new NasmLabel("l"+oper.number);
     }
-
-    public NasmOperand visit(C3aConstant oper) {
-        return new NasmConstant(oper.val);
-    }
-    public NasmOperand visit(C3aBooleanConstant oper) {
-        return new NasmConstant(oper.val ? 1 : 0);
-    }
-    public NasmOperand visit(C3aLabel oper) {
-        return new NasmLabel(oper.toString());
-    }
-
-    public NasmOperand visit(C3aTemp oper) {
+    public NasmOperand visit(C3aTemp oper){
         return new NasmRegister(oper.num);
     }
+    public NasmOperand visit(C3aVar oper){
+        NasmOperand oper1 = null;
 
-    public NasmOperand visit(C3aVar oper) {
-        TsItemVar item = oper.item;
-        Ts tableGlobale = nasm.tableGlobale;
-
-        if (item.getPortee() == tableGlobale) {
-            return new NasmAddress(new NasmLabel(item.getIdentif()), NasmSize.DWORD);
-        } else {
-            int offset = item.getAdresse();
-            if (item.isParam) {
-                NasmLabel ebpLabel = new NasmLabel("ebp + " + offset);
-                return new NasmAddress(ebpLabel, NasmSize.DWORD);
-            } else {
-                NasmLabel ebpLabel = new NasmLabel("ebp - " + offset);
-                return new NasmAddress(ebpLabel, NasmSize.DWORD);
+        if(currentFct != null && currentFct.table.getVar(oper.item.identif) != null){
+            if(currentFct.table.getVar(oper.item.identif).isParam){
+                NasmConstant saut = new NasmConstant(8+4* currentFct.nbArgs - oper.item.adresse);
+                NasmExp exp = new NasmExpPlus(ebp, saut);
+                oper1 = new NasmAddress(exp, NasmSize.DWORD);
+            }else {
+                NasmExp a = new NasmExpMinus(ebp, new NasmConstant(oper.item.adresse+4));
+                oper1 = new NasmAddress(a, NasmSize.DWORD);
             }
+        }else if (tableGlobale.getVar(oper.item.identif).taille==1){
+            oper1 = new NasmAddress(new NasmLabel(oper.item.identif), NasmSize.DWORD);
+        }else {
+            NasmLabel label = new NasmLabel(oper.item.identif);
+            NasmOperand op = oper.index.accept(this);
+            NasmRegister result = nasm.newRegister();
+            nasm.ajouteInst(new NasmMov(null, result, op, ""));
+            nasm.ajouteInst(new NasmMul(null, result, new NasmConstant(4), ""));
+            NasmExp exp = new NasmExpPlus(label, result);
+            oper1 = new NasmAddress(exp, NasmSize.DWORD);
         }
+        return oper1;
     }
-
-    public NasmOperand visit(C3aFunction oper) {
-        return new NasmLabel(oper.val.getIdentif());
+    public NasmOperand visit(C3aFunction oper){
+        currentFct = oper.getValue();
+        return null;
     }
 
 }
+

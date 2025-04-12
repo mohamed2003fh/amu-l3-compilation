@@ -122,9 +122,26 @@ public class C3a2nasm implements C3aVisitor <NasmOperand> {
     }
     public NasmOperand visit(C3aInstAffect inst){
         NasmOperand label = (inst.label != null) ? inst.label.accept(this) : null;
-        NasmOperand oper1 = inst.op1.accept(this);
-        NasmOperand oper2 = inst.result.accept(this);
-        nasm.ajouteInst(new NasmMov(label, oper2, oper1, ""));
+        NasmOperand oper1 = inst.op1.accept(this);      // Source operand
+        NasmOperand oper2 = inst.result.accept(this);   // Destination operand
+
+        // Check for memory-to-memory move
+        if (oper1 instanceof NasmAddress && oper2 instanceof NasmAddress) {
+            // Illegal direct memory-to-memory move. Introduce a temporary register.
+            // We need a register that is not part of oper1 or oper2's address calculation
+            // Using a new temporary register is the safest approach.
+            NasmRegister tempReg = nasm.newRegister(); // Allocate a new temporary register
+
+            // Generate: MOV tempReg, oper1 (Load source memory into register)
+            nasm.ajouteInst(new NasmMov(label, tempReg, oper1, "Load source into temp reg"));
+
+            // Generate: MOV oper2, tempReg (Store register into destination memory)
+            nasm.ajouteInst(new NasmMov(null, oper2, tempReg, "Store temp reg into dest"));
+        } else {
+            // At least one operand is a register or constant, or it's reg-to-mem / mem-to-reg.
+            // Direct MOV is allowed in these cases.
+            nasm.ajouteInst(new NasmMov(label, oper2, oper1, "")); // Original instruction
+        }
         return null;
     }
     public NasmOperand visit(C3aInstDiv inst){

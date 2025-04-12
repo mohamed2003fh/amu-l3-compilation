@@ -41,17 +41,17 @@ public class Compiler
 		buildC3a();
 		System.out.println("[BUILD PRE NASM] ");
 		buildPreNasm();
-//		System.out.println("[BUILD FLOW GRAPH] ");
-//		buildFg();
-//		System.out.println("[SOLVE FLOW GRAPH]");
-//		solveFg();
-//		System.out.println("[BUILD INTERFERENCE GRAPH] ");
-//		buildIg();
-//		System.out.println("[ALLOCATE REGISTERS]");
-//		interferenceGraph.allocateRegisters();
-//		System.out.println("[PRINT NASM]");
-//		nasm.afficheNasm(baseName);
-//		System.exit(Error.NOERROR.code());
+		System.out.println("[BUILD FLOW GRAPH] ");
+		buildFg();
+		System.out.println("[SOLVE FLOW GRAPH]");
+		solveFg();
+		System.out.println("[BUILD INTERFERENCE GRAPH] ");
+		buildIg();
+		System.out.println("[ALLOCATE REGISTERS]");
+		interferenceGraph.allocateRegisters();
+		System.out.println("[PRINT NASM]");
+		nasm.afficheNasm(baseName);
+		System.exit(Error.NOERROR.code());
 	}
 
 	private static void processCommandLine(String[] args) {
@@ -134,7 +134,7 @@ public class Compiler
 			System.err.println(e.getMessage());
 			System.exit(e.getCode());
 		} catch (Exception e) {
-		    e.printStackTrace();
+			e.printStackTrace();
 		}
 		if (verboseLevel > 1) {
 			System.out.println("[PRINT TS]");
@@ -209,12 +209,12 @@ public class Compiler
     }*/
 
 
-    public static String removeSuffix(final String s, final String suffix)
-    {
+	public static String removeSuffix(final String s, final String suffix)
+	{
 		if (s != null && suffix != null && s.endsWith(suffix)){
 			return s.substring(0, s.length() - suffix.length());
 		}
 		return s;
-    }
+	}
 
 }

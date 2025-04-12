@@ -2,15 +2,31 @@ package c3a;
 import ts.*;
 import sa.*;
 
+// Import necessary Set classes
+import java.util.HashSet;
+import java.util.Set;
+
 public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
     private C3a c3a;
     int indentation;
+    // Add a set to keep track of functions already processed
+    private Set<TsItemFct> processedFunctions;
+
     public C3a getC3a(){return this.c3a;}
 
     public Sa2c3a(SaNode root, Ts tableGlobale){
         c3a = new C3a();
+        // Initialize the set
+        processedFunctions = new HashSet<>();
+
         C3aTemp result = c3a.newTemp();
-        C3aFunction fct = new C3aFunction(tableGlobale.getFct("main"));
+        TsItemFct mainFunctionItem = tableGlobale.getFct("main");
+        if (mainFunctionItem == null) {
+            System.err.println("Error: 'main' function not found in the global symbol table.");
+            // Handle error appropriately, maybe throw an exception or exit
+            return;
+        }
+        C3aFunction fct = new C3aFunction(mainFunctionItem);
         c3a.ajouteInst(new C3aInstCall(fct, result, ""));
         c3a.ajouteInst(new C3aInstStop(result, ""));
         indentation = 0;
@@ -25,16 +41,16 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
 
     public void defaultIn(SaNode node)
     {
-        //for(int i = 0; i < indentation; i++){System.out.print(" ");}
-        //indentation++;
-        //System.out.println("<" + node.getClass().getSimpleName() + ">");
+        for(int i = 0; i < indentation; i++){System.out.print(" ");}
+        indentation++;
+        System.out.println("<" + node.getClass().getSimpleName() + ">");
     }
 
     public void defaultOut(SaNode node)
     {
-        //indentation--;
-        //      for(int i = 0; i < indentation; i++){System.out.print(" ");}
-        //      System.out.println("</" + node.getClass().getSimpleName() + ">");
+        indentation--;
+        for(int i = 0; i < indentation; i++){System.out.print(" ");}
+        System.out.println("</" + node.getClass().getSimpleName() + ">");
     }
 
     // Program
@@ -42,11 +58,9 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
     public C3aOperand visit(SaProg node) throws Exception {
         defaultIn(node);
 
-        // Process global variables
         if(node.getVariables() != null)
             node.getVariables().accept(this);
 
-        // Process functions
         if(node.getFonctions() != null)
             node.getFonctions().accept(this);
 
@@ -59,8 +73,22 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
     public C3aOperand visit(SaDecFonc node) throws Exception {
         defaultIn(node);
 
-        // Create function label - use TsItemFct directly instead of C3aFunction
         TsItemFct function = node.tsItem;
+
+        // --- CORRECTION START ---
+        // Check if this function has already been processed
+        if (processedFunctions.contains(function)) {
+            // Optional: Add a warning message
+            System.err.println("Warning: Skipping duplicate generation for function '" + (function != null ? function.getIdentif() : "null") + "'");
+            defaultOut(node);
+            return null; // Already processed, do nothing more
+        }
+        // Mark this function as processed
+        processedFunctions.add(function);
+        // --- CORRECTION END ---
+
+
+        // Create function label - use TsItemFct directly instead of C3aFunction
         c3a.ajouteInst(new C3aInstFBegin(function, "entree fonction"));
 
         // Process parameters
@@ -291,7 +319,7 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
         c3a.ajouteInst(new C3aInstCall(function, result, ""));
 
         defaultOut(node);
-        return result;
+        return result; // Return the temporary holding the result, although it might not be used if called as an instruction
     }
 
     // Function call (as expression)
@@ -299,10 +327,12 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
     public C3aOperand visit(SaExpAppel node) throws Exception {
         defaultIn(node);
 
-        C3aOperand result = node.getVal().accept(this);
+        // The actual call generation logic (params, call instruction) should be in visit(SaAppel)
+        // SaExpAppel likely just holds an SaAppel node.
+        C3aOperand result = node.getVal().accept(this); // This should trigger visit(SaAppel)
 
         defaultOut(node);
-        return result;
+        return result; // Return the temporary holding the function's return value
     }
 
     // Integer constant
@@ -418,22 +448,14 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
         C3aOperand op2 = node.getOp2().accept(this);
         C3aOperand result = c3a.newTemp();
 
-        // Create labels for the true and false branches
         C3aLabel labelTrue = c3a.newAutoLabel();
         C3aLabel labelEnd = c3a.newAutoLabel();
 
-        // If op1 < op2, jump to true branch
         c3a.ajouteInst(new C3aInstJumpIfLess(op1, op2, labelTrue, ""));
-
-        // False branch: result = 0
         c3a.ajouteInst(new C3aInstAffect(c3a.False, result, ""));
         c3a.ajouteInst(new C3aInstJump(labelEnd, ""));
-
-        // True branch: result = 1
         c3a.addLabelToNextInst(labelTrue);
         c3a.ajouteInst(new C3aInstAffect(c3a.True, result, ""));
-
-        // End
         c3a.addLabelToNextInst(labelEnd);
 
         defaultOut(node);
@@ -449,22 +471,14 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
         C3aOperand op2 = node.getOp2().accept(this);
         C3aOperand result = c3a.newTemp();
 
-        // Create labels for the true and false branches
         C3aLabel labelTrue = c3a.newAutoLabel();
         C3aLabel labelEnd = c3a.newAutoLabel();
 
-        // If op1 == op2, jump to true branch
         c3a.ajouteInst(new C3aInstJumpIfEqual(op1, op2, labelTrue, ""));
-
-        // False branch: result = 0
         c3a.ajouteInst(new C3aInstAffect(c3a.False, result, ""));
         c3a.ajouteInst(new C3aInstJump(labelEnd, ""));
-
-        // True branch: result = 1
         c3a.addLabelToNextInst(labelTrue);
         c3a.ajouteInst(new C3aInstAffect(c3a.True, result, ""));
-
-        // End
         c3a.addLabelToNextInst(labelEnd);
 
         defaultOut(node);
@@ -478,29 +492,21 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
 
         C3aOperand op1 = node.getOp1().accept(this);
         C3aOperand result = c3a.newTemp();
-
-        // Create label for the false branch
         C3aLabel labelFalse = c3a.newAutoLabel();
         C3aLabel labelEnd = c3a.newAutoLabel();
 
-        // If op1 is false, jump to false branch
-        c3a.ajouteInst(new C3aInstJumpIfEqual(op1, c3a.False, labelFalse, ""));
+        c3a.ajouteInst(new C3aInstJumpIfEqual(op1, c3a.False, labelFalse, "")); // Short-circuit if op1 is false
+        C3aOperand op2 = node.getOp2().accept(this); // Evaluate op2 only if op1 is true
+        c3a.ajouteInst(new C3aInstJumpIfEqual(op2, c3a.False, labelFalse, "")); // Check op2
 
-        // Evaluate op2 only if op1 is true
-        C3aOperand op2 = node.getOp2().accept(this);
-
-        // If op2 is false, jump to false branch
-        c3a.ajouteInst(new C3aInstJumpIfEqual(op2, c3a.False, labelFalse, ""));
-
-        // True branch: result = 1
+        // Both are true
         c3a.ajouteInst(new C3aInstAffect(c3a.True, result, ""));
         c3a.ajouteInst(new C3aInstJump(labelEnd, ""));
 
-        // False branch: result = 0
+        // At least one is false
         c3a.addLabelToNextInst(labelFalse);
         c3a.ajouteInst(new C3aInstAffect(c3a.False, result, ""));
 
-        // End
         c3a.addLabelToNextInst(labelEnd);
 
         defaultOut(node);
@@ -512,29 +518,23 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
     public C3aOperand visit(SaExpOr node) throws Exception {
         defaultIn(node);
 
-        C3aOperand op1 = node.getOp1().accept(this); // Évalue le premier opérande
-        C3aOperand result = c3a.newTemp(); // Crée un temporaire pour le résultat
-        C3aLabel labelTrue = c3a.newAutoLabel(); // Étiquette pour le cas vrai
-        C3aLabel labelEnd = c3a.newAutoLabel(); // Étiquette de fin
+        C3aOperand op1 = node.getOp1().accept(this);
+        C3aOperand result = c3a.newTemp();
+        C3aLabel labelTrue = c3a.newAutoLabel();
+        C3aLabel labelEnd = c3a.newAutoLabel();
 
-        // Si op1 est vrai (1), aller directement à labelTrue
-        c3a.ajouteInst(new C3aInstJumpIfEqual(op1, c3a.True, labelTrue, ""));
+        c3a.ajouteInst(new C3aInstJumpIfEqual(op1, c3a.True, labelTrue, "")); // Short-circuit if op1 is true
+        C3aOperand op2 = node.getOp2().accept(this); // Evaluate op2 only if op1 is false
+        c3a.ajouteInst(new C3aInstJumpIfEqual(op2, c3a.True, labelTrue, "")); // Check op2
 
-        // Sinon, évaluer op2
-        C3aOperand op2 = node.getOp2().accept(this);
-
-        // Si op2 est vrai (1), aller à labelTrue
-        c3a.ajouteInst(new C3aInstJumpIfEqual(op2, c3a.True, labelTrue, ""));
-
-        // Cas faux : result = 0
+        // Both are false
         c3a.ajouteInst(new C3aInstAffect(c3a.False, result, ""));
         c3a.ajouteInst(new C3aInstJump(labelEnd, ""));
 
-        // Cas vrai : result = 1
+        // At least one is true
         c3a.addLabelToNextInst(labelTrue);
         c3a.ajouteInst(new C3aInstAffect(c3a.True, result, ""));
 
-        // Fin
         c3a.addLabelToNextInst(labelEnd);
 
         defaultOut(node);
@@ -546,12 +546,27 @@ public class Sa2c3a extends SaDepthFirstVisitor <C3aOperand> {
     public C3aOperand visit(SaExpNot node) throws Exception {
         defaultIn(node);
 
-        C3aOperand op1 = node.getOp1().accept(this); // Évalue l'opérande
-        C3aOperand result = c3a.newTemp(); // Crée un temporaire pour le résultat
-        C3aConstant one = new C3aConstant(1); // Constante 1
-
-        // result = 1 - op1 (inversion booléenne : 1-0=1, 1-1=0)
+        C3aOperand op1 = node.getOp1().accept(this);
+        C3aOperand result = c3a.newTemp();
+        // Use XOR with True (1) which flips the boolean value
+        // Or alternatively, use the 1 - op1 logic if boolean values are strictly 0/1
+        // Assuming 0/1:
+        C3aConstant one = new C3aConstant(1);
         c3a.ajouteInst(new C3aInstSub(one, op1, result, ""));
+
+        // Alternative using jumps (similar to comparison):
+        /*
+        C3aLabel labelFalse = c3a.newAutoLabel();
+        C3aLabel labelEnd = c3a.newAutoLabel();
+        c3a.ajouteInst(new C3aInstJumpIfEqual(op1, c3a.True, labelFalse, "")); // If true, jump to set false
+        // Input was false, set result to true
+        c3a.ajouteInst(new C3aInstAffect(c3a.True, result, ""));
+        c3a.ajouteInst(new C3aInstJump(labelEnd, ""));
+        // Input was true, set result to false
+        c3a.addLabelToNextInst(labelFalse);
+        c3a.ajouteInst(new C3aInstAffect(c3a.False, result, ""));
+        c3a.addLabelToNextInst(labelEnd);
+        */
 
         defaultOut(node);
         return result;

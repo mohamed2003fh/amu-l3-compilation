@@ -327,7 +327,87 @@
 	varloc4.pre-nasmout         CORRECT
 	varloc5.pre-nasmout         CORRECT
 Évaluation de Execution du nasm :
-0/80 correct (  0.00%)
+79/80 correct ( 98.75%)
+	add1.nasmout            CORRECT
+	add2.nasmout            CORRECT
+	affect1.nasmout         CORRECT
+	affect2.nasmout         CORRECT
+	affect3.nasmout         CORRECT
+	and1.nasmout            CORRECT
+	and2.nasmout            CORRECT
+	and3.nasmout            CORRECT
+	and4.nasmout            CORRECT
+	and5.nasmout            CORRECT
+	appel-param1.nasmout    CORRECT
+	appel-param2.nasmout    CORRECT
+	appel-param3.nasmout    CORRECT
+	appel-retour1.nasmout   CORRECT
+	appel1.nasmout          CORRECT
+	appel2.nasmout          CORRECT
+	appel3.nasmout          CORRECT
+	div1.nasmout            CORRECT
+	div2.nasmout            CORRECT
+	div3.nasmout            CORRECT
+	div4.nasmout            CORRECT
+	ecrire1.nasmout         CORRECT
+	ecrire2.nasmout         CORRECT
+	egal1.nasmout           CORRECT
+	egal2.nasmout           CORRECT
+	egal3.nasmout           CORRECT
+	fibo.nasmout            CORRECT
+	inf1.nasmout            CORRECT
+	inf2.nasmout            CORRECT
+	inf3.nasmout            CORRECT
+	mult1.nasmout           CORRECT
+	mult2.nasmout           CORRECT
+	mult3.nasmout           CORRECT
+	not1.nasmout            CORRECT
+	not2.nasmout            CORRECT
+	not3.nasmout            CORRECT
+	or1.nasmout             CORRECT
+	or2.nasmout             CORRECT
+	or3.nasmout             CORRECT
+	or4.nasmout             CORRECT
+	or5.nasmout             CORRECT
+	parenth1.nasmout        CORRECT
+	parenth2.nasmout        CORRECT
+	prio34-1.nasmout        CORRECT
+	prio34-2.nasmout        CORRECT
+	prio34-3.nasmout        CORRECT
+	prio34-4.nasmout        CORRECT
+	prio45-1.nasmout        CORRECT
+	prio45-2.nasmout        CORRECT
+	prio45-3.nasmout        CORRECT
+	prio45-4.nasmout        CORRECT
+	prio56-1.nasmout        CORRECT
+	prio56-2.nasmout        CORRECT
+	prio67-1.nasmout        CORRECT
+	prio67-2.nasmout        CORRECT
+	rec1.nasmout            CORRECT
+	si1.nasmout             CORRECT
+	si2.nasmout             CORRECT
+	si3.nasmout             CORRECT
+	si4.nasmout             CORRECT
+	si5.nasmout             CORRECT
+	sub1.nasmout            CORRECT
+	sub2.nasmout            CORRECT
+	sub3.nasmout            CORRECT
+	tab1.nasmout            CORRECT
+	tab2.nasmout            CORRECT
+	tab3.nasmout            CORRECT
+	tab4.nasmout            CORRECT
+	tantque1.nasmout        CORRECT
+	tantque2.nasmout        CORRECT
+	varglob1.nasmout        CORRECT
+	varglob2.nasmout        CORRECT
+	varglob3.nasmout        CORRECT
+	varglob4.nasmout        CORRECT
+	varloc1.nasmout         CORRECT
+	varloc2.nasmout         CORRECT
+	varloc3.nasmout         CORRECT
+	varloc4.nasmout         CORRECT
+	varloc5.nasmout         CORRECT
+	tri.nasmout   INCORRECT
 Évaluation de Execution du binaire :
 0/80 correct (  0.00%)
 Évaluation de ERR_TS        :
@@ -389,3 +469,175 @@
 ------------------------------EVALUATION ERRORS------------------------------
 ERROR evaluateSa for input varloc5.l : 'ATTENTION : la variable locale ou le paramètre var1 masque une variable globale
 '
+
+ERROR evaluateNasm for input tri.l : 'Exception in thread "main" java.lang.RuntimeException: segmentation fault
+	at util.Memory.writeInt(Memory.java:56)
+	at nasm.NasmEval.copy(NasmEval.java:136)
+	at nasm.NasmEval.copy(NasmEval.java:129)
+	at nasm.NasmEval.visit(NasmEval.java:355)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmMov.accept(NasmMov.java:15)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluateExecutable for input add1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input add2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input affect1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input affect2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input affect3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input and1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input and2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input and3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input and4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input and5.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input appel-param1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input appel-param2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input appel-param3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input appel-retour1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input appel1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input appel2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input appel3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input div1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input div2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input div3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input div4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input ecrire1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input ecrire2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input egal1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input egal2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input egal3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input fibo.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input inf1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input inf2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input inf3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input mult1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input mult2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input mult3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input not1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input not2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input not3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input or1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input or2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input or3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input or4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input or5.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input parenth1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input parenth2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input prio34-1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input prio34-2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input prio34-3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input prio34-4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input prio45-1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input prio45-2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input prio45-3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input prio45-4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input prio56-1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input prio56-2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input prio67-1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input prio67-2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input rec1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input si1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input si2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input si3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input si4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input si5.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input sub1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input sub2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input sub3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input tab1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input tab2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input tab3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input tab4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input tantque1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input tantque2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input tri.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input varglob1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input varglob2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input varglob3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input varglob4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input varloc1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input varloc2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input varloc3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input varloc4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+
+ERROR evaluateExecutable for input varloc5.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''

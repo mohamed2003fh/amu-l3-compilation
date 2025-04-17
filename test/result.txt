@@ -327,7 +327,7 @@
 	varloc4.pre-nasmout         CORRECT
 	varloc5.pre-nasmout         CORRECT
 Évaluation de Execution du nasm :
-79/80 correct ( 98.75%)
+75/80 correct ( 93.75%)
 	add1.nasmout            CORRECT
 	add2.nasmout            CORRECT
 	affect1.nasmout         CORRECT
@@ -392,10 +392,6 @@
 	sub1.nasmout            CORRECT
 	sub2.nasmout            CORRECT
 	sub3.nasmout            CORRECT
-	tab1.nasmout            CORRECT
-	tab2.nasmout            CORRECT
-	tab3.nasmout            CORRECT
-	tab4.nasmout            CORRECT
 	tantque1.nasmout        CORRECT
 	tantque2.nasmout        CORRECT
 	varglob1.nasmout        CORRECT
@@ -407,7 +403,11 @@
 	varloc3.nasmout         CORRECT
 	varloc4.nasmout         CORRECT
 	varloc5.nasmout         CORRECT
-	tri.nasmout   INCORRECT
+	tab1.nasmout   INCORRECT
+	tab2.nasmout   INCORRECT
+	tab3.nasmout   INCORRECT
+	tab4.nasmout   INCORRECT
+	tri.nasmout    INCORRECT
 Évaluation de Execution du binaire :
 0/80 correct (  0.00%)
 Évaluation de ERR_TS        :
@@ -482,162 +482,162 @@ ERROR evaluateNasm for input tri.l : 'Exception in thread "main" java.lang.Runti
 	at NasmVM.main(NasmVM.java:51)
 '
 
-ERROR evaluateExecutable for input add1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input add1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input add2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input add2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input affect1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input affect1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input affect2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input affect2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input affect3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input affect3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input and1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input and1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input and2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input and2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input and3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input and3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input and4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input and4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input and5.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input and5.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input appel-param1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input appel-param1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input appel-param2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input appel-param2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input appel-param3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input appel-param3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input appel-retour1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input appel-retour1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input appel1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input appel1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input appel2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input appel2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input appel3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input appel3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input div1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input div1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input div2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input div2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input div3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input div3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input div4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input div4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input ecrire1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input ecrire1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input ecrire2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input ecrire2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input egal1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input egal1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input egal2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input egal2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input egal3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input egal3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input fibo.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input fibo.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input inf1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input inf1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input inf2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input inf2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input inf3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input inf3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input mult1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input mult1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input mult2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input mult2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input mult3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input mult3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input not1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input not1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input not2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input not2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input not3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input not3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input or1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input or1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input or2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input or2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input or3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input or3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input or4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input or4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input or5.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input or5.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input parenth1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input parenth1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input parenth2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input parenth2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input prio34-1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input prio34-1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input prio34-2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input prio34-2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input prio34-3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input prio34-3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input prio34-4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input prio34-4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input prio45-1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input prio45-1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input prio45-2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input prio45-2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input prio45-3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input prio45-3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input prio45-4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input prio45-4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input prio56-1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input prio56-1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input prio56-2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input prio56-2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input prio67-1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input prio67-1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input prio67-2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input prio67-2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input rec1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input rec1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input si1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input si1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input si2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input si2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input si3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input si3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input si4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input si4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input si5.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input si5.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input sub1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input sub1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input sub2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input sub2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input sub3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input sub3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input tab1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input tab1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input tab2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input tab2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input tab3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input tab3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input tab4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input tab4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input tantque1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input tantque1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input tantque2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input tantque2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input tri.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input tri.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input varglob1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input varglob1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input varglob2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input varglob2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input varglob3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input varglob3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input varglob4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input varglob4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input varloc1.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input varloc1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input varloc2.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input varloc2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input varloc3.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input varloc3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input varloc4.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input varloc4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
 
-ERROR evaluateExecutable for input varloc5.l : 'b'ld: warning: -m is obsolete\nld: warning: option -m is obsolete and being ignored\nld: file not found: elf_i386\n''
+ERROR evaluateExecutable for input varloc5.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''

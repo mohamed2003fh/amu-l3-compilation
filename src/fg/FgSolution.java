@@ -1,26 +1,42 @@
 package fg;
 import util.graph.*;
 import nasm.*;
-// import c3a.C3a; // No longer needed here
 import util.intset.*;
 import java.io.*;
 import java.util.*;
 
+/**
+ * Classe FgSolution - Analyse de Flot de Données
+ * 
+ * Cette classe implémente la résolution des équations induites par le graphe d'analyse
+ * pour calculer les ensembles de registres virtuels qui sont vivants sur chaque
+ * arc du graphe d'analyse.
+ * 
+ * Le problème est résolu de façon itérative en calculant pour chaque instruction:
+ * - use: registres utilisés par l'instruction
+ * - def: registres définis par l'instruction
+ * - in: registres vivants à l'entrée de l'instruction
+ * - out: registres vivants à la sortie de l'instruction
+ */
 public class FgSolution{
-	int iterNum = 0;
-	public Nasm nasm;
-	Fg fg; // Flow graph
-	public Map< NasmInst, IntSet> use;
-	public Map< NasmInst, IntSet> def;
-	public Map< NasmInst, IntSet> in;
-	public Map< NasmInst, IntSet> out;
-	private int setSize; // Store the size for IntSet
+	int iterNum = 0;           // Compteur d'itérations pour la résolution
+	public Nasm nasm;          // Code NASM à analyser
+	Fg fg;                     // Graphe de flot de contrôle
+	public Map< NasmInst, IntSet> use;  // Registres utilisés par chaque instruction
+	public Map< NasmInst, IntSet> def;  // Registres définis par chaque instruction
+	public Map< NasmInst, IntSet> in;   // Registres vivants à l'entrée de chaque instruction
+	public Map< NasmInst, IntSet> out;  // Registres vivants à la sortie de chaque instruction
+	private int setSize;       // Taille des ensembles IntSet (basée sur le nombre de registres temporaires)
 
-	// Constructor uses Nasm object for size
+	/**
+	 * Constructeur
+	 * @param nasm Code NASM à analyser
+	 * @param fg Graphe de flot de contrôle
+	 */
 	public FgSolution(Nasm nasm, Fg fg){
 		this.nasm = nasm;
 		this.fg = fg;
-		// Determine the size needed for IntSets based on the FINAL NASM temporary counter
+		// Détermination de la taille des ensembles IntSet basée sur le compteur de temporaires NASM
 		this.setSize = nasm.getTempCounter();
 
 		this.use = new HashMap< NasmInst, IntSet>();
@@ -28,90 +44,97 @@ public class FgSolution{
 		this.in =  new HashMap< NasmInst, IntSet>();
 		this.out = new HashMap< NasmInst, IntSet>();
 
-		initializeUseDef();
-		solve();
+		initializeUseDef(); // Initialisation des ensembles use et def
+		solve();           // Résolution des équations pour calculer in et out
 	}
 
 	/**
-	 * Initializes the use and def sets for each NasmInst.
+	 * Initialise les ensembles use et def pour chaque instruction NASM.
+	 * Pour chaque instruction, on détermine:
+	 * - Les registres qu'elle utilise (lecture)
+	 * - Les registres qu'elle définit (écriture)
 	 */
 	private void initializeUseDef() {
 		for (Object item : nasm.sectionText) {
-			if (!(item instanceof NasmInst)) continue; // Skip non-instructions
+			if (!(item instanceof NasmInst)) continue; // Ignorer les non-instructions
 
 			NasmInst inst = (NasmInst) item;
-			// Use the determined setSize
+			// Utiliser la taille déterminée pour les IntSets
 			IntSet useSet = new IntSet(this.setSize);
 			IntSet defSet = new IntSet(this.setSize);
 
-			// Check destination operand
+			// Vérifier l'opérande destination
 			if (inst.destination != null && inst.destination instanceof NasmRegister) {
 				NasmRegister destReg = (NasmRegister) inst.destination;
 				if (destReg.isGeneralRegister()) {
-					// Ensure register value is within bounds before adding
+					// S'assurer que la valeur du registre est dans les limites avant de l'ajouter
 					if (destReg.val < this.setSize) {
 						if (inst.destDef) {
-							defSet.add(destReg.val);
+							defSet.add(destReg.val); // Le registre est défini (écrit)
 						}
 						if (inst.destUse) {
-							useSet.add(destReg.val);
+							useSet.add(destReg.val); // Le registre est utilisé (lu)
 						}
 					} else {
-						System.err.println("Warning: Register index " + destReg.val + " out of bounds (size=" + this.setSize + ") in destination of: " + inst);
+						System.err.println("Attention: Indice de registre " + destReg.val + 
+							" hors limites (taille=" + this.setSize + ") dans la destination de: " + inst);
 					}
 				}
 			}
 
-			// Check source operand
+			// Vérifier l'opérande source
 			if (inst.source != null && inst.source instanceof NasmRegister) {
 				NasmRegister srcReg = (NasmRegister) inst.source;
 				if (srcReg.isGeneralRegister()) {
-					// Ensure register value is within bounds before adding
+					// S'assurer que la valeur du registre est dans les limites avant de l'ajouter
 					if (srcReg.val < this.setSize) {
-						if (inst.srcDef) { // Should be rare for source, but check flags
+						if (inst.srcDef) { // Rare pour la source, mais vérifier les flags
 							defSet.add(srcReg.val);
 						}
 						if (inst.srcUse) {
 							useSet.add(srcReg.val);
 						}
 					} else {
-						System.err.println("Warning: Register index " + srcReg.val + " out of bounds (size=" + this.setSize + ") in source of: " + inst);
+						System.err.println("Attention: Indice de registre " + srcReg.val + 
+							" hors limites (taille=" + this.setSize + ") dans la source de: " + inst);
 					}
 				}
 			}
 
-			// Check address operand for register usage within NasmExp
+			// Vérifier l'opérande adresse pour les utilisations de registres dans NasmExp
 			if (inst.address != null && inst.address instanceof NasmAddress) {
 				NasmAddress addr = (NasmAddress) inst.address;
-				if (addr.val instanceof NasmExp) { // Check if the value is an NasmExp
+				if (addr.val instanceof NasmExp) { // Vérifier si la valeur est un NasmExp
 					NasmExp addrExp = (NasmExp) addr.val;
 					ArrayList<NasmRegister> regsInAddr = addrExp.getRegisters();
 					for (NasmRegister reg : regsInAddr) {
 						if (reg.isGeneralRegister()) {
-							// Ensure register value is within bounds before adding
+							// S'assurer que la valeur du registre est dans les limites avant de l'ajouter
 							if (reg.val < this.setSize) {
-								useSet.add(reg.val); // Registers in address are always 'use'
+								useSet.add(reg.val); // Les registres dans une adresse sont toujours 'use'
 							} else {
-								System.err.println("Warning: Register index " + reg.val + " out of bounds (size=" + this.setSize + ") in address operand of: " + inst);
+								System.err.println("Attention: Indice de registre " + reg.val + 
+									" hors limites (taille=" + this.setSize + ") dans l'opérande adresse de: " + inst);
 							}
 						}
 					}
 				}
 			}
 
-			// Also check source operand if it's an NasmAddress (e.g., push [eax+r1])
+			// Vérifier également l'opérande source si c'est un NasmAddress (ex. push [eax+r1])
 			if (inst.source != null && inst.source instanceof NasmAddress) {
 				NasmAddress addr = (NasmAddress) inst.source;
-				if (addr.val instanceof NasmExp) { // Check if the value is an NasmExp
+				if (addr.val instanceof NasmExp) { // Vérifier si la valeur est un NasmExp
 					NasmExp addrExp = (NasmExp) addr.val;
 					ArrayList<NasmRegister> regsInAddr = addrExp.getRegisters();
 					for (NasmRegister reg : regsInAddr) {
 						if (reg.isGeneralRegister()) {
-							// Ensure register value is within bounds before adding
+							// S'assurer que la valeur du registre est dans les limites avant de l'ajouter
 							if (reg.val < this.setSize) {
-								useSet.add(reg.val); // Registers in address are always 'use'
+								useSet.add(reg.val); // Les registres dans une adresse sont toujours 'use'
 							} else {
-								System.err.println("Warning: Register index " + reg.val + " out of bounds (size=" + this.setSize + ") in source address operand of: " + inst);
+								System.err.println("Attention: Indice de registre " + reg.val + 
+									" hors limites (taille=" + this.setSize + ") dans l'opérande adresse source de: " + inst);
 							}
 						}
 					}
@@ -124,13 +147,19 @@ public class FgSolution{
 	}
 
 	/**
-	 * Solves the dataflow equations iteratively to compute IN and OUT sets.
+	 * Résout de manière itérative les équations de flot de données pour calculer les ensembles IN et OUT.
+	 * 
+	 * L'algorithme utilise les équations:
+	 * - IN[n] = USE[n] ∪ (OUT[n] - DEF[n])
+	 * - OUT[n] = ∪ IN[s] pour tous les successeurs s de n
+	 * 
+	 * L'algorithme s'arrête lorsqu'un point fixe est atteint (plus de changement dans les ensembles).
 	 */
 	private void solve() {
-		// Initialize IN and OUT sets for all instruction nodes in the graph
+		// Initialiser les ensembles IN et OUT pour tous les nœuds d'instruction du graphe
 		for(Node n : fg.node2Inst.keySet()){
 			NasmInst inst = fg.node2Inst.get(n);
-			// Use the determined setSize
+			// Utiliser la taille déterminée
 			in.put(inst, new IntSet(this.setSize));
 			out.put(inst, new IntSet(this.setSize));
 		}
@@ -140,43 +169,43 @@ public class FgSolution{
 			changed = false;
 			iterNum++;
 
-			// Iterate over nodes in the graph
+			// Itérer sur les nœuds du graphe
 			for(Node n : fg.node2Inst.keySet()){
 				NasmInst currentInst = fg.node2Inst.get(n);
 
-				// Get current sets (guaranteed to exist from initialization)
+				// Obtenir les ensembles actuels (garantis d'exister depuis l'initialisation)
 				IntSet currentIn = in.get(currentInst);
 				IntSet currentOut = out.get(currentInst);
 				IntSet useSet = use.get(currentInst);
 				IntSet defSet = def.get(currentInst);
 
-				// Store old sets for comparison using the correct copy method
+				// Stocker les anciens ensembles pour comparaison en utilisant la méthode de copie correcte
 				IntSet oldIn = currentIn.copy();
 				IntSet oldOut = currentOut.copy();
 
-				// Calculate new OUT(n) = Union of IN(s) for all successors s
-				// Use the determined setSize
+				// Calculer le nouvel OUT(n) = Union de IN(s) pour tous les successeurs s
+				// Utiliser la taille déterminée
 				IntSet newOut = new IntSet(this.setSize);
 				for (NodeList succNodes = n.succ(); succNodes != null; succNodes = succNodes.tail) {
 					Node succNode = succNodes.head;
 					if (succNode != null) {
 						NasmInst succInst = fg.node2Inst.get(succNode);
 						if (succInst != null && in.containsKey(succInst)) {
-							// Use the correct union method (modifies newOut in place)
+							// Utiliser la méthode union correcte (modifie newOut en place)
 							newOut.union(in.get(succInst));
 						}
 					}
 				}
-				out.put(currentInst, newOut); // newOut now holds the union
+				out.put(currentInst, newOut); // newOut contient maintenant l'union
 
-				// Calculate new IN(n) = use(n) U (OUT(n) - def(n))
-				// Use copy() and the correct minus() method
+				// Calculer le nouvel IN(n) = use(n) U (OUT(n) - def(n))
+				// Utiliser copy() et la méthode minus() correcte
 				IntSet tempOutMinusDef = newOut.copy().minus(defSet);
-				// Use copy() and the correct union() method
+				// Utiliser copy() et la méthode union() correcte
 				IntSet newIn = useSet.copy().union(tempOutMinusDef);
 				in.put(currentInst, newIn);
 
-				// Check if IN or OUT changed using the correct equal() method
+				// Vérifier si IN ou OUT a changé en utilisant la méthode equal() correcte
 				if (!newIn.equal(oldIn) || !newOut.equal(oldOut)) {
 					changed = true;
 				}
@@ -184,6 +213,12 @@ public class FgSolution{
 		} while (changed);
 	}
 
+	/**
+	 * Affiche les résultats de l'analyse de flot de données dans un fichier ou sur la sortie standard.
+	 * Pour chaque instruction, affiche les ensembles use, def, in et out.
+	 * 
+	 * @param baseFileName Nom de base du fichier de sortie (null pour la sortie standard)
+	 */
 	public void affiche(String baseFileName){
 		String fileName;
 		PrintStream out = System.out;
@@ -193,17 +228,17 @@ public class FgSolution{
 				fileName = baseFileName + ".fgs";
 				out = new PrintStream(fileName);
 			} catch (IOException e) {
-				System.err.println("Error opening file " + baseFileName + ".fgs : " + e.getMessage());
-				return; // Stop if file cannot be opened
+				System.err.println("Erreur d'ouverture du fichier " + baseFileName + ".fgs : " + e.getMessage());
+				return; // Arrêter si le fichier ne peut pas être ouvert
 			}
 		}
 
 		out.println("iter num = " + iterNum);
-		// Iterate using node2Inst map keys (nodes) for consistent order with solve()
+		// Itérer en utilisant les clés de node2Inst (nœuds) pour un ordre cohérent avec solve()
 		for(Node n : fg.node2Inst.keySet()){
 			NasmInst nasmInst = fg.node2Inst.get(n);
-			if (nasmInst != null) { // Check if instruction exists for the node
-				// Ensure maps contain the key before accessing
+			if (nasmInst != null) { // Vérifier si l'instruction existe pour le nœud
+				// S'assurer que les maps contiennent la clé avant d'y accéder
 				IntSet useVal = this.use.get(nasmInst);
 				IntSet defVal = this.def.get(nasmInst);
 				IntSet inVal = this.in.get(nasmInst);
@@ -212,7 +247,7 @@ public class FgSolution{
 			}
 		}
 
-		// Close the stream if it's not System.out
+		// Fermer le flux s'il ne s'agit pas de System.out
 		if (out != System.out) {
 			out.close();
 		}

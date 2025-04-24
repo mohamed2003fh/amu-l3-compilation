@@ -1,0 +1,797 @@
+Compiling Compiler.java...Done
+
+Compiling add1.l...Done
+Compiling add2.l...Done
+Compiling affect1.l...Done
+Compiling affect2.l...Done
+Compiling affect3.l...Done
+Compiling and1.l...Done
+Compiling and2.l...Done
+Compiling and3.l...Done
+Compiling and4.l...Done
+Compiling and5.l...Done
+Compiling appel-param1.l...Done
+Compiling appel-param2.l...Done
+Compiling appel-param3.l...Done
+Compiling appel-retour1.l...Done
+Compiling appel1.l...Done
+Compiling appel2.l...Done
+Compiling appel3.l...Done
+Compiling div1.l...Done
+Compiling div2.l...Done
+Compiling div3.l...Done
+Compiling div4.l...Done
+Compiling ecrire1.l...Done
+Compiling ecrire2.l...Done
+Compiling egal1.l...Done
+Compiling egal2.l...Done
+Compiling egal3.l...Done
+Compiling fibo.l...Done
+Compiling inf1.l...Done
+Compiling inf2.l...Done
+Compiling inf3.l...Done
+Compiling mult1.l...Done
+Compiling mult2.l...Done
+Compiling mult3.l...Done
+Compiling not1.l...Done
+Compiling not2.l...Done
+Compiling not3.l...Done
+Compiling or1.l...Done
+Compiling or2.l...Done
+Compiling or3.l...Done
+Compiling or4.l...Done
+Compiling or5.l...Done
+Compiling parenth1.l...Done
+Compiling parenth2.l...Done
+Compiling prio34-1.l...Done
+Compiling prio34-2.l...Done
+Compiling prio34-3.l...Done
+Compiling prio34-4.l...Done
+Compiling prio45-1.l...Done
+Compiling prio45-2.l...Done
+Compiling prio45-3.l...Done
+Compiling prio45-4.l...Done
+Compiling prio56-1.l...Done
+Compiling prio56-2.l...Done
+Compiling prio67-1.l...Done
+Compiling prio67-2.l...Done
+Compiling rec1.l...Done
+Compiling si1.l...Done
+Compiling si2.l...Done
+Compiling si3.l...Done
+Compiling si4.l...Done
+Compiling si5.l...Done
+Compiling sub1.l...Done
+Compiling sub2.l...Done
+Compiling sub3.l...Done
+Compiling tab1.l...Done
+Compiling tab2.l...Done
+Compiling tab3.l...Done
+Compiling tab4.l...Done
+Compiling tantque1.l...Done
+Compiling tantque2.l...Done
+Compiling tri.l...Done
+Compiling varglob1.l...Done
+Compiling varglob2.l...Done
+Compiling varglob3.l...Done
+Compiling varglob4.l...Done
+Compiling varloc1.l...Done
+Compiling varloc2.l...Done
+Compiling varloc3.l...Done
+Compiling varloc4.l...Done
+Compiling varloc5.l...Done
+
+Évaluation de 5 :
+80/80 correct (100.00%)
+	[92madd1.l[0m
+	[92madd2.l[0m
+	[92maffect1.l[0m
+	[92maffect2.l[0m
+	[92maffect3.l[0m
+	[92mand1.l[0m
+	[92mand2.l[0m
+	[92mand3.l[0m
+	[92mand4.l[0m
+	[92mand5.l[0m
+	[92mappel-param1.l[0m
+	[92mappel-param2.l[0m
+	[92mappel-param3.l[0m
+	[92mappel-retour1.l[0m
+	[92mappel1.l[0m
+	[92mappel2.l[0m
+	[92mappel3.l[0m
+	[92mdiv1.l[0m
+	[92mdiv2.l[0m
+	[92mdiv3.l[0m
+	[92mdiv4.l[0m
+	[92mecrire1.l[0m
+	[92mecrire2.l[0m
+	[92megal1.l[0m
+	[92megal2.l[0m
+	[92megal3.l[0m
+	[92mfibo.l[0m
+	[92minf1.l[0m
+	[92minf2.l[0m
+	[92minf3.l[0m
+	[92mmult1.l[0m
+	[92mmult2.l[0m
+	[92mmult3.l[0m
+	[92mnot1.l[0m
+	[92mnot2.l[0m
+	[92mnot3.l[0m
+	[92mor1.l[0m
+	[92mor2.l[0m
+	[92mor3.l[0m
+	[92mor4.l[0m
+	[92mor5.l[0m
+	[92mparenth1.l[0m
+	[92mparenth2.l[0m
+	[92mprio34-1.l[0m
+	[92mprio34-2.l[0m
+	[92mprio34-3.l[0m
+	[92mprio34-4.l[0m
+	[92mprio45-1.l[0m
+	[92mprio45-2.l[0m
+	[92mprio45-3.l[0m
+	[92mprio45-4.l[0m
+	[92mprio56-1.l[0m
+	[92mprio56-2.l[0m
+	[92mprio67-1.l[0m
+	[92mprio67-2.l[0m
+	[92mrec1.l[0m
+	[92msi1.l[0m
+	[92msi2.l[0m
+	[92msi3.l[0m
+	[92msi4.l[0m
+	[92msi5.l[0m
+	[92msub1.l[0m
+	[92msub2.l[0m
+	[92msub3.l[0m
+	[92mtab1.l[0m
+	[92mtab2.l[0m
+	[92mtab3.l[0m
+	[92mtab4.l[0m
+	[92mtantque1.l[0m
+	[92mtantque2.l[0m
+	[92mtri.l[0m
+	[92mvarglob1.l[0m
+	[92mvarglob2.l[0m
+	[92mvarglob3.l[0m
+	[92mvarglob4.l[0m
+	[92mvarloc1.l[0m
+	[92mvarloc2.l[0m
+	[92mvarloc3.l[0m
+	[92mvarloc4.l[0m
+	[92mvarloc5.l[0m
+Évaluation de Execution de sa :
+80/80 correct (100.00%)
+	[92madd1.saout[0m
+	[92madd2.saout[0m
+	[92maffect1.saout[0m
+	[92maffect2.saout[0m
+	[92maffect3.saout[0m
+	[92mand1.saout[0m
+	[92mand2.saout[0m
+	[92mand3.saout[0m
+	[92mand4.saout[0m
+	[92mand5.saout[0m
+	[92mappel-param1.saout[0m
+	[92mappel-param2.saout[0m
+	[92mappel-param3.saout[0m
+	[92mappel-retour1.saout[0m
+	[92mappel1.saout[0m
+	[92mappel2.saout[0m
+	[92mappel3.saout[0m
+	[92mdiv1.saout[0m
+	[92mdiv2.saout[0m
+	[92mdiv3.saout[0m
+	[92mdiv4.saout[0m
+	[92mecrire1.saout[0m
+	[92mecrire2.saout[0m
+	[92megal1.saout[0m
+	[92megal2.saout[0m
+	[92megal3.saout[0m
+	[92mfibo.saout[0m
+	[92minf1.saout[0m
+	[92minf2.saout[0m
+	[92minf3.saout[0m
+	[92mmult1.saout[0m
+	[92mmult2.saout[0m
+	[92mmult3.saout[0m
+	[92mnot1.saout[0m
+	[92mnot2.saout[0m
+	[92mnot3.saout[0m
+	[92mor1.saout[0m
+	[92mor2.saout[0m
+	[92mor3.saout[0m
+	[92mor4.saout[0m
+	[92mor5.saout[0m
+	[92mparenth1.saout[0m
+	[92mparenth2.saout[0m
+	[92mprio34-1.saout[0m
+	[92mprio34-2.saout[0m
+	[92mprio34-3.saout[0m
+	[92mprio34-4.saout[0m
+	[92mprio45-1.saout[0m
+	[92mprio45-2.saout[0m
+	[92mprio45-3.saout[0m
+	[92mprio45-4.saout[0m
+	[92mprio56-1.saout[0m
+	[92mprio56-2.saout[0m
+	[92mprio67-1.saout[0m
+	[92mprio67-2.saout[0m
+	[92mrec1.saout[0m
+	[92msi1.saout[0m
+	[92msi2.saout[0m
+	[92msi3.saout[0m
+	[92msi4.saout[0m
+	[92msi5.saout[0m
+	[92msub1.saout[0m
+	[92msub2.saout[0m
+	[92msub3.saout[0m
+	[92mtab1.saout[0m
+	[92mtab2.saout[0m
+	[92mtab3.saout[0m
+	[92mtab4.saout[0m
+	[92mtantque1.saout[0m
+	[92mtantque2.saout[0m
+	[92mtri.saout[0m
+	[92mvarglob1.saout[0m
+	[92mvarglob2.saout[0m
+	[92mvarglob3.saout[0m
+	[92mvarglob4.saout[0m
+	[92mvarloc1.saout[0m
+	[92mvarloc2.saout[0m
+	[92mvarloc3.saout[0m
+	[92mvarloc4.saout[0m
+	[92mvarloc5.saout[0m
+Évaluation de Execution du c3a :
+80/80 correct (100.00%)
+	[92madd1.c3aout[0m
+	[92madd2.c3aout[0m
+	[92maffect1.c3aout[0m
+	[92maffect2.c3aout[0m
+	[92maffect3.c3aout[0m
+	[92mand1.c3aout[0m
+	[92mand2.c3aout[0m
+	[92mand3.c3aout[0m
+	[92mand4.c3aout[0m
+	[92mand5.c3aout[0m
+	[92mappel-param1.c3aout[0m
+	[92mappel-param2.c3aout[0m
+	[92mappel-param3.c3aout[0m
+	[92mappel-retour1.c3aout[0m
+	[92mappel1.c3aout[0m
+	[92mappel2.c3aout[0m
+	[92mappel3.c3aout[0m
+	[92mdiv1.c3aout[0m
+	[92mdiv2.c3aout[0m
+	[92mdiv3.c3aout[0m
+	[92mdiv4.c3aout[0m
+	[92mecrire1.c3aout[0m
+	[92mecrire2.c3aout[0m
+	[92megal1.c3aout[0m
+	[92megal2.c3aout[0m
+	[92megal3.c3aout[0m
+	[92mfibo.c3aout[0m
+	[92minf1.c3aout[0m
+	[92minf2.c3aout[0m
+	[92minf3.c3aout[0m
+	[92mmult1.c3aout[0m
+	[92mmult2.c3aout[0m
+	[92mmult3.c3aout[0m
+	[92mnot1.c3aout[0m
+	[92mnot2.c3aout[0m
+	[92mnot3.c3aout[0m
+	[92mor1.c3aout[0m
+	[92mor2.c3aout[0m
+	[92mor3.c3aout[0m
+	[92mor4.c3aout[0m
+	[92mor5.c3aout[0m
+	[92mparenth1.c3aout[0m
+	[92mparenth2.c3aout[0m
+	[92mprio34-1.c3aout[0m
+	[92mprio34-2.c3aout[0m
+	[92mprio34-3.c3aout[0m
+	[92mprio34-4.c3aout[0m
+	[92mprio45-1.c3aout[0m
+	[92mprio45-2.c3aout[0m
+	[92mprio45-3.c3aout[0m
+	[92mprio45-4.c3aout[0m
+	[92mprio56-1.c3aout[0m
+	[92mprio56-2.c3aout[0m
+	[92mprio67-1.c3aout[0m
+	[92mprio67-2.c3aout[0m
+	[92mrec1.c3aout[0m
+	[92msi1.c3aout[0m
+	[92msi2.c3aout[0m
+	[92msi3.c3aout[0m
+	[92msi4.c3aout[0m
+	[92msi5.c3aout[0m
+	[92msub1.c3aout[0m
+	[92msub2.c3aout[0m
+	[92msub3.c3aout[0m
+	[92mtab1.c3aout[0m
+	[92mtab2.c3aout[0m
+	[92mtab3.c3aout[0m
+	[92mtab4.c3aout[0m
+	[92mtantque1.c3aout[0m
+	[92mtantque2.c3aout[0m
+	[92mtri.c3aout[0m
+	[92mvarglob1.c3aout[0m
+	[92mvarglob2.c3aout[0m
+	[92mvarglob3.c3aout[0m
+	[92mvarglob4.c3aout[0m
+	[92mvarloc1.c3aout[0m
+	[92mvarloc2.c3aout[0m
+	[92mvarloc3.c3aout[0m
+	[92mvarloc4.c3aout[0m
+	[92mvarloc5.c3aout[0m
+Évaluation de Execution du pre-nasm :
+80/80 correct (100.00%)
+	[92madd1.pre-nasmout[0m
+	[92madd2.pre-nasmout[0m
+	[92maffect1.pre-nasmout[0m
+	[92maffect2.pre-nasmout[0m
+	[92maffect3.pre-nasmout[0m
+	[92mand1.pre-nasmout[0m
+	[92mand2.pre-nasmout[0m
+	[92mand3.pre-nasmout[0m
+	[92mand4.pre-nasmout[0m
+	[92mand5.pre-nasmout[0m
+	[92mappel-param1.pre-nasmout[0m
+	[92mappel-param2.pre-nasmout[0m
+	[92mappel-param3.pre-nasmout[0m
+	[92mappel-retour1.pre-nasmout[0m
+	[92mappel1.pre-nasmout[0m
+	[92mappel2.pre-nasmout[0m
+	[92mappel3.pre-nasmout[0m
+	[92mdiv1.pre-nasmout[0m
+	[92mdiv2.pre-nasmout[0m
+	[92mdiv3.pre-nasmout[0m
+	[92mdiv4.pre-nasmout[0m
+	[92mecrire1.pre-nasmout[0m
+	[92mecrire2.pre-nasmout[0m
+	[92megal1.pre-nasmout[0m
+	[92megal2.pre-nasmout[0m
+	[92megal3.pre-nasmout[0m
+	[92mfibo.pre-nasmout[0m
+	[92minf1.pre-nasmout[0m
+	[92minf2.pre-nasmout[0m
+	[92minf3.pre-nasmout[0m
+	[92mmult1.pre-nasmout[0m
+	[92mmult2.pre-nasmout[0m
+	[92mmult3.pre-nasmout[0m
+	[92mnot1.pre-nasmout[0m
+	[92mnot2.pre-nasmout[0m
+	[92mnot3.pre-nasmout[0m
+	[92mor1.pre-nasmout[0m
+	[92mor2.pre-nasmout[0m
+	[92mor3.pre-nasmout[0m
+	[92mor4.pre-nasmout[0m
+	[92mor5.pre-nasmout[0m
+	[92mparenth1.pre-nasmout[0m
+	[92mparenth2.pre-nasmout[0m
+	[92mprio34-1.pre-nasmout[0m
+	[92mprio34-2.pre-nasmout[0m
+	[92mprio34-3.pre-nasmout[0m
+	[92mprio34-4.pre-nasmout[0m
+	[92mprio45-1.pre-nasmout[0m
+	[92mprio45-2.pre-nasmout[0m
+	[92mprio45-3.pre-nasmout[0m
+	[92mprio45-4.pre-nasmout[0m
+	[92mprio56-1.pre-nasmout[0m
+	[92mprio56-2.pre-nasmout[0m
+	[92mprio67-1.pre-nasmout[0m
+	[92mprio67-2.pre-nasmout[0m
+	[92mrec1.pre-nasmout[0m
+	[92msi1.pre-nasmout[0m
+	[92msi2.pre-nasmout[0m
+	[92msi3.pre-nasmout[0m
+	[92msi4.pre-nasmout[0m
+	[92msi5.pre-nasmout[0m
+	[92msub1.pre-nasmout[0m
+	[92msub2.pre-nasmout[0m
+	[92msub3.pre-nasmout[0m
+	[92mtab1.pre-nasmout[0m
+	[92mtab2.pre-nasmout[0m
+	[92mtab3.pre-nasmout[0m
+	[92mtab4.pre-nasmout[0m
+	[92mtantque1.pre-nasmout[0m
+	[92mtantque2.pre-nasmout[0m
+	[92mtri.pre-nasmout[0m
+	[92mvarglob1.pre-nasmout[0m
+	[92mvarglob2.pre-nasmout[0m
+	[92mvarglob3.pre-nasmout[0m
+	[92mvarglob4.pre-nasmout[0m
+	[92mvarloc1.pre-nasmout[0m
+	[92mvarloc2.pre-nasmout[0m
+	[92mvarloc3.pre-nasmout[0m
+	[92mvarloc4.pre-nasmout[0m
+	[92mvarloc5.pre-nasmout[0m
+Évaluation de Execution du nasm :
+79/80 correct ( 98.75%)
+	[92madd1.nasmout[0m
+	[92madd2.nasmout[0m
+	[92maffect1.nasmout[0m
+	[92maffect2.nasmout[0m
+	[92maffect3.nasmout[0m
+	[92mand1.nasmout[0m
+	[92mand2.nasmout[0m
+	[92mand3.nasmout[0m
+	[92mand4.nasmout[0m
+	[92mand5.nasmout[0m
+	[92mappel-param1.nasmout[0m
+	[92mappel-param2.nasmout[0m
+	[92mappel-param3.nasmout[0m
+	[92mappel-retour1.nasmout[0m
+	[92mappel1.nasmout[0m
+	[92mappel2.nasmout[0m
+	[92mappel3.nasmout[0m
+	[92mdiv1.nasmout[0m
+	[92mdiv2.nasmout[0m
+	[92mdiv3.nasmout[0m
+	[92mdiv4.nasmout[0m
+	[92mecrire1.nasmout[0m
+	[92mecrire2.nasmout[0m
+	[92megal1.nasmout[0m
+	[92megal2.nasmout[0m
+	[92megal3.nasmout[0m
+	[92mfibo.nasmout[0m
+	[92minf1.nasmout[0m
+	[92minf2.nasmout[0m
+	[92minf3.nasmout[0m
+	[92mmult1.nasmout[0m
+	[92mmult2.nasmout[0m
+	[92mmult3.nasmout[0m
+	[92mnot1.nasmout[0m
+	[92mnot2.nasmout[0m
+	[92mnot3.nasmout[0m
+	[92mor1.nasmout[0m
+	[92mor2.nasmout[0m
+	[92mor3.nasmout[0m
+	[92mor4.nasmout[0m
+	[92mor5.nasmout[0m
+	[92mparenth1.nasmout[0m
+	[92mparenth2.nasmout[0m
+	[92mprio34-1.nasmout[0m
+	[92mprio34-2.nasmout[0m
+	[92mprio34-3.nasmout[0m
+	[92mprio34-4.nasmout[0m
+	[92mprio45-1.nasmout[0m
+	[92mprio45-2.nasmout[0m
+	[92mprio45-3.nasmout[0m
+	[92mprio45-4.nasmout[0m
+	[92mprio56-1.nasmout[0m
+	[92mprio56-2.nasmout[0m
+	[92mprio67-1.nasmout[0m
+	[92mprio67-2.nasmout[0m
+	[92mrec1.nasmout[0m
+	[92msi1.nasmout[0m
+	[92msi2.nasmout[0m
+	[92msi3.nasmout[0m
+	[92msi4.nasmout[0m
+	[92msi5.nasmout[0m
+	[92msub1.nasmout[0m
+	[92msub2.nasmout[0m
+	[92msub3.nasmout[0m
+	[92mtab1.nasmout[0m
+	[92mtab2.nasmout[0m
+	[92mtab3.nasmout[0m
+	[92mtab4.nasmout[0m
+	[92mtantque1.nasmout[0m
+	[92mtantque2.nasmout[0m
+	[92mvarglob1.nasmout[0m
+	[92mvarglob2.nasmout[0m
+	[92mvarglob3.nasmout[0m
+	[92mvarglob4.nasmout[0m
+	[92mvarloc1.nasmout[0m
+	[92mvarloc2.nasmout[0m
+	[92mvarloc3.nasmout[0m
+	[92mvarloc4.nasmout[0m
+	[92mvarloc5.nasmout[0m
+	[95mtri.nasmout[0m
+Évaluation de Execution du binaire :
+0/80 correct (  0.00%)
+
+Compiling double_dec1.l...Done (4)
+Compiling double_dec2.l...Done (4)
+Compiling double_dec3.l...Done (4)
+Compiling double_dec4.l...Done (4)
+Compiling fct_inconnue1.l...Done (4)
+Compiling mauvais_nb_arg1.l...Done (4)
+Compiling var_inconnue1.l...Done (4)
+
+Évaluation de ERR_TS        :
+7/7 correct (100.00%)
+	[92mdouble_dec1.l[0m
+	[92mdouble_dec2.l[0m
+	[92mdouble_dec3.l[0m
+	[92mdouble_dec4.l[0m
+	[92mfct_inconnue1.l[0m
+	[92mmauvais_nb_arg1.l[0m
+	[92mvar_inconnue1.l[0m
+
+Compiling add1.l...Done (3)
+Compiling add2.l...Done (3)
+Compiling add3.l...Done (3)
+Compiling add4.l...Done (3)
+Compiling affect1.l...Done (3)
+Compiling affect2.l...Done (3)
+Compiling affect3.l...Done (3)
+Compiling affect4.l...Done (3)
+Compiling and1.l...Done (3)
+Compiling and2.l...Done (3)
+Compiling and3.l...Done (3)
+Compiling and4.l...Done (3)
+Compiling appel1.l...Done (3)
+Compiling appel2.l...Done (3)
+Compiling appel3.l...Done (3)
+Compiling appel4.l...Done (3)
+Compiling div1.l...Done (3)
+Compiling div2.l...Done (3)
+Compiling div3.l...Done (3)
+Compiling div4.l...Done (3)
+Compiling egal1.l...Done (3)
+Compiling egal2.l...Done (3)
+Compiling egal3.l...Done (3)
+Compiling inf1.l...Done (3)
+Compiling inf2.l...Done (3)
+Compiling inf3.l...Done (3)
+Compiling inf4.l...Done (3)
+Compiling mult1.l...Done (3)
+Compiling mult2.l...Done (3)
+Compiling mult3.l...Done (3)
+Compiling mult4.l...Done (3)
+Compiling not1.l...Done (3)
+Compiling or1.l...Done (3)
+Compiling or2.l...Done (3)
+Compiling or3.l...Done (3)
+Compiling or4.l...Done (3)
+Compiling retour1.l...Done (3)
+Compiling retour2.l...Done (3)
+Compiling retour3.l...Done (3)
+Compiling si1.l...Done (3)
+Compiling sub1.l...Done (3)
+Compiling sub2.l...Done (3)
+Compiling sub3.l...Done (3)
+Compiling sub4.l...Done (3)
+Compiling tantque1.l...Done (3)
+
+Évaluation de ERR_TYPE      :
+45/45 correct (100.00%)
+	[92madd1.l[0m
+	[92madd2.l[0m
+	[92madd3.l[0m
+	[92madd4.l[0m
+	[92maffect1.l[0m
+	[92maffect2.l[0m
+	[92maffect3.l[0m
+	[92maffect4.l[0m
+	[92mand1.l[0m
+	[92mand2.l[0m
+	[92mand3.l[0m
+	[92mand4.l[0m
+	[92mappel1.l[0m
+	[92mappel2.l[0m
+	[92mappel3.l[0m
+	[92mappel4.l[0m
+	[92mdiv1.l[0m
+	[92mdiv2.l[0m
+	[92mdiv3.l[0m
+	[92mdiv4.l[0m
+	[92megal1.l[0m
+	[92megal2.l[0m
+	[92megal3.l[0m
+	[92minf1.l[0m
+	[92minf2.l[0m
+	[92minf3.l[0m
+	[92minf4.l[0m
+	[92mmult1.l[0m
+	[92mmult2.l[0m
+	[92mmult3.l[0m
+	[92mmult4.l[0m
+	[92mnot1.l[0m
+	[92mor1.l[0m
+	[92mor2.l[0m
+	[92mor3.l[0m
+	[92mor4.l[0m
+	[92mretour1.l[0m
+	[92mretour2.l[0m
+	[92mretour3.l[0m
+	[92msi1.l[0m
+	[92msub1.l[0m
+	[92msub2.l[0m
+	[92msub3.l[0m
+	[92msub4.l[0m
+	[92mtantque1.l[0m
+Légende : [92mCORRECT[0m  [95mINCORRECT[0m  [91mNON-EXISTANT[0m
+------------------------------EVALUATION ERRORS------------------------------
+ERROR evaluateSa for input varloc5.l : 'ATTENTION : la variable locale ou le paramètre var1 masque une variable globale
+'
+
+ERROR evaluateNasm for input tri.l : 'Exception in thread "main" java.lang.RuntimeException: segmentation fault
+	at util.Memory.writeInt(Memory.java:56)
+	at nasm.NasmEval.copy(NasmEval.java:136)
+	at nasm.NasmEval.copy(NasmEval.java:129)
+	at nasm.NasmEval.visit(NasmEval.java:355)
+	at nasm.NasmEval.visit(NasmEval.java:13)
+	at nasm.NasmMov.accept(NasmMov.java:15)
+	at nasm.NasmEval.<init>(NasmEval.java:77)
+	at NasmVM.run(NasmVM.java:28)
+	at NasmVM.main(NasmVM.java:51)
+'
+
+ERROR evaluateExecutable for input add1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input add2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input affect1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input affect2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input affect3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input and1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input and2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input and3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input and4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input and5.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input appel-param1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input appel-param2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input appel-param3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input appel-retour1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input appel1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input appel2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input appel3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input div1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input div2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input div3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input div4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input ecrire1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input ecrire2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input egal1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input egal2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input egal3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input fibo.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input inf1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input inf2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input inf3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input mult1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input mult2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input mult3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input not1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input not2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input not3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input or1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input or2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input or3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input or4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input or5.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input parenth1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input parenth2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input prio34-1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input prio34-2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input prio34-3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input prio34-4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input prio45-1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input prio45-2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input prio45-3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input prio45-4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input prio56-1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input prio56-2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input prio67-1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input prio67-2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input rec1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input si1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input si2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input si3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input si4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input si5.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input sub1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input sub2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input sub3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input tab1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input tab2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input tab3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input tab4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input tantque1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input tantque2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input tri.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input varglob1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input varglob2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input varglob3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input varglob4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input varloc1.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input varloc2.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input varloc3.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input varloc4.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+
+ERROR evaluateExecutable for input varloc5.l : 'b'ld: file cannot be open()ed, errno=2 path=elf_i386\n''
+SC            	 100.0
+SA            	 100.0
+C3A           	 100.0
+PRE-NASM      	 100.0
+NASM          	 98.75
+EXE           	 0.0
+ERR_TS        	 100.0
+ERR_TYPE      	 100.0
+Copy-pastable scores :
+SC           	SA           	C3A          	PRE-NASM     	NASM         	EXE          	ERR_TS       	ERR_TYPE     
+100.00	100.00	100.00	100.00	 98.75	  0.00	100.00	100.00
+
+Sauvegardé dans le fichier result.txt
+note =  19.9625

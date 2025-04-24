@@ -7,16 +7,44 @@ import java.util.*;
 import java.io.PrintStream;
 import java.io.IOException;
 
+/**
+ * Classe Ig : Graphe d'interférence pour l'allocation de registres
+ * 
+ * Cette classe construit et manipule le graphe d'interférence utilisé pour 
+ * l'allocation de registres par coloration de graphe. Un graphe d'interférence 
+ * représente les conflits entre variables temporaires qui ne peuvent pas être 
+ * stockées dans le même registre physique.
+ * 
+ * @author Équipe de compilation
+ * @version 1.0
+ */
 public class Ig {
-	public Graph graph; // The interference graph
-	public FgSolution fgs; // Liveness analysis solution (in/out sets)
-	public int regNb; // Number of virtual registers (nodes in the graph)
-	public Nasm nasm; // The NASM code containing instructions
-	public Node int2Node[]; // Map from virtual register number to graph node
-	// Map virtual register number to a LIST of all NasmRegister objects with that number
+	/** Le graphe d'interférence */
+	public Graph graph; 
+	
+	/** Solution de l'analyse de vivacité (ensembles in/out) */
+	public FgSolution fgs; 
+	
+	/** Nombre de registres virtuels (nœuds dans le graphe) */
+	public int regNb; 
+	
+	/** Le code NASM contenant les instructions */
+	public Nasm nasm; 
+	
+	/** Correspondance entre numéro de registre virtuel et nœud du graphe */
+	public Node int2Node[]; 
+	
+	/** Correspondance entre numéro de registre virtuel et LISTE de tous les objets NasmRegister avec ce numéro */
 	private Map<Integer, List<NasmRegister>> int2Regs;
-	static final int NOCOLOR = -1; // Define constant locally, mirroring ColorGraph
+	
+	/** Constante définissant l'absence de couleur, reflétant ColorGraph */
+	static final int NOCOLOR = -1;
 
+	/**
+	 * Constructeur de la classe Ig
+	 * 
+	 * @param fgs Solution de l'analyse de vivacité à utiliser
+	 */
 	public Ig(FgSolution fgs){
 		this.fgs = fgs;
 		this.graph = new Graph();
@@ -25,11 +53,12 @@ public class Ig {
 		this.int2Node = new Node[regNb];
 		this.int2Regs = new HashMap<>();
 		populateInt2RegsMap();
-		this.build(); // Call graph construction
+		this.build(); // Appel à la construction du graphe
 	}
 
 	/**
-	 * Helper method to find and map all NasmRegister objects.
+	 * Méthode auxiliaire pour trouver et cartographier tous les objets NasmRegister.
+	 * Parcourt les instructions NASM et collecte tous les registres virtuels utilisés.
 	 */
 	private void populateInt2RegsMap(){
 		for (int i = 0; i < regNb; i++) {
@@ -57,7 +86,11 @@ public class Ig {
 		}
 	}
 
-	// Adds a NasmRegister instance to the list for its virtual number
+	/**
+	 * Ajoute une instance de NasmRegister à la liste correspondant à son numéro virtuel
+	 * 
+	 * @param op Opérande à vérifier et éventuellement ajouter
+	 */
 	private void checkAndMapRegister(NasmOperand op) {
 		if (op instanceof NasmRegister) {
 			NasmRegister reg = (NasmRegister) op;
@@ -73,12 +106,12 @@ public class Ig {
 	}
 
 	/**
-	 * Builds the interference graph based on Algorithm 1 from TP08 PDF.
-	 * Adds edges between any two distinct registers r, r' if they both
-	 * appear together in any in(s) set or any out(s) set.
+	 * Construit le graphe d'interférence basé sur l'Algorithme 1 du TP08.
+	 * Ajoute des arêtes entre deux registres distincts r, r' s'ils apparaissent 
+	 * ensemble dans un ensemble in(s) ou un ensemble out(s).
 	 */
 	public void build(){
-		// Step 1: Create nodes
+		// Étape 1 : Créer les nœuds
 		for (int i = 0; i < regNb; i++) {
 			if(int2Regs.containsKey(i) && !int2Regs.get(i).isEmpty()) {
 				int2Node[i] = graph.newNode();
@@ -87,7 +120,7 @@ public class Ig {
 			}
 		}
 
-		// Step 2: Add interference edges based on Algorithm 1
+		 // Étape 2 : Ajouter les arêtes d'interférence basées sur l'Algorithme 1
 		for (Object item : nasm.sectionText) {
 			if (!(item instanceof NasmInst)) continue;
 			NasmInst inst = (NasmInst) item;
@@ -95,7 +128,7 @@ public class Ig {
 			IntSet inSet = fgs.in.get(inst);
 			IntSet outSet = fgs.out.get(inst);
 
-			// Add edges based on IN set
+			// Ajouter des arêtes basées sur l'ensemble IN
 			if (inSet != null) {
 				for (int r1 = 0; r1 < regNb; r1++) {
 					if (inSet.isMember(r1) && int2Node[r1] != null) {
@@ -108,7 +141,7 @@ public class Ig {
 				}
 			}
 
-			// Add edges based on OUT set
+			// Ajouter des arêtes basées sur l'ensemble OUT
 			if (outSet != null) {
 				for (int r1 = 0; r1 < regNb; r1++) {
 					if (outSet.isMember(r1) && int2Node[r1] != null) {
@@ -123,15 +156,21 @@ public class Ig {
 		}
 	}
 
+	/**
+	 * Récupère un tableau des registres virtuels précolorés
+	 * 
+	 * @return Un tableau d'entiers où l'indice est le numéro de registre virtuel
+	 *         et la valeur est l'indice de couleur (-1 si non précoloré)
+	 */
 	public int[] getPrecoloredTemporaries(){
 		int[] preColored = new int[regNb];
-		Arrays.fill(preColored, NOCOLOR); // Use local constant
+		Arrays.fill(preColored, NOCOLOR); // Utilisation de la constante locale
 
 		for(int i=0; i<regNb; i++){
 			List<NasmRegister> regList = int2Regs.get(i);
 			if(regList != null && !regList.isEmpty()){
 				NasmRegister reg = regList.get(0);
-				if(reg.color != Nasm.REG_UNK){ // Check if pre-colored
+				if(reg.color != Nasm.REG_UNK){ // Vérifier si précoloré
 					int colorIndex = -1;
 					if(reg.color == Nasm.REG_EAX) colorIndex = 0;
 					else if(reg.color == Nasm.REG_EBX) colorIndex = 1;
@@ -147,7 +186,12 @@ public class Ig {
 		return preColored;
 	}
 
-
+	/**
+	 * Affiche le graphe d'interférence, soit sur la sortie standard,
+	 * soit dans un fichier si un nom de base est fourni.
+	 * 
+	 * @param baseFileName Nom de base du fichier de sortie (null pour sortie standard)
+	 */
 	public void affiche(String baseFileName){
 		String fileName;
 		PrintStream out = System.out;
@@ -157,31 +201,31 @@ public class Ig {
 				fileName = baseFileName + ".ig";
 				out = new PrintStream(fileName);
 			} catch (IOException e) {
-				System.err.println("Error opening file " + baseFileName + ".ig: " + e.getMessage());
+				System.err.println("Erreur lors de l'ouverture du fichier " + baseFileName + ".ig: " + e.getMessage());
 				return;
 			}
 		}
 
-		out.println("Interference Graph (regNb=" + regNb + "):");
+		out.println("Graphe d'Interférence (regNb=" + regNb + "):");
 		try {
 			for (int i = 0; i < regNb; i++) {
 				Node node = int2Node[i];
 				if(node == null){
 					continue;
 				}
-				out.print("Register @" + i + " (" + node + "): ");
+				out.print("Registre @" + i + " (" + node + "): ");
 				NodeList neighbors = node.succ();
 
 				if (neighbors == null) {
-					out.print("No Neighbors");
+					out.print("Aucun voisin");
 				}
 				else {
-					out.print("Neighbors: ");
+					out.print("Voisins: ");
 					Set<Integer> printedNeighbors = new HashSet<>();
 					for (NodeList q = neighbors; q != null; q = q.tail) {
 						Node neighbor = q.head;
 						if(neighbor == null){
-							System.err.println("Error: Neighbor node is null for node @" + i);
+							System.err.println("Erreur : Nœud voisin est null pour le nœud @" + i);
 							continue;
 						}
 						int neighborReg = -1;
@@ -194,14 +238,14 @@ public class Ig {
 						if(neighborReg != -1 && printedNeighbors.add(neighborReg)) {
 							out.print("@" + neighborReg + " ");
 						} else if (neighborReg == -1 && neighbor != node){
-							System.err.println("Warning: Could not find register index for neighbor node: " + neighbor + " of node @" + i);
+							System.err.println("Avertissement : Impossible de trouver l'indice de registre pour le nœud voisin : " + neighbor + " du nœud @" + i);
 						}
 					}
 				}
 				out.println();
 			}
 		} catch (Exception e) {
-			System.err.println("Error during IG affiche: " + e.getMessage());
+			System.err.println("Erreur lors de l'affichage IG : " + e.getMessage());
 			e.printStackTrace();
 		}
 
@@ -210,12 +254,16 @@ public class Ig {
 		}
 	}
 
+	/**
+	 * Alloue des registres physiques aux registres virtuels en utilisant
+	 * l'algorithme de coloration de graphe.
+	 */
 	public void allocateRegisters(){
-		int K = 4; // Number of physical registers (EAX, EBX, ECX, EDX)
-		System.out.println("[Coloring Graph] K=" + K);
+		int K = 4; // Nombre de registres physiques (EAX, EBX, ECX, EDX)
+		System.out.println("[Coloration du Graphe] K=" + K);
 		int[] preColored = getPrecoloredTemporaries();
 
-		System.out.print("Precolored: [ ");
+		System.out.print("Précolorés: [ ");
 		boolean firstPre = true;
 		for(int i=0; i<preColored.length; i++) {
 			if(preColored[i]!=NOCOLOR) {
@@ -227,28 +275,28 @@ public class Ig {
 		System.out.println(" ]");
 
 		ColorGraph colorGraph = new ColorGraph(this.graph, K, preColored);
-		System.out.println("Running ColorGraph.color()...");
+		System.out.println("Exécution de ColorGraph.color()...");
 		try {
-			colorGraph.color(); // Run the coloring algorithm: simplify, spill, select
+			colorGraph.color(); // Exécute l'algorithme de coloration : simplifier, déborder, sélectionner
 		} catch (Exception e) {
-			System.err.println("*** Exception during ColorGraph.color(): " + e.getMessage());
+			System.err.println("*** Exception pendant ColorGraph.color() : " + e.getMessage());
 			e.printStackTrace();
-			System.out.println("[Applying Colors] - SKIPPED due to coloring error.");
-			return; // Don't attempt to apply colors if coloring failed
+			System.out.println("[Application des Couleurs] - IGNORÉ en raison d'une erreur de coloration");
+			return; // Ne pas tenter d'appliquer les couleurs si la coloration a échoué
 		}
 
-		System.out.println("Coloring results (vertex: color):");
+		System.out.println("Résultats de coloration (sommet: couleur):");
 		colorGraph.affiche();
 
-		System.out.println("[Applying Colors]");
+		System.out.println("[Application des Couleurs]");
 		int spillCount = 0;
 		for(int i=0; i<regNb; i++){
 			List<NasmRegister> regList = int2Regs.get(i);
 
-			if(regList != null && !regList.isEmpty()){ // If this virtual register exists
-				NasmRegister firstReg = regList.get(0); // Get one instance to check precoloring
+			if(regList != null && !regList.isEmpty()){ // Si ce registre virtuel existe
+				NasmRegister firstReg = regList.get(0); // Obtenir une instance pour vérifier la précoloration
 
-				if (firstReg.color == Nasm.REG_UNK) { // Only color if not pre-colored
+				if (firstReg.color == Nasm.REG_UNK) { // Colorer uniquement si non précoloré
 					int assignedColorIndex = colorGraph.color[i];
 					if(assignedColorIndex != NOCOLOR){
 						int physicalReg = -1;
@@ -256,7 +304,7 @@ public class Ig {
 						else if(assignedColorIndex == 1) physicalReg = Nasm.REG_EBX;
 						else if(assignedColorIndex == 2) physicalReg = Nasm.REG_ECX;
 						else if(assignedColorIndex == 3) physicalReg = Nasm.REG_EDX;
-						else System.err.println("Error: Invalid color index assigned: " + assignedColorIndex + " for register @" + i);
+						else System.err.println("Erreur : Indice de couleur invalide assigné : " + assignedColorIndex + " pour le registre @" + i);
 
 						if(physicalReg != -1){
 							for(NasmRegister regInstance : regList){
@@ -265,7 +313,7 @@ public class Ig {
 						}
 					} else {
 						spillCount++;
-						System.err.println("Spill required for register @" + i + " (Node "+ (int2Node[i]!=null ? int2Node[i] : "null") + ") - Assigning default EAX");
+						System.err.println("Débordement requis pour le registre @" + i + " (Nœud "+ (int2Node[i]!=null ? int2Node[i] : "null") + ") - Assignation par défaut à EAX");
 						for(NasmRegister regInstance : regList){
 							regInstance.colorRegister(Nasm.REG_EAX);
 						}
@@ -273,6 +321,6 @@ public class Ig {
 				}
 			}
 		}
-		System.out.println("[Finished Applying Colors] Spills reported: " + spillCount);
+		System.out.println("[Fin de l'Application des Couleurs] Débordements signalés : " + spillCount);
 	}
 }

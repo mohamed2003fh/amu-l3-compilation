@@ -327,7 +327,7 @@
 	varloc4.pre-nasmout         CORRECT
 	varloc5.pre-nasmout         CORRECT
 Évaluation de Execution du nasm :
-75/80 correct ( 93.75%)
+79/80 correct ( 98.75%)
 	add1.nasmout            CORRECT
 	add2.nasmout            CORRECT
 	affect1.nasmout         CORRECT
@@ -392,6 +392,10 @@
 	sub1.nasmout            CORRECT
 	sub2.nasmout            CORRECT
 	sub3.nasmout            CORRECT
+	tab1.nasmout            CORRECT
+	tab2.nasmout            CORRECT
+	tab3.nasmout            CORRECT
+	tab4.nasmout            CORRECT
 	tantque1.nasmout        CORRECT
 	tantque2.nasmout        CORRECT
 	varglob1.nasmout        CORRECT
@@ -403,11 +407,7 @@
 	varloc3.nasmout         CORRECT
 	varloc4.nasmout         CORRECT
 	varloc5.nasmout         CORRECT
-	tab1.nasmout   INCORRECT
-	tab2.nasmout   INCORRECT
-	tab3.nasmout   INCORRECT
-	tab4.nasmout   INCORRECT
-	tri.nasmout    INCORRECT
+	tri.nasmout   INCORRECT
 Évaluation de Execution du binaire :
 0/80 correct (  0.00%)
 Évaluation de ERR_TS        :
